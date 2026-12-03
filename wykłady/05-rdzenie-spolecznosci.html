@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../zadania/lista-01-grafy.html" rel="next">
+<link href="../wykłady/06-role.html" rel="next">
 <link href="../wykłady/pagerank.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -79,37 +79,21 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <script>
-
 window.MathJax = {
-
   output: {
-
     font: "mathjax-modern",
-
     fontPath: "https://cdn.jsdelivr.net/npm/@mathjax/%%FONT%%-font@4.1.3"
-
   },
-
   startup: {
-
     ready() {
-
       MathJax.startup.defaultReady();
-
       window.Quarto = window.Quarto || {};
-
       window.Quarto.typesetMath = (element) =>
-
         MathJax.startup.promise.then(() => MathJax.typesetPromise([element]));
-
     }
-
   }
-
 };
-
 </script>
-
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml-nofont.js" type="text/javascript"></script>
@@ -141,7 +125,7 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../styles.css?v=874765fc4a72">
+<link rel="stylesheet" href="../styles.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light">
@@ -231,6 +215,12 @@ window.Quarto = {
   <div class="sidebar-item-container">
   <a href="../wykłady/06-role.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Role</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../wykłady/07-srodowiska-agenty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Środowiska, agenty, DFS.</span></span></a>
   </div>
 </li>
       </ul>
@@ -448,7 +438,7 @@ G=G_0\supseteq G_1\supseteq G_2\supseteq G_3\supseteq\cdots.
 <p><span class="theorem-title"><strong>Definicja 5.2 (Powłoka i numer rdzenia)</strong></span> <strong><span class="math inline">\(k\)</span>-powłoką</strong> nazywamy zbiór wierzchołków <span class="math inline">\(V_{G_k}\setminus V_{G_{k+1}}\)</span>. <strong>Numerem rdzenia wierzchołka <span class="math inline">\(v\)</span></strong> nazywamy największe <span class="math inline">\(k\)</span>, dla którego <span class="math inline">\(v\in V_{G_k}\)</span>, i oznaczamy go przez <span class="math inline">\(\kappa(v)\)</span>.</p>
 </div>
 <p>Wierzchołki izolowane tworzą <span class="math inline">\(0\)</span>-powłokę. Powłoki, w odróżnieniu od rdzeni, dzielą zbiór wierzchołków na rozłączne części.</p>
-<div id="fig-powloki-przyklad" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Ten sam graf co w przykładzie rdzeni: izolat należy do 0-powłoki; ścieżka i gwiazda do 1-powłoki; cykl po prawej do 2-powłoki; klika na dole do 3-powłoki; środkowa klika do 4-powłoki. Gładkie, zagnieżdżone linie oddzielają kolejne powłoki.">
+<div id="fig-powloki-przyklad" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="Ten sam graf co w przykładzie rdzeni: izolat należy do 0-powłoki; ścieżka i gwiazda do 1-powłoki; cykl po prawej do 2-powłoki; klika na dole do 3-powłoki; środkowa klika do 4-powłoki. Gładkie, zagnieżdżone linie oddzielają kolejne powłoki." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-powloki-przyklad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="generated/powloki-przyklad.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Rysunek&nbsp;5.3: Powłoki przykładowego grafu. Kolor wierzchołka wskazuje jego powłokę, a linie podobne do poziomic otaczają kolejne rdzenie G_1, G_2, G_3 i G_4. Granice narysowano schematycznie."><img src="generated/powloki-przyklad.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Ten sam graf co w przykładzie rdzeni: izolat należy do 0-powłoki; ścieżka i gwiazda do 1-powłoki; cykl po prawej do 2-powłoki; klika na dole do 3-powłoki; środkowa klika do 4-powłoki. Gładkie, zagnieżdżone linie oddzielają kolejne powłoki."></a>
@@ -526,12 +516,12 @@ Dowód
 <li><span class="math inline">\(\mathcal{C} = \{ c_1, c_2, \ldots, c_r \}\)</span> - dany podział na społeczności, gdzie <span class="math inline">\(c_i \subseteq V_G\)</span> i <span class="math inline">\(\sum_{c \in \mathcal{C}} c = V_G\)</span>.</li>
 <li><span class="math inline">\(k_i\)</span> - stopień wierzchołka <span class="math inline">\(i\)</span></li>
 <li><span class="math inline">\(m\)</span> - liczba krawędzi grafu;</li>
-<li><span class="math inline">\(E_c\)</span> - liczba krawędzi nieskierowanych o obu końcach w grupie <span class="math inline">\(c\)</span>.</li>
+<li><span class="math inline">\(E_c\)</span> - liczba krawędzi o obu końcach w grupie <span class="math inline">\(c\)</span>.</li>
 <li><span class="math inline">\(K_c\)</span> - suma stopni wierzchołków należących do <span class="math inline">\(c\)</span> (stopień liczony w całym grafie, nie zawęzony do grupy).</li>
 </ul>
 <p>Krawędź łącząca <span class="math inline">\(c\)</span> z inną społecznością liczy się do <span class="math inline">\(K_c\)</span>, ale nie liczy się do <span class="math inline">\(E_c\)</span>.</p>
 <p>Na poniższym rysunku <span class="math inline">\(c_1=\{a,b,c\}\)</span> tworzy trójkąt, a <span class="math inline">\(c_2=\{d,e,f,g\}\)</span> tworzy cykl z jedną przekątną. Stąd <span class="math inline">\(E_{c_1}=3\)</span> i <span class="math inline">\(E_{c_2}=5\)</span>. Każda krawędź wewnętrzna wnosi do sumy stopni swojej grupy dwa końce. Dwie przerywane krawędzie mają po jednym końcu w każdej grupie, więc dodają po <span class="math inline">\(2\)</span> do obu sum stopni. Otrzymujemy <span class="math inline">\(K_{c_1}=8\)</span> i <span class="math inline">\(K_{c_2}=12\)</span>.</p>
-<div id="fig-modularnosc-liczenie-krawedzi" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Grupa c1 to trójkąt a, b, c. Ma 3 krawędzie wewnętrzne i sumę stopni 8. Grupa c2 to cykl d, e, f, g z przekątną d–f. Ma 5 krawędzi wewnętrznych i sumę stopni 12. Dwie przerywane krawędzie łączą b z d oraz c z g.">
+<div id="fig-modularnosc-liczenie-krawedzi" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="Grupa c1 to trójkąt a, b, c. Ma 3 krawędzie wewnętrzne i sumę stopni 8. Grupa c2 to cykl d, e, f, g z przekątną d–f. Ma 5 krawędzi wewnętrznych i sumę stopni 12. Dwie przerywane krawędzie łączą b z d oraz c z g." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-modularnosc-liczenie-krawedzi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="generated/modularnosc-liczenie-krawedzi.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Rysunek&nbsp;5.6: Krawędzie wewnętrzne i sumy stopni dla dwóch społeczności. Linią przerywaną oznaczono krawędzie między grupami."><img src="generated/modularnosc-liczenie-krawedzi.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:67.0%" alt="Grupa c1 to trójkąt a, b, c. Ma 3 krawędzie wewnętrzne i sumę stopni 8. Grupa c2 to cykl d, e, f, g z przekątną d–f. Ma 5 krawędzi wewnętrznych i sumę stopni 12. Dwie przerywane krawędzie łączą b z d oraz c z g."></a>
@@ -582,10 +572,11 @@ Q(G,\mathcal{C})
 <p><span class="math display">\[
 Q=\frac{1}{2m}\left(2m-\frac{(2m)^2}{2m}\right)=0.
 \]</span></p>
-<p>Drugim ekstremalnym przypadkiem jest podział, w którym każdy wierzchołek tworzy osobną społeczność. Ponieważ graf nie ma pętli, wszystkie <span class="math inline">\(E_c\)</span> są wtedy zerowe, więc</p>
+<p>Drugim ekstremalnym przypadkiem jest podział, w którym każdy wierzchołek tworzy osobną społeczność. Jeżeli graf nie ma pętli, wszystkie <span class="math inline">\(E_c\)</span> są wtedy zerowe, więc</p>
 <p><span class="math display">\[
 Q=-\sum_i\left(\frac{k_i}{2m}\right)^2&lt;0.
 \]</span></p>
+<p>W grafach z pętlami, jak zobaczymy później, modularność może być dodatnia.</p>
 </div>
 </section>
 <section id="opis-algorytmu" class="level3 page-columns page-full" data-number="5.3.2">
@@ -594,7 +585,7 @@ Q=-\sum_i\left(\frac{k_i}{2m}\right)^2&lt;0.
 <p>Zaczynamy od tendencyjnego podziału, w którym każdy wierzchołek należy do swojej własnej, jednoelementowej grupy. Algorytm składa się z dwóch kroków, które powatarzamy wielokrotnie:</p>
 <ol type="1">
 <li><p><strong>Lokalne ruchy.</strong> Załóżmy, że mamy jakis aktualny podział <span class="math inline">\(\mathcal{C}\)</span>. Przeglądamy wierzchołki kolejno, w ustalonej kolejności. Dla rozpatrywanego wierzchołka <span class="math inline">\(i\)</span> sprawdzamy możliwość przeniesienia go do każdej innej grupy zawierającej przynajmniej jednego jego sąsiada. Dla każdej takiej grupy obliczamy zmianę modularności <span class="math inline">\(\Delta Q=Q_{\mathrm{po}}-Q_{\mathrm{przed}}\)</span>. Uwzględniamy przy tym zarówno usunięcie <span class="math inline">\(i\)</span> z dotychczasowej grupy, jak i dołączenie go do nowej.</p>
-<div id="fig-louvain-ruch" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Cztery grupy oznaczone kolorami i literami A, B, C, D. Grupa C ma trzy wierzchołki połączone dwiema krawędziami, pozostałe grupy po dwa wierzchołki. Wyróżniony wierzchołek i z grupy A ma sąsiada we własnej grupie, dwóch sąsiadów w B oraz po jednym w C i D.">
+<div id="fig-louvain-ruch" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="Cztery grupy oznaczone kolorami i literami A, B, C, D. Grupa C ma trzy wierzchołki połączone dwiema krawędziami, pozostałe grupy po dwa wierzchołki. Wyróżniony wierzchołek i z grupy A ma sąsiada we własnej grupie, dwóch sąsiadów w B oraz po jednym w C i D." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-louvain-ruch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="images/louvain-ruch.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Rysunek&nbsp;5.7: Wierzchołek i należy do grupy A. Rozważamy przeniesienie go do grupy B, C lub D: do B prowadzą dwie krawędzie, a do C i D po jednej."><img src="images/louvain-ruch.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:67.0%" alt="Cztery grupy oznaczone kolorami i literami A, B, C, D. Grupa C ma trzy wierzchołki połączone dwiema krawędziami, pozostałe grupy po dwa wierzchołki. Wyróżniony wierzchołek i z grupy A ma sąsiada we własnej grupie, dwóch sąsiadów w B oraz po jednym w C i D."></a>
@@ -607,7 +598,7 @@ Rysunek&nbsp;5.7: Wierzchołek <span class="math inline">\(i\)</span> należy do
 <p>Jeśli największa z tych zmian jest dodatnia, wykonujemy odpowiadający jej ruch; w razie remisu wybieramy jedną z najlepszych grup. Jeśli żaden ruch nie zwiększa modularności, wierzchołek pozostaje w swojej grupie. Ewentualną pustą grupę usuwamy. Każdy wykonany ruch od razu zmienia podział, na którym oceniamy ruchy kolejnych wierzchołków.</p>
 <p>Po przejrzeniu wszystkich wierzchołków rozpoczynamy kolejny przegląd. <strong>Przechodzimy do punktu 2 dopiero wtedy, gdy podczas całego przeglądu nie wykonamy ani jednego ruchu.</strong> Zauważmy, że ten sam wierzchołek może zmieniać grupę wielokrotnie. Wynik algorytmu zależy od tego w jakiej kolejności przeglądamy wierzchołki.</p></li>
 <li><p><strong>Agregacja.</strong> Każdą znalezioną grupę zastępujemy jednym wierzchołkiem nowego grafu. Dwa wierzchołki nowego grafu łączymy tyloma krawędziami ile wynosi liczba krawędzi łączących odpowiadające im grupy w starym grafie. W szczególności każdy wierzchołek nowego grafu ma tyle pętli, ile było krawędzi w grupie, którą zastąpił. W nowym grafie każdy wierzchołek należy do osobnej grupy.</p>
-<div id="fig-louvain-agregacja" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Po lewej graf z czterema grupami: C ma trzy wierzchołki i dwie krawędzie wewnętrzne, pozostałe grupy po dwa wierzchołki i jednej krawędzi wewnętrznej. Po prawej cztery wierzchołki A, B, C, D w różnych kolorach. C ma dwie pętle, a A, B, D po jednej. A i B łączą dwie równoległe krawędzie, A i C jedna krawędź, A i D jedna krawędź.">
+<div id="fig-louvain-agregacja" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="Po lewej graf z czterema grupami: C ma trzy wierzchołki i dwie krawędzie wewnętrzne, pozostałe grupy po dwa wierzchołki i jednej krawędzi wewnętrznej. Po prawej cztery wierzchołki A, B, C, D w różnych kolorach. C ma dwie pętle, a A, B, D po jednej. A i B łączą dwie równoległe krawędzie, A i C jedna krawędź, A i D jedna krawędź." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-louvain-agregacja-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="images/louvain-agregacja.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Rysunek&nbsp;5.8: Agregacja tego samego grafu: grupy A, B, C, D stają się czterema wierzchołkami. Grupa C ma trzy wierzchołki i dwie krawędzie wewnętrzne, więc po agregacji wierzchołek C ma dwie pętle. Pozostałe wierzchołki mają po jednej pętli, a między A i B pozostają dwie krawędzie. Kolory po prawej oznaczają osobne, jednoelementowe grupy."><img src="images/louvain-agregacja.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:67.0%" alt="Po lewej graf z czterema grupami: C ma trzy wierzchołki i dwie krawędzie wewnętrzne, pozostałe grupy po dwa wierzchołki i jednej krawędzi wewnętrznej. Po prawej cztery wierzchołki A, B, C, D w różnych kolorach. C ma dwie pętle, a A, B, D po jednej. A i B łączą dwie równoległe krawędzie, A i C jedna krawędź, A i D jedna krawędź."></a>
@@ -689,7 +680,7 @@ Q(G,\mathcal{C})=Q(G',\mathcal{C}'),
 <p>Jednym z oryginalnych zastosowań algorytmu Louvain była analiza belgijskiej sieci telefonii komórkowej ( <a href="https://arxiv.org/abs/0803.0476"><em>Fast unfolding of communities in large networks</em></a>). Analizowano sieć około 2,6 miliona klientów belgijskiego operatora telefonii komórkowej. Wierzchołki oznaczały klientów, a wagi krawędzi opisywały intensywność rozmów (zastosowano wersję algorytmu, która uwzględnia wagi krawędzi). Algorytm zatrzymał się po pięciu agregacjach.</p>
 <p>Społeczności znalezione na podstawie połączeń wyraźnie odzwierciedlały podział językowy na osoby francusko- i niderlandzkojęzyczne. Informacja o języku pozwalała zinterpretować wynik; nie trzeba było podawać jej algorytmowi jako gotowego podziału.</p>
 <p>Na rysunku <a href="#fig-belgia-spolecznosci" class="quarto-xref"><span>5.10</span></a>, pochodzącym z tej pracy, każdy widoczny wierzchołek reprezentuje całą społeczność liczącą ponad sto osób, a nie pojedynczego klienta. Są to grupy na ostatnim, piątym poziomie agregacji. Pomiędzy dwiema dużymim grupami językowymi widoczna jest społeczność mieszana. Powiększenie pokazuje jej wewnętrzny podział na grupy, tym razem na czwartym poziomie agregacji.</p>
-<div id="fig-belgia-spolecznosci" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Oryginalny graf społeczności belgijskich klientów telefonii: czerwone społeczności francuskojęzyczne, zielone niderlandzkojęzyczne i mieszana społeczność między nimi, pokazana również w powiększeniu.">
+<div id="fig-belgia-spolecznosci" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="Oryginalny graf społeczności belgijskich klientów telefonii: czerwone społeczności francuskojęzyczne, zielone niderlandzkojęzyczne i mieszana społeczność między nimi, pokazana również w powiększeniu." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-belgia-spolecznosci-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="images/belgia-spolecznosci-blondel.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Rysunek&nbsp;5.10: Społeczności w belgijskiej sieci telefonicznej, wykryte metodą Louvain. Wielkość wierzchołka odpowiada liczbie osób w społeczności, a kolor — dominującemu językowi: czerwony francuskiemu, zielony niderlandzkiemu. Pokazano społeczności liczące ponad 100 osób, obejmujące łącznie około 2 milionów klientów. Źródło: V. D. Blondel, J.-L. Guillaume, R. Lambiotte i E. Lefebvre, Fast unfolding of communities in large networks, 2008, rysunek 3."><img src="images/belgia-spolecznosci-blondel.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:85.0%" alt="Oryginalny graf społeczności belgijskich klientów telefonii: czerwone społeczności francuskojęzyczne, zielone niderlandzkojęzyczne i mieszana społeczność między nimi, pokazana również w powiększeniu."></a>
@@ -723,7 +714,7 @@ p_1=\frac{2}{4}=\frac12,\qquad
 p_2=p_3=\frac14.
 \]</span></p>
 <p>Na rysunku utożsamiamy grafy, które różnią się jedynie zamianą <span class="math inline">\(2\)</span> i <span class="math inline">\(3\)</span>. Ta zamiana zachowuje prawdopodobieństwa wierzchołków. Otrzymujemy <span class="math inline">\(13\)</span> klas. Pod każdym reprezentantem podano prawdopodobieństwo jego klasy. Zapis <span class="math inline">\(2\times q\)</span> oznacza, że klasa zawiera dwa grafy, każdy o prawdopodobieństwie <span class="math inline">\(q\)</span>. Na przykład klasa dwóch równoległych krawędzi <span class="math inline">\(1\!-\!2\)</span> obejmuje również graf z dwiema równoległymi krawędziami <span class="math inline">\(1\!-\!3\)</span>. Każdy z nich ma prawdopodobieństwo <span class="math inline">\((1/4)^2=1/16\)</span>, stąd podpis <span class="math inline">\(2\times\frac{1}{16}\)</span>.</p>
-<div id="fig-rozklad-losowych-grafow" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Trzynaście klas grafów w trzech rzędach. Zapis ij oznacza krawędź między i i j, a ii oznacza pętlę. Bez pętli: pary 12 i 12 oraz 12 i 23 mają po 2 razy 1/16, para 12 i 13 ma 1/8, a para 23 i 23 ma 1/64. Jedna pętla: para 11 i 12 ma 2 razy 1/8, para 11 i 23 ma 1/16, pary 12 i 22 oraz 12 i 33 mają po 2 razy 1/32, a para 22 i 23 ma 2 razy 1/64. Dwie pętle: para 11 i 11 ma 1/16, para 11 i 22 ma 2 razy 1/32, para 22 i 22 ma 2 razy 1/256, a para 22 i 33 ma 1/128.">
+<div id="fig-rozklad-losowych-grafow" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="Trzynaście klas grafów w trzech rzędach. Zapis ij oznacza krawędź między i i j, a ii oznacza pętlę. Bez pętli: pary 12 i 12 oraz 12 i 23 mają po 2 razy 1/16, para 12 i 13 ma 1/8, a para 23 i 23 ma 1/64. Jedna pętla: para 11 i 12 ma 2 razy 1/8, para 11 i 23 ma 1/16, pary 12 i 22 oraz 12 i 33 mają po 2 razy 1/32, a para 22 i 23 ma 2 razy 1/64. Dwie pętle: para 11 i 11 ma 1/16, para 11 i 22 ma 2 razy 1/32, para 22 i 22 ma 2 razy 1/256, a para 22 i 33 ma 1/128." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-rozklad-losowych-grafow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="generated/rozklad-losowych-grafow.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Rysunek&nbsp;5.11: Możliwe grafy z dwiema krawędziami z dokładnością do zamiany wierzchołków 2 i 3. Pod każdym reprezentantem widnieje prawdopodobieństwo jego klasy."><img src="generated/rozklad-losowych-grafow.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:95.0%" alt="Trzynaście klas grafów w trzech rzędach. Zapis ij oznacza krawędź między i i j, a ii oznacza pętlę. Bez pętli: pary 12 i 12 oraz 12 i 23 mają po 2 razy 1/16, para 12 i 13 ma 1/8, a para 23 i 23 ma 1/64. Jedna pętla: para 11 i 12 ma 2 razy 1/8, para 11 i 23 ma 1/16, pary 12 i 22 oraz 12 i 33 mają po 2 razy 1/32, a para 22 i 23 ma 2 razy 1/64. Dwie pętle: para 11 i 11 ma 1/16, para 11 i 22 ma 2 razy 1/32, para 22 i 22 ma 2 razy 1/256, a para 22 i 33 ma 1/128."></a>
@@ -754,7 +745,7 @@ Dowód
 </div>
 </details>
 <div id="prp-oczekiwana-liczba-krawedzi" class="fact theorem proposition">
-<p><span class="theorem-title"><strong>Fakt 5.5</strong></span> Niech <span class="math inline">\(G\)</span> będzie grafem nieskierowanym podzielonym na grupy <span class="math inline">\(\mathcal C\)</span>. Ustalmy grupę wierzchołków <span class="math inline">\(c\)</span> i rozważmy procedurę losowania grafów opisaną powyżej. Niech <span class="math inline">\(X_c\)</span> będzie zmienną losową, która każdemu wylosowanemu grafowi przypisuje liczbę krawędzi o obu końcach w <span class="math inline">\(c\)</span>. Jeśli <span class="math inline">\(K_c=\sum_{i\in c} k_i\)</span> jest sumą stopni wierzchołków grupy <span class="math inline">\(c\)</span> w grafie wyjściowym, to</p>
+<p><span class="theorem-title"><strong>Fakt 5.5</strong></span> Niech <span class="math inline">\(G\)</span> będzie grafem nieskierowanym podzielonym na grupy <span class="math inline">\(\mathcal C\)</span>. Ustalmy grupę wierzchołków <span class="math inline">\(c\)</span> i rozważmy procedurę losowania grafów opisaną powyżej. Niech <span class="math inline">\(X_c\)</span> będzie liczbą krawędzi o obu końcach w <span class="math inline">\(c\)</span> w losowym grafie. Jeśli <span class="math inline">\(K_c=\sum_{i\in c} k_i\)</span> jest sumą stopni wierzchołków grupy <span class="math inline">\(c\)</span> w grafie wyjściowym, to</p>
 <p><span id="eq-oczekiwana-krawedzie-grupy"><span class="math display">\[
 \mathbb{E}X_c=\frac{K_c^2}{4m}.
 \tag{5.3}\]</span></span></p>
@@ -764,7 +755,7 @@ Dowód
 Dowód
 </summary>
 <div class="proof">
-<p><span class="proof-title"><em>Dowód</em>. </span>Prawdopodobieństwo, że jeden losowany koniec krawędzi trafi do <span class="math inline">\(c\)</span>, wynosi</p>
+<p><span class="proof-title"><em>Dowód</em>. </span>Podobnie jak porzednio, <span class="math inline">\(X_c\)</span> jest zmienną losową na wyżej zdefiniowanej przestrzeni probabilistycznej, która każdemu grafowi przypisuje liczbę krawędzi o obu końcach w <span class="math inline">\(c\)</span>. Prawdopodobieństwo, że jeden losowany koniec krawędzi trafi do <span class="math inline">\(c\)</span>, wynosi</p>
 <p><span class="math display">\[
 p_c=\sum_{i\in c}p_i=\frac{K_c}{2m}.
 \]</span></p>
@@ -794,687 +785,346 @@ Q(G,\mathcal{C})
 
 </main> <!-- /main -->
 <script>
-
 (() => {
-
   const initializeSidebarToggle = () => {
-
     const sidebar = document.getElementById("quarto-sidebar");
-
     if (!sidebar || document.getElementById("book-sidebar-toggle")) return;
 
-
-
     const desktop = window.matchMedia("(min-width: 992px)");
-
     const body = document.body;
-
     const panels = [
-
       { element: sidebar, name: "sidebar", label: "menu", side: "left" },
-
       { element: document.querySelector("#quarto-margin-sidebar:has(#TOC)"),
-
         name: "toc", label: "spis treści", side: "right" }
-
     ].filter((panel) => panel.element);
-
-
 
     if (panels.length === 1) body.classList.add("book-toc-absent");
 
-
-
     const positionButtons = () => {
-
       if (!desktop.matches) return;
-
       for (const panel of panels) {
-
         const rect = panel.element.getBoundingClientRect();
-
         const offset = panel.collapsed ? 2 : panel.side === "left"
-
           ? Math.max(2, rect.right - 26)
-
           : Math.max(2, document.documentElement.clientWidth - rect.right + 2);
-
         panel.button.style[panel.side] = `${offset}px`;
-
       }
-
     };
-
-
 
     for (const panel of panels) {
-
       panel.preferenceKey = `book-${panel.name}-collapsed`;
-
       panel.collapsed = false;
-
       try {
-
         panel.collapsed = localStorage.getItem(panel.preferenceKey) === "true";
-
       } catch (_) {
-
         // The arrows also work when browser storage is unavailable.
-
       }
-
       const button = document.createElement("button");
-
       button.id = `book-${panel.name}-toggle`;
-
       button.className = `book-panel-toggle book-panel-toggle--${panel.side}`;
-
       button.type = "button";
-
       button.setAttribute("aria-controls", panel.element.id);
-
       button.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>';
-
       body.append(button);
-
       panel.button = button;
-
       button.addEventListener("click", () => {
-
         panel.collapsed = !panel.collapsed;
-
         try {
-
           localStorage.setItem(panel.preferenceKey, String(panel.collapsed));
-
         } catch (_) {}
-
         update();
-
       });
-
     }
-
     body.classList.add("book-panel-toggles-ready");
 
-
-
     const update = () => {
-
       for (const panel of panels) {
-
         const hidden = desktop.matches && panel.collapsed;
-
         body.classList.toggle(`book-${panel.name}-collapsed`, hidden);
-
         panel.element.inert = hidden;
-
         if (hidden) panel.element.setAttribute("aria-hidden", "true");
-
         else panel.element.removeAttribute("aria-hidden");
-
         panel.button.setAttribute("aria-expanded", String(!hidden));
-
         const label = `${hidden ? "Rozwiń" : "Zwiń"} ${panel.label}`;
-
         panel.button.setAttribute("aria-label", label);
-
         panel.button.title = label;
-
       }
-
       // Let Quarto recalculate the sidebar and table of contents positions.
-
       window.dispatchEvent(new Event("resize"));
-
       positionButtons();
-
     };
-
-
 
     desktop.addEventListener("change", update);
-
     window.addEventListener("resize", positionButtons);
-
     update();
-
   };
 
-
-
   if (document.readyState === "loading") {
-
     document.addEventListener("DOMContentLoaded", initializeSidebarToggle, { once: true });
-
   } else {
-
     initializeSidebarToggle();
-
   }
-
 })();
-
 </script>
-
 <script>
-
 (() => {
-
   let mathJaxReady;
-
   const waitForMathJax = () => mathJaxReady ||= (async () => {
-
     if (!globalThis.MathJax?.startup?.promise && !globalThis.MathJax?.typesetPromise) {
-
       const script = document.querySelector('script[src*="mathjax" i]');
-
       if (!script) return;
-
       await new Promise((resolve) => {
-
         const loaded = () => {
-
           script.removeEventListener("load", loaded);
-
           script.removeEventListener("error", loaded);
-
           resolve();
-
         };
-
         script.addEventListener("load", loaded, { once: true });
-
         script.addEventListener("error", loaded, { once: true });
-
       });
-
     }
-
     await globalThis.MathJax?.startup?.promise;
-
     return globalThis.MathJax;
-
   })();
-
-
 
   const initializeTheoremFullscreen = () => {
-
     const blocks = document.querySelectorAll(
-
       "#quarto-document-content .theorem:not(.exercise)"
-
     );
 
-
-
     if (blocks.length === 0 || document.getElementById("theorem-fullscreen-dialog")) {
-
       return;
-
     }
-
-
 
     const dialog = document.createElement("dialog");
-
     dialog.id = "theorem-fullscreen-dialog";
-
     dialog.innerHTML = `
-
       <div class="theorem-fullscreen-panel">
-
         <button class="theorem-fullscreen-close" type="button" aria-label="Zamknij">×</button>
-
         <div class="theorem-fullscreen-content"></div>
-
       </div>
-
     `;
-
     document.body.append(dialog);
 
-
-
     const content = dialog.querySelector(".theorem-fullscreen-content");
-
     const closeButton = dialog.querySelector(".theorem-fullscreen-close");
-
     let lastTrigger = null;
 
-
-
     const typesetCopy = async (copy) => {
-
       try {
-
         const mathJax = await waitForMathJax();
-
         if (!dialog.open || !copy.isConnected || !mathJax?.typesetPromise) return;
-
         try {
-
           await mathJax.typesetPromise([copy]);
-
         } finally {
-
           // The dialog may have been closed while MathJax was loading a font.
-
           if (!dialog.open || !copy.isConnected) mathJax.typesetClear?.([copy]);
-
         }
-
       } catch (error) {
-
         console.warn("Nie udało się złożyć wzorów w powiększeniu.", error);
-
       }
-
     };
-
-
 
     const closeDialog = () => {
-
       if (dialog.open) {
-
         dialog.close();
-
       }
-
     };
-
-
 
     const openDialog = (block, trigger) => {
-
       const copy = block.cloneNode(true);
-
       const title = block.querySelector(".theorem-title")?.textContent.trim() ||
-
         "Definicja, przykład lub twierdzenie";
-
       const includeSelector = block.dataset.fullscreenInclude;
 
-
-
       copy.classList.add("theorem-fullscreen-copy");
-
       copy.removeAttribute("data-fullscreen-include");
 
-
-
       if (includeSelector) {
-
         document.querySelectorAll(includeSelector).forEach((element) => {
-
           const includedCopy = element.cloneNode(true);
-
           includedCopy.classList.add("theorem-fullscreen-extra");
-
           copy.append(includedCopy);
-
         });
-
       }
-
-
 
       copy.removeAttribute("id");
-
       copy.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
-
       copy.querySelectorAll(".theorem-expand-button").forEach((button) => button.remove());
-
       copy.querySelectorAll(".theorem-expand-trigger").forEach((element) => {
-
         element.classList.remove("theorem-expand-trigger");
-
         element.removeAttribute("role");
-
         element.removeAttribute("tabindex");
-
         element.removeAttribute("title");
-
         element.removeAttribute("aria-haspopup");
-
         element.removeAttribute("aria-controls");
-
       });
 
-
-
       globalThis.MathJax?.typesetClear?.([content]);
-
       content.replaceChildren(copy);
-
       dialog.setAttribute("aria-label", title);
-
       lastTrigger = trigger;
-
       dialog.showModal();
-
       closeButton.focus();
-
       void typesetCopy(copy);
-
     };
 
-
-
     closeButton.addEventListener("click", closeDialog);
-
     dialog.addEventListener("click", (event) => {
-
       if (event.target === dialog) {
-
         closeDialog();
-
       }
-
     });
-
     dialog.addEventListener("close", () => {
-
       globalThis.MathJax?.typesetClear?.([content]);
-
       content.replaceChildren();
-
       lastTrigger?.focus();
-
       lastTrigger = null;
-
     });
-
-
 
     blocks.forEach((block) => {
-
       if (block.dataset.fullscreenReady === "true") {
-
         return;
-
       }
-
       block.dataset.fullscreenReady = "true";
 
-
-
       const title = block.querySelector(".theorem-title");
-
       const label = title?.textContent.trim() || "definicję, przykład lub twierdzenie";
-
       const button = document.createElement("button");
-
       button.type = "button";
-
       button.className = "theorem-expand-button";
-
       button.title = `Powiększ: ${label}`;
-
       button.setAttribute("aria-label", `Powiększ: ${label}`);
-
       button.setAttribute("aria-haspopup", "dialog");
-
       button.setAttribute("aria-controls", dialog.id);
-
       button.innerHTML = `
-
         <svg viewBox="0 0 24 24" aria-hidden="true">
-
           <path d="M8 3H3v5 M16 3h5v5 M21 16v5h-5 M8 21H3v-5"></path>
-
         </svg>
-
       `;
-
       button.addEventListener("click", () => openDialog(block, button));
-
       block.append(button);
 
-
-
       if (title) {
-
         title.classList.add("theorem-expand-trigger");
-
         title.setAttribute("role", "button");
-
         title.setAttribute("tabindex", "0");
-
         title.setAttribute("title", `Powiększ: ${label}`);
-
         title.setAttribute("aria-haspopup", "dialog");
-
         title.setAttribute("aria-controls", dialog.id);
-
         title.addEventListener("click", () => openDialog(block, title));
-
         title.addEventListener("keydown", (event) => {
-
           if (event.key === "Enter" || event.key === " ") {
-
             event.preventDefault();
-
             openDialog(block, title);
-
           }
-
         });
-
       }
-
     });
-
   };
 
-
-
   if (document.readyState === "loading") {
-
     document.addEventListener("DOMContentLoaded", initializeTheoremFullscreen, { once: true });
-
   } else {
-
     initializeTheoremFullscreen();
-
   }
-
 })();
-
 </script>
-
 <script>
-
 (() => {
-
   const scheduledMath = new WeakSet();
-
   let mathJaxReady;
-
   const waitForMathJax = () => mathJaxReady ||= (async () => {
-
     if (!globalThis.MathJax?.startup?.promise && !globalThis.MathJax?.typesetPromise) {
-
       const script = document.querySelector('script[src*="mathjax" i]');
-
       if (!script) return;
-
       await new Promise((resolve) => {
-
         const loaded = () => {
-
           script.removeEventListener("load", loaded);
-
           script.removeEventListener("error", loaded);
-
           resolve();
-
         };
-
         script.addEventListener("load", loaded, { once: true });
-
         script.addEventListener("error", loaded, { once: true });
-
       });
-
     }
-
     await globalThis.MathJax?.startup?.promise;
-
     return globalThis.MathJax;
-
   })();
 
-
-
   const typesetPreviewMath = (root) => {
-
     if (!globalThis.MathJax && !document.querySelector?.('script[src*="mathjax" i]')) return;
-
     const formulas = [...root.querySelectorAll(".tippy-content .math")]
-
       .filter((formula) => !scheduledMath.has(formula) && !formula.querySelector("mjx-container"));
-
     if (!formulas.length) return;
-
     // MathJax mutates this subtree too; schedule each source element only once.
-
     formulas.forEach((formula) => scheduledMath.add(formula));
-
     void waitForMathJax().then(async (mathJax) => {
-
       const attached = formulas.filter((formula) => formula.isConnected && !formula.querySelector("mjx-container"));
-
       if (!attached.length || !mathJax?.typesetPromise) return;
-
       try {
-
         await mathJax.typesetPromise(attached);
-
       } finally {
-
         const removed = attached.filter((formula) => !formula.isConnected);
-
         if (removed.length) mathJax.typesetClear?.(removed);
-
       }
-
     }).catch((error) => console.warn("Nie udało się złożyć wzorów w podglądzie.", error));
-
   };
-
-
 
   const fixPreviewUrls = (root) => {
-
     const reference = root._tippy?.reference;
-
     if (!reference?.matches("a.quarto-xref")) return;
 
-
-
     // Quarto copies HTML from the referenced page into the current page.
-
     // Relative image and link URLs must still use the referenced page as base.
-
     const base = new URL(reference.getAttribute("href"), document.baseURI);
-
     root.querySelectorAll(".tippy-content img[src], .tippy-content a[href]")
-
       .forEach((element) => {
-
         const attribute = element.tagName === "IMG" ? "src" : "href";
-
         const value = element.getAttribute(attribute);
-
         if (value && !/^(?:[a-z][a-z\d+.-]*:|\/\/|\/)/i.test(value)) {
-
           element.setAttribute(attribute, new URL(value, base).href);
-
         }
-
       });
-
   };
-
-
 
   const initializeXrefPreviews = () => {
-
     // Quarto reads cross-page fragments with new URL(href), without a base.
-
     document.querySelectorAll("a.quarto-xref[href]").forEach((reference) => {
-
       const href = reference.getAttribute("href");
-
       if (href && !href.startsWith("#")) {
-
         reference.setAttribute("href", new URL(href, document.baseURI).href);
-
       }
-
     });
-
     const observer = new MutationObserver((mutations) => {
-
       const roots = new Set();
-
       mutations.forEach((mutation) => {
-
         const root = mutation.target.parentElement?.closest("[data-tippy-root]");
-
         if (root) roots.add(root);
-
         if (mutation.target instanceof Element && mutation.target.matches("[data-tippy-root]")) {
-
           roots.add(mutation.target);
-
         }
-
         mutation.addedNodes.forEach((node) => {
-
           if (!(node instanceof Element)) return;
-
           if (node.matches("[data-tippy-root]")) roots.add(node);
-
           node.querySelectorAll("[data-tippy-root]").forEach((root) => roots.add(root));
-
         });
-
       });
-
       roots.forEach((root) => {
-
         fixPreviewUrls(root);
-
         typesetPreviewMath(root);
-
       });
-
     });
-
     observer.observe(document.body, { childList: true, subtree: true });
-
   };
 
-
-
   if (document.readyState === "loading") {
-
     document.addEventListener("DOMContentLoaded", initializeXrefPreviews, { once: true });
-
   } else {
-
     initializeXrefPreviews();
-
   }
-
 })();
-
 </script>
-
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl" xml:lang="pl"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Środowiska, agenty, DFS. – Podstawowe Algorytmy Sztucznej Inteligencji</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../zadania/lista-01-grafy.html" rel="next">
+<link href="../wykłady/06-role.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-9284228ca7e91ca044f135275a559bce.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Brak wyników",
+    "search-matching-documents-text": "dopasowane dokumenty",
+    "search-copy-link-title": "Kopiuj link do wyszukiwania",
+    "search-hide-matches-text": "Ukryj dodatkowe dopasowania",
+    "search-more-match-text": "więcej dopasowań w tym dokumencie",
+    "search-more-matches-text": "więcej dopasowań w tym dokumencie",
+    "search-clear-button-title": "Wyczyść",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Anuluj",
+    "search-submit-button-title": "Zatwierdź",
+    "search-label": "Szukaj"
+  }
+}</script>
+<script>
+window.MathJax = {
+  output: {
+    font: "mathjax-modern",
+    fontPath: "https://cdn.jsdelivr.net/npm/@mathjax/%%FONT%%-font@4.1.3"
+  },
+  startup: {
+    ready() {
+      MathJax.startup.defaultReady();
+      window.Quarto = window.Quarto || {};
+      window.Quarto.typesetMath = (element) =>
+        MathJax.startup.promise.then(() => MathJax.typesetPromise([element]));
+    }
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml-nofont.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Przełącz pasek boczny" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../wykłady/grafy.html">Wykłady</a></li><li class="breadcrumb-item"><a href="../wykłady/07-srodowiska-agenty.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Środowiska, agenty, DFS.</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Przełącz pasek boczny" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Szukaj" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../assets/krasnal-horyzont.svg" alt="Podstawowe Algorytmy Sztucznej Inteligencji — krasnal spacerujący po kolorowym grafie ku horyzontowi" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/krasnal-horyzont.svg" alt="Podstawowe Algorytmy Sztucznej Inteligencji — krasnal spacerujący po kolorowym grafie ku horyzontowi" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Podstawowe Algorytmy Sztucznej Inteligencji</a>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Szukaj"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container">
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Wprowadzenie</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Wykłady</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Przełącz sekcję">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a>
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../wykłady/grafy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Grafy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../wykłady/siec_www.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sieć WWW i macierz sąsiedztwa</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../wykłady/centralnosc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Centralność</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../wykłady/pagerank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">PageRank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../wykłady/05-rdzenie-spolecznosci.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../wykłady/06-role.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Role</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../wykłady/07-srodowiska-agenty.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Środowiska, agenty, DFS.</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Listy zadań</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Przełącz sekcję">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a>
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../zadania/lista-01-grafy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Grafy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../zadania/lista-02-siec-www.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sieć WWW i macierz sąsiedztwa</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../zadania/lista-03-centralnosc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Centralność</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../zadania/lista-04-pagerank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">PageRank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../zadania/lista-05-rdzenie-spolecznosci.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../zadania/lista-06-role.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Role</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Notatniki</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Przełącz sekcję">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a>
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../notatniki/networkx.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">NetworkX</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../notatniki/siec-www-centralnosc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sieć WWW, centralność i PageRank</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../notatniki/rdzenie-spolecznosci.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Spis treści</h2>
+
+  <ul>
+  <li><a href="#trzy-problemy" id="toc-trzy-problemy" class="nav-link active" data-scroll-target="#trzy-problemy"><span class="header-section-number">7.1</span> Trzy problemy</a>
+  <ul class="collapse">
+  <li><a href="#podróżnik" id="toc-podróżnik" class="nav-link" data-scroll-target="#podróżnik"><span class="header-section-number">7.1.1</span> Podróżnik</a></li>
+  <li><a href="#problem-hetmanów" id="toc-problem-hetmanów" class="nav-link" data-scroll-target="#problem-hetmanów"><span class="header-section-number">7.1.2</span> Problem hetmanów</a></li>
+  <li><a href="#gra-knutha" id="toc-gra-knutha" class="nav-link" data-scroll-target="#gra-knutha"><span class="header-section-number">7.1.3</span> Gra Knutha</a></li>
+  </ul></li>
+  <li><a href="#środowisko" id="toc-środowisko" class="nav-link" data-scroll-target="#środowisko"><span class="header-section-number">7.2</span> Środowisko</a>
+  <ul class="collapse">
+  <li><a href="#sekwencja-działań-i-jej-koszt" id="toc-sekwencja-działań-i-jej-koszt" class="nav-link" data-scroll-target="#sekwencja-działań-i-jej-koszt"><span class="header-section-number">7.2.1</span> Sekwencja działań i jej koszt</a></li>
+  </ul></li>
+  <li><a href="#agent" id="toc-agent" class="nav-link" data-scroll-target="#agent"><span class="header-section-number">7.3</span> Agent</a></li>
+  <li><a href="#środowiska-w-naszych-przykładach" id="toc-środowiska-w-naszych-przykładach" class="nav-link" data-scroll-target="#środowiska-w-naszych-przykładach"><span class="header-section-number">7.4</span> Środowiska w naszych przykładach</a>
+  <ul class="collapse">
+  <li><a href="#środowisko-podróżnika" id="toc-środowisko-podróżnika" class="nav-link" data-scroll-target="#środowisko-podróżnika"><span class="header-section-number">7.4.1</span> Środowisko podróżnika</a></li>
+  <li><a href="#środowisko-hetmanów" id="toc-środowisko-hetmanów" class="nav-link" data-scroll-target="#środowisko-hetmanów"><span class="header-section-number">7.4.2</span> Środowisko hetmanów</a></li>
+  <li><a href="#środowisko-gry-knutha" id="toc-środowisko-gry-knutha" class="nav-link" data-scroll-target="#środowisko-gry-knutha"><span class="header-section-number">7.4.3</span> Środowisko gry Knutha</a></li>
+  </ul></li>
+  <li><a href="#graf-stanów" id="toc-graf-stanów" class="nav-link" data-scroll-target="#graf-stanów"><span class="header-section-number">7.5</span> Graf stanów</a></li>
+  <li><a href="#sec-przeszukiwanie-w-glab" id="toc-sec-przeszukiwanie-w-glab" class="nav-link" data-scroll-target="#sec-przeszukiwanie-w-glab"><span class="header-section-number">7.6</span> Przeszukiwanie w głąb</a>
+  <ul class="collapse">
+  <li><a href="#dfs-dla-drzew" id="toc-dfs-dla-drzew" class="nav-link" data-scroll-target="#dfs-dla-drzew"><span class="header-section-number">7.6.1</span> DFS dla drzew</a></li>
+  <li><a href="#sec-dfs-dowolny-graf" id="toc-sec-dfs-dowolny-graf" class="nav-link" data-scroll-target="#sec-dfs-dowolny-graf"><span class="header-section-number">7.6.2</span> DFS dla dowolnego grafu stanów</a></li>
+  <li><a href="#sec-dfs-dzialania-odwrotne" id="toc-sec-dfs-dzialania-odwrotne" class="nav-link" data-scroll-target="#sec-dfs-dzialania-odwrotne"><span class="header-section-number">7.6.3</span> DFS z usuwaniem działań przeciwnych</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../wykłady/grafy.html">Wykłady</a></li><li class="breadcrumb-item"><a href="../wykłady/07-srodowiska-agenty.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Środowiska, agenty, DFS.</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-srodowiska-agenty" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Środowiska, agenty, DFS.</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+
+
+
+  </div>
+
+
+
+</header>
+
+
+<p>W tym rozdziale wprowadzamy pojęcia <strong>środowiska</strong> i <strong>agenta</strong>. Przeanalizujemy również kilka wersji algorytmu przeszukiwania wgłąb.</p>
+<section id="trzy-problemy" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="trzy-problemy"><span class="header-section-number">7.1</span> Trzy problemy</h2>
+<section id="podróżnik" class="level3" data-number="7.1.1">
+<h3 data-number="7.1.1" class="anchored" data-anchor-id="podróżnik"><span class="header-section-number">7.1.1</span> Podróżnik</h3>
+<p>Wyobraźmy sobie, że podróżnik jest we <strong>Wrocławiu</strong> i chce dotrzeć do <strong>Warszawy</strong>. Ma mapę miast i łączących je dróg. Może przejechać do dowolnego miasta połączonego drogą z miastem, w którym aktualnie się znajduje. Chce pokonać możliwie mało kilometrów.</p>
+<div id="fig-agenty-mapa" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Ważony graf nieskierowany ośmiu polskich miast. Wrocław jest oznaczony jako start, a Warszawa jako cel. Trasa Wrocław–Łódź–Warszawa ma dwie krawędzie i koszt 590. Najkrótsza trasa prowadzi przez Poznań i Łódź, ma trzy krawędzie i koszt 520.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-agenty-mapa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="generated/agenty-mapa.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Rysunek&nbsp;7.1: Mapa podróżnika. Wagi są umownymi długościami odcinków w kilometrach; każdą krawędź można pokonać w obu kierunkach."><img src="generated/agenty-mapa.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Ważony graf nieskierowany ośmiu polskich miast. Wrocław jest oznaczony jako start, a Warszawa jako cel. Trasa Wrocław–Łódź–Warszawa ma dwie krawędzie i koszt 590. Najkrótsza trasa prowadzi przez Poznań i Łódź, ma trzy krawędzie i koszt 520."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-agenty-mapa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Rysunek&nbsp;7.1: Mapa podróżnika. Wagi są umownymi długościami odcinków w kilometrach; każdą krawędź można pokonać w obu kierunkach.
+</figcaption>
+</figure>
+</div>
+<p>Na przykład podróżnik może wybrać trasę</p>
+<p><span class="math display">\[
+\text{Wrocław}\longrightarrow\text{Łódź}\longrightarrow\text{Warszawa}.
+\]</span></p>
+<p>Jej koszt wynosi <span class="math inline">\(450+140=590\)</span>. Podróżnik może też pojechać przez Poznań i Łódź, uzyskując koszt <span class="math inline">\(180+200+140=520\)</span>. Ta druga trasa jest najkrótsza pod względem sumy wag i ma trzy krawędzie. Zadaniem podróżnika jest znalezienie trasy o najmniejszym koszcie, a nie o najmniejszej liczbie krawędzi.</p>
+</section>
+<section id="problem-hetmanów" class="level3" data-number="7.1.2">
+<h3 data-number="7.1.2" class="anchored" data-anchor-id="problem-hetmanów"><span class="header-section-number">7.1.2</span> Problem hetmanów</h3>
+<p>Gracz chce ustawić <span class="math inline">\(n\)</span> hetmanów na szachownicy <span class="math inline">\(n\times n\)</span> tak, aby żadne dwa się nie atakowały. Hetman atakuje pola w swoim wierszu, kolumnie i na obu przekątnych. Żadne dwa hetmany nie mogą więc stać w tym samym wierszu, w tej samej kolumnie ani na tej samej przekątnej. Klasycznie rozważa się wersję dla <span class="math inline">\(n=8\)</span>, zwaną problemem ośmiu hetmanów, poniżej dla łatwiejszego zobrazowania problemu rozważmy wersję dla <span class="math inline">\(n=4\)</span>.</p>
+<p>Chcemy znaleźć rozwiązanie. Zaczynamy od pustej szachownicy. W każdym kroku stawiamy jednego hetmana w kolejnym wierszu od góry, wybierając pole, którego nie atakuje żaden z wcześniej ustawionych hetmanów. Chcemy w ten sposób ustawić wszystkie <span class="math inline">\(n\)</span> figur.</p>
+<div id="fig-agenty-hetmani" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Dwie szachownice cztery na cztery. Po lewej hetmany stoją w polach: wiersz pierwszy, kolumna pierwsza oraz wiersz drugi, kolumna trzecia. Wszystkie pola trzeciego wiersza są zaznaczone jako atakowane. Po prawej cztery hetmany stoją w kolejnych wierszach w kolumnach 2, 4, 1 i 3; żadne dwa się nie atakują.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-agenty-hetmani-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="generated/agenty-hetmani.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Rysunek&nbsp;7.2: Przykład dla czterech hetmanów. Po lewej częściowe ustawienie, którego nie da się uzupełnić: wszystkie pola trzeciego wiersza są atakowane. Po prawej poprawne rozwiązanie."><img src="generated/agenty-hetmani.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Dwie szachownice cztery na cztery. Po lewej hetmany stoją w polach: wiersz pierwszy, kolumna pierwsza oraz wiersz drugi, kolumna trzecia. Wszystkie pola trzeciego wiersza są zaznaczone jako atakowane. Po prawej cztery hetmany stoją w kolejnych wierszach w kolumnach 2, 4, 1 i 3; żadne dwa się nie atakują."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-agenty-hetmani-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Rysunek&nbsp;7.2: Przykład dla czterech hetmanów. Po lewej częściowe ustawienie, którego nie da się uzupełnić: wszystkie pola trzeciego wiersza są atakowane. Po prawej poprawne rozwiązanie.
+</figcaption>
+</figure>
+</div>
+<p>Nie każde częściowe ustawienie da się uzupełnić do rozwiązania. W lewym przykładzie nie ma dopuszczalnego ruchu w trzecim wierszu. Poprawne rozwiązanie po prawej otrzymujemy, wybierając w kolejnych wierszach kolumny <span class="math inline">\(2,4,1,3\)</span>.</p>
+</section>
+<section id="gra-knutha" class="level3" data-number="7.1.3">
+<h3 data-number="7.1.3" class="anchored" data-anchor-id="gra-knutha"><span class="header-section-number">7.1.3</span> Gra Knutha</h3>
+<p>W naszym wariancie gry Knutha matematyk zaczyna od liczby <span class="math inline">\(3\)</span> i chce otrzymać zadaną dodatnią liczbę całkowitą, na przykład <span class="math inline">\(2\)</span>. W każdym kroku może wykonać jedną z następujących operacji:</p>
+<ul>
+<li>obliczyć pierwiastek kwadratowy z aktualnej liczby;</li>
+<li>wziąć jej podłogę, czyli największą liczbę całkowitą nie większą od niej;</li>
+<li>obliczyć jej silnię, jeżeli aktualna liczba jest całkowita.</li>
+</ul>
+<p>Chce osiągnąć cel za pomocą możliwie małej liczby operacji. Liczbę <span class="math inline">\(2\)</span> można otrzymać następująco:</p>
+<p><span class="math display">\[
+3\xrightarrow{!}6
+\xrightarrow{\sqrt{\cdot}}\sqrt{6}
+\xrightarrow{\lfloor\cdot\rfloor}2.
+\]</span></p>
+<p>Łączna liczba ruchów wynosi <span class="math inline">\(3\)</span>.</p>
+</section>
+</section>
+<section id="środowisko" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="środowisko"><span class="header-section-number">7.2</span> Środowisko</h2>
+<div id="def-srodowisko" class="definition-boxed theorem definition">
+<p><span class="theorem-title"><strong>Definicja 7.1 (Środowisko, definicja podstawowa)</strong></span> <strong>Środowisko</strong> modeluje zagadnienie, w którym mamy określone stany i działania (ruchy). W najprostszej wersji środowisko składa się z:</p>
+<ol type="1">
+<li><strong>Zbioru stanów <span class="math inline">\(S\)</span></strong>. Stan opisuje aktualną sytuację.</li>
+<li><strong>Stanu początkowego <span class="math inline">\(s_0\in S\)</span></strong>.</li>
+<li><strong>Działań (ruchów).</strong> Dla każdego stanu <span class="math inline">\(s\in S\)</span> określamy zbiór <span class="math inline">\(A_s\)</span> działań, które można w nim wykonać.</li>
+<li><strong>Funkcji przejścia <span class="math inline">\(T\)</span>.</strong> Wartość <span class="math inline">\(T(s,a)\)</span> oznacza stan, który otrzymamy po wykonaniu działania <span class="math inline">\(a\in A_s\)</span> w stanie <span class="math inline">\(s\)</span>.</li>
+<li><strong>Zbiór stanów docelowych <span class="math inline">\(F\subseteq S\)</span></strong>. Po osiągnięciu jednego z tych stanów zadanie uznajemy za wykonane.</li>
+<li><strong>Kosztu działania w danym stanie</strong>. Wartość <span class="math inline">\(c(s,a)\)</span> oznacza koszt wykonania działania <span class="math inline">\(a\in A_s\)</span> w stanie <span class="math inline">\(s\)</span>.</li>
+</ol>
+</div>
+<p>To, co zapamiętujemy w stanie, zależy od problemu. Dla naszego podróżnika wystarczy aktualne miasto. W problemie hetmanów potrzebne są pozycje dotychczas ustawionych figur, a w grze Knutha aktualna liczba. Opis stanu powinien zawierać informacje potrzebne do wyznaczenia dostępnych działań, ich skutków i kosztów.</p>
+<section id="sekwencja-działań-i-jej-koszt" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="sekwencja-działań-i-jej-koszt"><span class="header-section-number">7.2.1</span> Sekwencja działań i jej koszt</h3>
+<p>Założmy, że zaczęliśmy w stanie początkowym <span class="math inline">\(s_0\)</span> i wykonaliśmy działanie <span class="math inline">\(a_0\in A_{s_0}\)</span>, znaleźliśmy się w stanie <span class="math inline">\(s_1 = T(s_0,a_0)\)</span>, wykonaliśmy działanie <span class="math inline">\(a_1\in A_{s_1}\)</span>, znaleźliśmy się w stanie <span class="math inline">\(s_2 = T(s_1,a_1)\)</span>, i tak dalej. Otrzymaliśmy w ten sposób sekwencję:</p>
+<p><span class="math display">\[
+S=s_0\xrightarrow{a_0}s_1\xrightarrow{a_1}\cdots\xrightarrow{a_{k-1}}s_k.
+\]</span></p>
+<p>Gdzie</p>
+<p><span class="math display">\[
+a_i\in A_{s_i},\qquad s_{i+1}=T(s_i,a_i)
+\quad\text{dla }i=0,\ldots,k-1.
+\]</span></p>
+<p>Całkowity koszt tej sekwencji wynosi</p>
+<p><span class="math display">\[
+C(S)=\sum_{i=0}^{k-1}c(s_i,a_i).
+\]</span></p>
+<p><strong>Rozwiązaniem</strong> nawywamy sekwencję działań prowadząca ze stanu początkowego do stanu docelowego, czyli taką, dla której <span class="math inline">\(s_k\in F\)</span>. <strong>Rozwiązanie optymalne</strong> to rozwiązanie, które ma najmniejszy koszt wśród wszystkich rozwiązań.</p>
+</section>
+</section>
+<section id="agent" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="agent"><span class="header-section-number">7.3</span> Agent</h2>
+<div id="def-agent" class="definition-boxed theorem definition">
+<p><span class="theorem-title"><strong>Definicja 7.2 (Agent)</strong></span> W rozważanych zadaniach <strong>agent</strong> jest programem, który, mając informację o środowisku, wybiera działania, aby osiągnąć stan docelowy przy możliwie małym koszcie całej sekwencji działań.</p>
+</div>
+<p>Agentem może być program planujący podróż, program ustawiający hetmany albo program wybierający operacje w grze Knutha. Środowisko określa dostępne możliwości i ich skutki, a agent decyduje, z których skorzystać.</p>
+</section>
+<section id="środowiska-w-naszych-przykładach" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="środowiska-w-naszych-przykładach"><span class="header-section-number">7.4</span> Środowiska w naszych przykładach</h2>
+<section id="środowisko-podróżnika" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="środowisko-podróżnika"><span class="header-section-number">7.4.1</span> Środowisko podróżnika</h3>
+<p>Niech <span class="math inline">\(G=(V,E,w)\)</span> będzie ważonym grafem skierowanym otrzymanym z mapy na rysunku <a href="#fig-agenty-mapa" class="quarto-xref"><span>7.1</span></a>. Każdy odcinek reprezentujemy dwiema krawędziami o przeciwnych zwrotach i tej samej wadze. Początek i koniec krawędzi <span class="math inline">\(e\)</span> oznaczamy przez <span class="math inline">\(s(e)\)</span> i <span class="math inline">\(t(e)\)</span>.</p>
+<ul>
+<li><strong>Stany:</strong> <span class="math inline">\(S=V\)</span>, czyli zbiór ośmiu miast na mapie.</li>
+<li><strong>Stan początkowy:</strong> <span class="math inline">\(s_0=\text{Wrocław}\)</span>.</li>
+<li><strong>Działania:</strong> zbiór <span class="math inline">\(A_v\)</span> składa się z krawędzi wychodzących z miasta <span class="math inline">\(v\)</span>: <span class="math display">\[
+A_v=\{e\in E:s(e)=v\} = \{v \to u \in E\}.
+\]</span> Wybór krawędzi <span class="math inline">\(v\to u\)</span> oznacza przejazd z <span class="math inline">\(v\)</span> do <span class="math inline">\(u\)</span>.</li>
+<li><strong>Model przejścia:</strong> <span class="math inline">\(T(v,v\to u)=u\)</span>. Po przejechaniu krawędzi znajdujemy się w jej końcu.</li>
+<li><strong>Stany docelowe:</strong> <span class="math inline">\(F=\{\text{Warszawa}\}\)</span>.</li>
+<li><strong>Koszt:</strong> <span class="math inline">\(c(v,v\to u)=w(v\to u)\)</span>, czyli długość wybranego odcinka. Koszt całej podróży jest sumą długości przejechanych odcinków.</li>
+</ul>
+<p>Na przykład <span class="math inline">\(A_{\text{Wrocław}}\)</span> składa się z krawędzi <span class="math inline">\(\text{Wrocław}\to\text{Poznań}\)</span>, <span class="math inline">\(\text{Wrocław}\to\text{Łódź}\)</span> oraz <span class="math inline">\(\text{Wrocław}\to\text{Katowice}\)</span>. Dla najkrótszej trasy, prowadzącej przez Poznań i Łódź, kolejne działania to</p>
+<p><span class="math display">\[
+\begin{aligned}
+a_0&amp;=\text{Wrocław}\to\text{Poznań},\\
+a_1&amp;=\text{Poznań}\to\text{Łódź},\\
+a_2&amp;=\text{Łódź}\to\text{Warszawa}.
+\end{aligned}
+\]</span></p>
+<p>Odpowiada im sekwencja stanów</p>
+<p><span class="math display">\[
+\text{Wrocław}\xrightarrow{a_0}\text{Poznań}
+\xrightarrow{a_1}\text{Łódź}\xrightarrow{a_2}\text{Warszawa}.
+\]</span></p>
+<p>Koszt tej sekwencji wynosi <span class="math inline">\(w(a_0)+w(a_1)+w(a_2)=180+200+140=520\)</span>.</p>
+</section>
+<section id="środowisko-hetmanów" class="level3" data-number="7.4.2">
+<h3 data-number="7.4.2" class="anchored" data-anchor-id="środowisko-hetmanów"><span class="header-section-number">7.4.2</span> Środowisko hetmanów</h3>
+<p>Ustalamy rozmiar szachownicy <span class="math inline">\(n\)</span>. Wiersze numerujemy od góry, a kolumny od lewej, w obu przypadkach od <span class="math inline">\(1\)</span> do <span class="math inline">\(n\)</span>. Stan zapisujemy jako ciąg <span class="math inline">\(s=(q_1,\ldots,q_k)\)</span>, gdzie <span class="math inline">\(q_i\)</span> jest numerem kolumny hetmana w wierszu <span class="math inline">\(i\)</span>.</p>
+<ul>
+<li><strong>Stany:</strong> zbiór <span class="math inline">\(S\)</span> wszystkich ciągów <span class="math inline">\((q_1,\ldots,q_k)\)</span>, gdzie <span class="math inline">\(0\leq k\leq n\)</span>, <span class="math inline">\(q_i\in\{1,\ldots,n\}\)</span> i żadne dwa hetmany się nie atakują, czyli dla <span class="math inline">\(1\leq i&lt;j\leq k\)</span> zachodzi <span class="math display">\[
+q_i\ne q_j\qquad\text{oraz}\qquad |q_i-q_j|\ne j-i.
+\]</span></li>
+<li><strong>Stan początkowy:</strong> <span class="math inline">\(s_0=()\)</span>, czyli ciąg pusty, opisujący pustą szachownicę.</li>
+<li><strong>Działania:</strong> dla <span class="math inline">\(s=(q_1,\ldots,q_k)\)</span> i <span class="math inline">\(k&lt;n\)</span> zbiór <span class="math inline">\(A_s\)</span> zawiera numery kolumn, w których można bezpiecznie postawić hetmana w wierszu <span class="math inline">\(k+1\)</span>. Kolumna <span class="math inline">\(j\)</span> jest dopuszczalna, gdy <span class="math display">\[
+j\ne q_i\qquad\text{oraz}\qquad |j-q_i|\ne k+1-i
+\]</span> dla każdego <span class="math inline">\(i=1,\ldots,k\)</span>. Dla <span class="math inline">\(k=n\)</span> przyjmujemy <span class="math inline">\(A_s=\varnothing\)</span>.</li>
+<li><strong>Model przejścia:</strong> postawienie hetmana w kolumnie <span class="math inline">\(j\in A_s\)</span> dopisuje tę kolumnę do ciągu: <span class="math display">\[
+T((q_1,\ldots,q_k),j)=(q_1,\ldots,q_k,j).
+\]</span></li>
+<li><strong>Stany docelowe:</strong> <span class="math inline">\(F=\{(q_1,\ldots,q_n)\in S\}\)</span>, czyli wszystkie ciągi długości <span class="math inline">\(n\)</span> należące do <span class="math inline">\(S\)</span>. Odpowiadają one wszystkim poprawnym ustawieniom <span class="math inline">\(n\)</span> hetmanów.</li>
+<li><strong>Koszt:</strong> <span class="math inline">\(c(s,j)=1\)</span>. Każde rozwiązanie wymaga dokładnie <span class="math inline">\(n\)</span> działań i ma koszt <span class="math inline">\(n\)</span>, więc każde jest optymalne.</li>
+</ul>
+<p>Dla <span class="math inline">\(n=4\)</span> rozwiązaniu z prawej strony rysunku <a href="#fig-agenty-hetmani" class="quarto-xref"><span>7.2</span></a> odpowiada ścieżka</p>
+<p><span class="math display">\[
+()\xrightarrow{a_0=2}(2)\xrightarrow{a_1=4}(2,4)
+\xrightarrow{a_2=1}(2,4,1)\xrightarrow{a_3=3}(2,4,1,3).
+\]</span></p>
+<p>Stan <span class="math inline">\((1,3)\)</span> z lewej strony rysunku nie jest docelowy i nie ma dostępnych działań: <span class="math inline">\(A_{(1,3)}=\varnothing\)</span>.</p>
+</section>
+<section id="środowisko-gry-knutha" class="level3" data-number="7.4.3">
+<h3 data-number="7.4.3" class="anchored" data-anchor-id="środowisko-gry-knutha"><span class="header-section-number">7.4.3</span> Środowisko gry Knutha</h3>
+<p>Ustalamy dodatnią liczbę całkowitą <span class="math inline">\(m\)</span>, którą chcemy otrzymać.</p>
+<ul>
+<li><strong>Stany:</strong> <span class="math inline">\(S=[1,\infty)\)</span>, czyli liczby rzeczywiste nie mniejsze od <span class="math inline">\(1\)</span>.</li>
+<li><strong>Stan początkowy:</strong> <span class="math inline">\(s_0=3\)</span>.</li>
+<li><strong>Działania:</strong> dla liczby całkowitej <span class="math inline">\(x\)</span> mamy <span class="math display">\[
+A_x=\{\text{pierwiastek},\text{podłoga},\text{silnia}\},
+\]</span> a dla liczby niecałkowitej <span class="math display">\[
+A_x=\{\text{pierwiastek},\text{podłoga}\}.
+\]</span></li>
+<li><strong>Model przejścia:</strong> <span class="math display">\[
+T(x,\text{pierwiastek})=\sqrt{x},\qquad
+T(x,\text{podłoga})=\lfloor x\rfloor,\qquad
+T(x,\text{silnia})=x!.
+\]</span> Ostatni wzór stosujemy tylko dla całkowitych <span class="math inline">\(x\)</span>.</li>
+<li><strong>Stany docelowe:</strong> <span class="math inline">\(F=\{m\}\)</span>; w naszym przykładzie <span class="math inline">\(m=2\)</span>.</li>
+<li><strong>Koszt:</strong> <span class="math inline">\(c(x,a)=1\)</span>. Koszt sekwencji jest liczbą wykonanych operacji.</li>
+</ul>
+<p>Wszystkie liczby osiągalne z <span class="math inline">\(3\)</span> są nie mniejsze od <span class="math inline">\(1\)</span>, dlatego taki zbiór stanów wystarcza.</p>
+</section>
+</section>
+<section id="graf-stanów" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="graf-stanów"><span class="header-section-number">7.5</span> Graf stanów</h2>
+<div id="def-graf-stanow" class="definition-boxed theorem definition">
+<p><span class="theorem-title"><strong>Definicja 7.3 (Graf stanów)</strong></span> <strong>Grafem stanów środowiska</strong> nazywamy ważony graf skierowany, w którym:</p>
+<ul>
+<li>wierzchołkami są stany należące do <span class="math inline">\(S\)</span>;</li>
+<li>dla każdego stanu <span class="math inline">\(s\)</span> i działania <span class="math inline">\(a\in A_s\)</span> mamy krawędź skierowaną z <span class="math inline">\(s\)</span> do <span class="math inline">\(T(s,a)\)</span>;</li>
+<li>waga tej krawędzi wynosi <span class="math inline">\(c(s,a)\)</span>.</li>
+</ul>
+<p>Krawędzie możemy dodatkowo opisać nazwami działań. Dopuszczamy pętle oraz krawędzie wielokrotne.</p>
+</div>
+<div id="fig-agenty-knuth" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Fragment grafu skierowanego z czternastoma stanami. Niebieska droga prowadzi od 3 przez 6 i pierwiastek z 6 do 2. Zielona gałąź prowadzi od 6 przez 720, pierwiastek z 720, 26, pierwiastek z 26, 5 i pierwiastek z 5 do 2. Inne gałęzie prowadzą do 1 przez pierwiastek z 3, pierwiastek czwartego stopnia z 6 lub pierwiastek z 2. Podłoga w stanach 3 i 6 daje pętle. Etykiety krawędzi zawierają wyłącznie symbole działań.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-agenty-knuth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="generated/agenty-knuth-3-2.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Rysunek&nbsp;7.3: Fragment grafu stanów gry Knutha. Niebiesko wyróżniono krótszą drogę do 2, a zielono alternatywną gałąź po wspólnym pierwszym kroku od 3 do 6. Pozostałe przejścia są szare. Krawędzie opisano symbolami działań. Nie pokazano wszystkich stanów ani wszystkich działań."><img src="generated/agenty-knuth-3-2.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:72.45%" alt="Fragment grafu skierowanego z czternastoma stanami. Niebieska droga prowadzi od 3 przez 6 i pierwiastek z 6 do 2. Zielona gałąź prowadzi od 6 przez 720, pierwiastek z 720, 26, pierwiastek z 26, 5 i pierwiastek z 5 do 2. Inne gałęzie prowadzą do 1 przez pierwiastek z 3, pierwiastek czwartego stopnia z 6 lub pierwiastek z 2. Podłoga w stanach 3 i 6 daje pętle. Etykiety krawędzi zawierają wyłącznie symbole działań."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-agenty-knuth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Rysunek&nbsp;7.3: Fragment grafu stanów gry Knutha. Niebiesko wyróżniono krótszą drogę do 2, a zielono alternatywną gałąź po wspólnym pierwszym kroku od 3 do 6. Pozostałe przejścia są szare. Krawędzie opisano symbolami działań. Nie pokazano wszystkich stanów ani wszystkich działań.
+</figcaption>
+</figure>
+</div>
+<p>W przypadku podróżnika otrzymujemy mapę, w której każdą krawędź nieskierowaną zastępujemy dwiema skierowanymi krawędziami o tej samej wadze. W problemie hetmanów wierzchołek reprezentuje częściowe lub pełne ustawienie figur, a krawędź postawienie jednego hetmana w kolejnym wierszu. W grze Knutha wierzchołkiem jest liczba, a krawędzią jedna operacja matematyczna.</p>
+<p>Sekwencji działań odpowiada droga w grafie stanów, a jej koszt jest sumą wag kolejnych krawędzi. <strong>Szukanie optymalnego rozwiązania jest więc szukaniem najkrótszej drogi ze stanu początkowego do jednego ze stanów docelowych</strong>, gdzie długość drogi mierzymy sumą wag.</p>
+<p>Graf podróżnika jest mały i możemy narysować go w całości. W problemie hetmanów graf stanów jest drzewem: każdemu niepustemu ustawieniu odpowiada dokładnie jeden poprzednik, otrzymany przez usunięcie ostatniego hetmana. Każda krawędź zwiększa liczbę figur o <span class="math inline">\(1\)</span>, a stany docelowe leżą na głębokości <span class="math inline">\(n\)</span>. Gra Knutha ma nieskończenie wiele stanów osiągalnych z <span class="math inline">\(3\)</span> (ale nie wszystkie liczby z przedziału <span class="math inline">\([1,\infty)\)</span> są osiągalne).</p>
+<p>Zauważmy, że w przykładzie z podróżnikiem środowisko zostało zadane jako baza danych (miasta i drogi). W problemie hetmanów i w grze Knutha środowisko jest opisane regułami, które pozwalają wyznaczać dostępne działania i ich skutki. W tym przypadku grafu stanów nie musimy (albo nawet nie możemy) wypisywać w całości. Znając stan i reguły, możemy wyznaczać jego następniki wtedy, gdy będą potrzebne.</p>
+</section>
+<section id="sec-przeszukiwanie-w-glab" class="level2 page-columns page-full" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="sec-przeszukiwanie-w-glab"><span class="header-section-number">7.6</span> Przeszukiwanie w głąb</h2>
+<p>W tym rozdziale opiszemy kilka wersji algorytmu <strong>przeszukiwania w głąb</strong> (ang. <em>depth-first search</em>, <strong>DFS</strong>). W tym algorytmie nasz agent jest bardzo niecierpliwy: wybiera jedno działanie i od razu przechodzi do następnego stanu. Wraca do poprzedniego stanu dopiero wtedy, gdy wyczerpie działania w bieżącym stanie.</p>
+<p>Przeszukiwanie w głąb nie wymaga żadnej dodatkowej informacji o środowisku poza tym, co jest potrzebne do wyznaczenia dostępnych działań i ich skutków. Jest to tzw. <strong>przeszukiwanie bez dodatkowej wiedzy</strong> (uninformed search). W szczególności środowisko jest stopniowo poznawane przez agenta w trakcie działania algorytmu. W kolejnych rozdziałach wprowadzimy algorytmy, które korzystają z dodatkowych informacji o środowisku i rozważanym problemie, niż tylko sam opis środowiska.</p>
+<section id="dfs-dla-drzew" class="level3" data-number="7.6.1">
+<h3 data-number="7.6.1" class="anchored" data-anchor-id="dfs-dla-drzew"><span class="header-section-number">7.6.1</span> DFS dla drzew</h3>
+<p>Najpierw rozważymy problem hetmanów, którego graf stanów jest drzewem. Skorzystamy z <strong>kolejki LIFO, czyli stosu</strong>. Skrót LIFO pochodzi od <em>last in, first out</em>: jako pierwszy zdejmujemy element, który dodaliśmy jako ostatni. Dodawanie i zdejmowanie odbywa się na tym samym końcu kolejki, nazywanym <strong>wierzchem stosu</strong>.</p>
+<p>Na stosie przechowujemy <strong>wpisy</strong> postaci <span class="math inline">\((s,R)\)</span>: stan <span class="math inline">\(s\)</span> oraz zbiór <span class="math inline">\(R\)</span> niewykorzystanych działań w tym stanie. Nowy wpis zawiera <strong>wszystkie</strong> działania ze zbioru <span class="math inline">\(A_s\)</span>, czyli początkowo <span class="math inline">\(R=A_s\)</span>.</p>
+<p>W jednym kroki algorytmu oglądamy wpis, powiedzmy <span class="math inline">\((s,R)\)</span> na wierzchu stosu, nie zdejmując go. Jeśli jego stan jest docelowy, kończymy i zwracamy ścieżkę zapisaną na stosie. W przeciwnym razie wybieramy jedno działanie <span class="math inline">\(a\in R\)</span>, usuwamy je z tego wpisu i przechodzimy do stanu <span class="math inline">\(u=T(s,a)\)</span>. Stan <span class="math inline">\(u\)</span> nazwywamy <strong>następnikiem</strong> <span class="math inline">\(s\)</span>, a <span class="math inline">\(s\)</span> <strong>rodzicem</strong> <span class="math inline">\(u\)</span>. Dokładamy wpis <span class="math inline">\((u,A_u)\)</span> do stosu i od razu kontynuujemy z nowego stanu. Wpis <span class="math inline">\((s,R - \{a\})\)</span> pozostaje na stosie i pamięta niewykorzystane działania.</p>
+<p><strong>Wpis zdejmujemy dopiero wtedy, gdy nie jest docelowy i nie ma już niewykorzystanych działań.</strong> Wracamy wtedy do poprzedniego wpisu. Takie cofnięcie nazywamy <strong>nawrotem</strong>. Pusty stos oznacza, że nie znaleźliśmy rozwiązania.</p>
+<div id="fig-algorytm-dfs-lifo" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram blokowy: utwórz stos K i włóż wpis z s zero i wszystkimi jego działaniami. Jeśli stos jest pusty, zakończ bez rozwiązania. Odczytaj wpis s, R z wierzchu stosu, nie zdejmując go. Jeśli s jest docelowy, zwróć ścieżkę ze stosu. Jeśli R jest pusty, zdejmij wpis i wróć do sprawdzenia stosu. W przeciwnym razie wybierz działanie a z R, usuń je z tego wpisu, wykonaj je i włóż wpis dla nowego stanu z wszystkimi jego działaniami. Wróć do sprawdzenia stosu.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-algorytm-dfs-lifo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/algorytm-dfs-lifo.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Rysunek&nbsp;7.4: Diagram blokowy DFS ze stosem wpisów dla drzewa stanów. Przez K oznaczamy stos, a przez R zbiór niewykorzystanych działań bieżącego wpisu."><img src="images/algorytm-dfs-lifo.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Diagram blokowy: utwórz stos K i włóż wpis z s zero i wszystkimi jego działaniami. Jeśli stos jest pusty, zakończ bez rozwiązania. Odczytaj wpis s, R z wierzchu stosu, nie zdejmując go. Jeśli s jest docelowy, zwróć ścieżkę ze stosu. Jeśli R jest pusty, zdejmij wpis i wróć do sprawdzenia stosu. W przeciwnym razie wybierz działanie a z R, usuń je z tego wpisu, wykonaj je i włóż wpis dla nowego stanu z wszystkimi jego działaniami. Wróć do sprawdzenia stosu."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-algorytm-dfs-lifo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Rysunek&nbsp;7.4: Diagram blokowy DFS ze stosem wpisów dla drzewa stanów. Przez <span class="math inline">\(K\)</span> oznaczamy stos, a przez <span class="math inline">\(R\)</span> zbiór niewykorzystanych działań bieżącego wpisu.
+</figcaption>
+</figure>
+</div>
+<p>W problemie hetmanów działaniami są dopuszczalne numery kolumn. Wybieramy zawsze <strong>najmniejszą niewykorzystaną kolumnę</strong>.</p>
+<p>W poniższej animacji, po lewej pojawia się odkrywana część drzewa, a po prawej stos wpisów. Każdy wpis pokazuje małą szachownicę oraz wszystkie niewykorzystane działania w tym stanie. Wierzch stosu jest u góry. W czasie przejścia do następnika widać, jak wybrane działanie znika z wpisu rodzica; podczas nawrotu zdejmujemy wpis z pustym zbiorem działań.</p>
+<section class="queens-dfs" data-queens-dfs="" tabindex="0" aria-label="Przeszukiwanie w głąb dla czterech hetmanów">
+  <div class="queens-dfs__header">
+    <p class="queens-dfs__eyebrow">DFS z nawrotami</p>
+    <button type="button" data-dfs-action="expand" aria-expanded="false">Powiększ</button>
+  </div>
+  <div class="queens-dfs__controls" aria-label="Sterowanie przebiegiem DFS">
+    <button type="button" data-dfs-action="previous" disabled="">← Wstecz</button>
+    <button type="button" data-dfs-action="next">Następny krok →</button>
+    <button type="button" data-dfs-action="play" aria-pressed="false">Odtwarzaj</button>
+    <button type="button" data-dfs-action="reset">Od początku</button>
+    <button type="button" data-dfs-action="finish">Do rozwiązania</button>
+  </div>
+  <label class="queens-dfs__timeline"><span data-dfs-step="">Krok 0</span><input type="range" data-dfs-slider="" min="0" max="0" value="0" aria-label="Krok przeszukiwania w głąb"></label>
+  <p class="queens-dfs__status" data-dfs-status="" role="status" aria-live="polite">Wczytywanie przykładu…</p>
+  <div class="queens-dfs__workspace">
+    <section class="queens-dfs__tree-panel" aria-label="Drzewo przeszukiwania">
+      <div class="queens-dfs__panel-heading"><h5 class="anchored">Drzewo stanów</h5><span data-dfs-discovered=""></span></div>
+      <div class="queens-dfs__tree-scroll" data-dfs-tree-scroll="" tabindex="0" aria-label="Odkryta część drzewa stanów; w razie potrzeby przewiń poziomo">
+        <svg data-dfs-tree="" role="img" aria-label="Drzewo stanów z szachownicami cztery na cztery"></svg>
+      </div>
+    </section>
+    <section class="queens-dfs__stack-panel" aria-label="Stos wpisów: stan i niewykorzystane działania">
+      <div class="queens-dfs__panel-heading"><h5 class="anchored">Stos wpisów</h5><span data-dfs-stack-count=""></span></div>
+      <p class="queens-dfs__top">↓ Wierzch stosu<br><span>Tu dodajemy i zdejmujemy.</span></p>
+      <ol class="queens-dfs__stack" data-dfs-stack="" aria-label="Wpisy aktualnej ścieżki, od wierzchu do dna stosu"></ol>
+      <p class="queens-dfs__empty" data-dfs-empty="">Stos jest pusty.</p>
+    </section>
+  </div>
+  <div class="queens-dfs__legend" aria-label="Oznaczenia w drzewie">
+    <span><i class="is-active"></i>na ścieżce</span><span><i class="is-current"></i>bieżący</span><span><i class="is-finished"></i>sprawdzony</span><span><i class="is-dead"></i>ślepy zaułek</span><span><i class="is-goal"></i>rozwiązanie</span>
+  </div>
+  <p class="queens-dfs__metrics" data-dfs-metrics=""></p>
+  <p class="queens-dfs__hint">Strzałki ← i → na klawiaturze zmieniają krok. Zielona ścieżka wskazuje znalezione rozwiązanie.</p>
+</section>
+<noscript><p>Animacja DFS wymaga JavaScript. Opis algorytmu i rozwiązanie dla czterech hetmanów znajdują się powyżej.</p></noscript>
+<script src="widgets/hetmani-dfs.js"></script>
+<p>Na stosie są wyłącznie wpisy stanów na aktualnej ścieżce od korzenia. Dla <span class="math inline">\(n\)</span> hetmanów jest ich najwyżej <span class="math inline">\(n+1\)</span>, razem z pustą planszą. Zauważmy, że nie musimy zapamiętywać wszystkich stanów które odwiedziliśmy - wystarczy trzymać w pamięci sam stos.</p>
+<p>Dla hetmanów drzewo jest skończone i ma głębokość <span class="math inline">\(n\)</span>, więc DFS znajdzie rozwiązanie, jeżeli ono istnieje. Każde rozwiązanie ma koszt <span class="math inline">\(n\)</span>. W ogólności pierwsze rozwiązanie znalezione przez DFS nie musi mieć najmniejszego kosztu.</p>
+<p><strong>Uwaga:</strong> Działania w problemie hetmanów są naturalnie uporządkowane numerami kolumn. Nie trzeba więc zapisywać we wpisie całego zbioru niewykorzystanych działań: wystarczy pamiętać ostatnie wykonane działanie, a na początku zaznaczyć, że nie wykonano jeszcze żadnego. Po powrocie do wpisu szukamy kolejnej większej dopuszczalnej kolumny. W naszym opisie i w animacji dla lepszego zobrazowania algorytmu przechowujemy wszystkie niewykorzystane działania</p>
+</section>
+<section id="sec-dfs-dowolny-graf" class="level3 page-columns page-full" data-number="7.6.2">
+<h3 data-number="7.6.2" class="anchored" data-anchor-id="sec-dfs-dowolny-graf"><span class="header-section-number">7.6.2</span> DFS dla dowolnego grafu stanów</h3>
+<p>Jak zobaczymy na poniższej animacji, wyżej opisany algorytm DFS nie działa poprawnie dla grafu, który zawiera cykle. Poniżej opiszemy dwa sposoby modyfikacji algorytmu. Każdy kolejny z nich jest bardziej restrykcyjny i ogranicza liczbę odwiedzanych stanów, kosztem użycia większej ilości pamięci.</p>
+<p>We wszystkich trzech wersjach korzystamy ze <strong>stosu wpisów <span class="math inline">\((s,R)\)</span></strong>, gdzie <span class="math inline">\(R\)</span> zawiera wszystkie niewykorzystane działania w stanie <span class="math inline">\(s\)</span>.</p>
+<ol type="1">
+<li><strong>DFS.</strong> Stosujemy algorytm opisany dla drzew.</li>
+<li><strong>DFS z odcinaniem cykli</strong> (ang. <em>cycle pruning</em>). Pomijamy działanie, jeżeli jego wynik jest stanem znajdującym się już na aktualnej ścieżce, czyli na stosie. Do sprawdzania czy stan jest na danej ścieżce używamy pomocniczego <strong>zbioru stanów na aktualnej ścieżce</strong>: dodajemy do niego stan przy dokładaniu wpisu, a usuwamy przy zdejmowaniu. Pomocniczy zbiór pozwala przyspieszyć sprawdzanie obecności stanu na aktualnej ścieżce. Przeglądanie stosu wymaga w najgorszym przypadku czasu <span class="math inline">\(O(d)\)</span>, gdzie <span class="math inline">\(d\)</span> jest liczbą wpisów na stosie. Jeśli zbiór zaimplementujemy za pomocą np. pythonowskiego <code>set</code>, sprawdzanie przynależności zajmuje średnio <span class="math inline">\(O(1)\)</span>. W tym algorytmie stany na stosie i w zbiorze są takie same.</li>
+<li><strong>DFS bez powtarzania stanów.</strong> Pomijamy działanie, jeżeli jego wynik należy do <strong>zbioru wszystkich odkrytych stanów</strong>. Stan oznaczamy jako odkryty od razu przy dodawaniu jego wpisu na stos. Dodanego stanu nie usuwamy już z tego zbioru. Każdy stan trafia na stos najwyżej raz.</li>
+</ol>
+<div class="column-page">
+<section class="graph-dfs" data-graph-dfs="" tabindex="0" aria-label="Porównanie trzech wersji DFS dla grafu z cyklem">
+  <div class="graph-dfs__header">
+    <p class="graph-dfs__eyebrow">DFS · graf z cyklem</p>
+    <button type="button" data-gdfs-action="expand" aria-expanded="false">Powiększ</button>
+  </div>
+  <div class="graph-dfs__controls" aria-label="Sterowanie przebiegiem DFS">
+    <label class="graph-dfs__mode">Algorytm
+      <select data-gdfs-mode="" aria-label="Wersja DFS">
+        <option value="basic">DFS</option>
+        <option value="cycle">DFS z odcinaniem cykli</option>
+        <option value="global">DFS bez powtarzania stanów</option>
+      </select>
+    </label>
+    <button type="button" data-gdfs-action="previous" disabled="">← Wstecz</button>
+    <button type="button" data-gdfs-action="next">Następny krok →</button>
+    <button type="button" data-gdfs-action="play" aria-pressed="false">Odtwarzaj</button>
+    <button type="button" data-gdfs-action="reset">Od początku</button>
+    <button type="button" data-gdfs-action="finish">Do końca pokazu</button>
+  </div>
+  <label class="graph-dfs__timeline"><span data-gdfs-step="">Krok 0</span><input type="range" data-gdfs-slider="" min="0" max="0" value="0" aria-label="Krok DFS dla grafu"></label>
+  <p class="graph-dfs__status" data-gdfs-status="" role="status" aria-live="polite">Wczytywanie przykładu…</p>
+  <div class="graph-dfs__diagrams">
+    <section class="graph-dfs__panel" aria-label="Graf stanów środowiska">
+      <div class="graph-dfs__panel-heading"><h5 class="anchored">Graf stanów</h5><span>8 stanów</span></div>
+      <div class="graph-dfs__diagram-scroll">
+        <svg class="graph-dfs__graph" data-gdfs-graph="" viewbox="0 0 360 345" role="img" aria-label="Graf skierowany: ze stanu początkowego s zero wychodzą krawędzie do u, v i d; u i v prowadzą do a; cykl prowadzi od a przez b i c do a; d prowadzi do celu."></svg>
+      </div>
+    </section>
+    <section class="graph-dfs__panel" aria-label="Drzewo przeszukiwania">
+      <div class="graph-dfs__panel-heading"><h5 class="anchored">Drzewo przeszukiwania</h5><span data-gdfs-tree-count=""></span></div>
+      <div class="graph-dfs__diagram-scroll" data-gdfs-tree-scroll="" tabindex="0" aria-label="Historia przeszukiwania; przewijany obszar drzewa">
+        <svg class="graph-dfs__tree" data-gdfs-tree="" role="img" aria-label="Rosnące drzewo przeszukiwania"></svg>
+      </div>
+    </section>
+    <section class="graph-dfs__panel" aria-label="Stos wpisów aktualnej ścieżki">
+      <div class="graph-dfs__panel-heading"><h5 class="anchored">Stos wpisów</h5><span data-gdfs-stack-count=""></span></div>
+      <p class="graph-dfs__note">↓ Wierzch stosu · stan i działania</p>
+      <ol class="graph-dfs__stack" data-gdfs-stack="" aria-label="Wpisy od wierzchu do dna stosu"></ol>
+      <p class="graph-dfs__note" data-gdfs-stack-empty="">Stos jest pusty.</p>
+    </section>
+  </div>
+  <div class="graph-dfs__memory-panels">
+    <section class="graph-dfs__panel" aria-label="Zbiór stanów używany do sprawdzania powtórzeń">
+      <div class="graph-dfs__panel-heading"><h5 data-gdfs-memory-title="" class="anchored"></h5><span data-gdfs-memory-count=""></span></div>
+      <p class="graph-dfs__note" data-gdfs-memory-note=""></p>
+      <ul class="graph-dfs__memory" data-gdfs-memory="" aria-label="Stany w pomocniczym zbiorze"></ul>
+    </section>
+  </div>
+  <div class="graph-dfs__legend" aria-label="Oznaczenia">
+    <span><i class="is-active"></i>na ścieżce</span><span><i class="is-current"></i>bieżący</span><span><i class="is-finished"></i>wcześniejsze wystąpienie</span><span><i class="is-goal"></i>cel</span><span><i class="is-skip"></i>pominięty ruch</span>
+  </div>
+  <p class="graph-dfs__metrics" data-gdfs-metrics=""></p>
+  <p class="graph-dfs__hint">Strzałki ← i → zmieniają krok. W podstawowym DFS pokazujemy tylko początek nieskończonego przebiegu. Wybór innej wersji rozpoczyna jej pokaz od początku.</p>
+</section>
+</div>
+<noscript><p>Animacja wymaga JavaScript. Graf ma krawędzie s₀ → u, s₀ → v, s₀ → d, u → a, v → a, a → b, b → c, c → a oraz d → cel.</p></noscript>
+<script src="widgets/graf-dfs.js"></script>
+<p>Podczas wykonywania algorytmu dodatkowo tworzymy <strong>drzewo przeszukiwania</strong>. Jest ono pomocniczą strukturą. Algorytm nie zapisuje nigdzie tego drzewa: przechowuje tylko stos aktualnej ścieżki i, zależnie od wersji, odpowiedni zbiór stanów. Na animacji pokazujemy całe drzewo, aby pokazać historię działania. Zauważmy, że <strong>wierzchołek drzewa przeszukiwania odpowiada drodze od stanu początkowego</strong>, a jego etykieta wskazuje ostatni stan tej drogi.</p>
+<p>W DFS z odcinaniem cykli, <strong>drzewo zawiera wszystkie ścieżki, które pojawiły się dotąd na stosie</strong>. Każda z nich jest dodatkowo prosta, czyli nie powtarza stanów. Różne ścieżki mogą kończyć się w tym samym stanie. Gdybyśmy przeszukali cały skończony graf bez zatrzymywania przy pierwszym celu, otrzymalibyśmy wszystkie ścieżki proste od <span class="math inline">\(s_0\)</span>. W wersji bez powtarzania stanów wynikowe drzewo będzie znacznie mniejsze, ponieważ każdy stan ma najwyżej jedno wystąpienie w drzewie.</p>
+<p>Na naszym przykładzie odcinanie cykli daje drzewo z <span class="math inline">\(11\)</span> wierzchołkami, a globalna pamięć stanów - z <span class="math inline">\(8\)</span>. Obie wersje znajdują drogę <span class="math inline">\(s_0\to d\to\mathrm{cel}\)</span>.</p>
+<p><strong>Podstawowe własności i złożoność.</strong> Rozważmy skończony graf skierowany. Oznaczmy przez <span class="math inline">\(N\)</span> liczbę jego stanów, przez <span class="math inline">\(b\)</span> maksymalną liczbę działań w stanie, a przez <span class="math inline">\(d\)</span> długość najdłuższej prostej ścieżki.</p>
+<p>Zakładamy, że pojedyncze działanie kosztuje <span class="math inline">\(O(1)\)</span>. Dodawanie, usuwanie i sprawdzanie przynależności do zbioru kosztuje średnio <span class="math inline">\(O(1)\)</span>. Złożoność pamięciowa poniżej obejmuje wpisy z <strong>całymi listami niewykorzystanych działań</strong> i pomocnicze zbiory. Przez złożoność rozumiemy złożoność pesymistyczną.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Wersja</th>
+<th style="text-align: left;">Czas</th>
+<th style="text-align: left;">Pamięć</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">DFS</td>
+<td style="text-align: left;">Może się nie zakończyć</td>
+<td style="text-align: left;">Może rosnąć bez ograniczenia</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DFS z odcinaniem cykli</td>
+<td style="text-align: left;">Może być wykładnicza względem <span class="math inline">\(N\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(O(bd)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DFS bez powtarzania stanów</td>
+<td style="text-align: left;"><span class="math inline">\(O(Nb)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(O(N+bd)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>W dwóch ostatnich wersjach na stosie nie ma powtórzeń stanów, więc <span class="math inline">\(d\leq N\)</span>. Obie zakończą się dla skończonego grafu: znajdą rozwiązanie, jeśli jest osiągalne, albo stwierdzą jego brak. <strong>Odcinanie cykli nie daje czasu <span class="math inline">\(O(Nb)\)</span></strong>, ponieważ ten sam stan i jego działania możemy badać dla wielu różnych ścieżek. Globalna pamięć usuwa te powtórzenia: każdy stan dodajemy najwyżej raz, a każde jego działanie sprawdzamy najwyżej raz. Pamiętajmy, że <span class="math inline">\(N\)</span> może być bardzo duże, rzędu <span class="math inline">\(b^d\)</span>.</p>
+<p>Stos ma <span class="math inline">\(O(d)\)</span> wpisów, ale każdy może przechowywać do <span class="math inline">\(b\)</span> niewykorzystanych działań - stąd składnik <span class="math inline">\(O(bd)\)</span>. Jeśli w każdym stanie działania mają naturalny porządek (jak np. dodawanie hetmanów kolejno w kolumnach <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>,… ,<span class="math inline">\(n\)</span>), zamiast całej listy możemy pamiętąć tylko ostatnie wykonanie działanie. Pamięć stosu maleje wtedy do <span class="math inline">\(O(d)\)</span>: dla odcinania cykli otrzymujemy wtedy <span class="math inline">\(O(d)\)</span> pamięci, a dla globalnego zbioru <span class="math inline">\(O(N)\)</span>.</p>
+<p>Żadna z tych wersji w ogólnym przypadku nie gwarantuje najkrótszego rozwiązania.</p>
+</section>
+<section id="sec-dfs-dzialania-odwrotne" class="level3 page-columns page-full" data-number="7.6.3">
+<h3 data-number="7.6.3" class="anchored" data-anchor-id="sec-dfs-dzialania-odwrotne"><span class="header-section-number">7.6.3</span> DFS z usuwaniem działań przeciwnych</h3>
+<p>Jako ostatni przykład rozważmy <strong>labirynt</strong>. Stanem jest pozycja agenta, a działaniami przejścia do sąsiednich pól przez otwarte korytarze. Zaczynamy przy wejściu i szukamy drogi do wyjścia. Każdy ruch ma koszt <span class="math inline">\(1\)</span>.</p>
+<p>W tym środowisku działania są <strong>odwracalne</strong>: po przejściu z <span class="math inline">\(u\)</span> do <span class="math inline">\(v\)</span> możemy wrócić z <span class="math inline">\(v\)</span> do <span class="math inline">\(u\)</span>. Znamy też działanie przeciwne: do ruchu w prawo jest nim ruch w lewo, a do ruchu w górę ruch w dół. Nie w każdym środowisku mamy taką możliwość, na przykład w grze Knutha czy w Sokobanie.</p>
+<p>Wykorzystamy odwracalność, aby wykonać <strong>DFS bez powtarzania stanów, pamiętając tylko stany na aktualnej ścieżce</strong>. Nadal przechowujemy stos wpisów <span class="math inline">\((s,R)\)</span> ze wszystkimi niewykorzystanymi działaniami. Dodamy jedną regułę do DFS z odcinaniem cykli:</p>
+<p><strong>Jeżeli działanie z <span class="math inline">\(u\)</span> do <span class="math inline">\(v\)</span> prowadzi do stanu na aktualnej ścieżce, pomijamy przejście i z wpisu <span class="math inline">\(v\)</span> usuwamy wszystkie działania prowadzące do <span class="math inline">\(u\)</span>.</strong> W ten sposób po powrocie do <span class="math inline">\(v\)</span> nie rozpoczniemy ponownie przeszukiwania od <span class="math inline">\(u\)</span>.</p>
+<p>Potrzebujemy teraz pomocniczego <strong>słownika: stan <span class="math inline">\(\to\)</span> jego wpis na stosie</strong>. Sam zbiór nie wystarczy: chcemy zarówno sprawdzić obecność stanu, jak i od razu odnaleźć wpis, z którego usuniemy działania. Przy dokładaniu wpisu dodajemy go do słownika, a przy zdejmowaniu usuwamy. Słownik obejmuje więc wyłącznie aktualną ścieżkę.</p>
+<div id="fig-algorytm-dfs-odwracalne" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Utwórz stos i słownik, dodaj wpis początkowy. Jeśli stos jest pusty, zakończ bez rozwiązania. Odczytaj wpis u, R, nie zdejmując go. Jeśli u jest celem, zwróć ścieżkę. Jeśli R jest pusty, zdejmij wpis i usuń u ze słownika. W przeciwnym razie wybierz i usuń działanie a, wyznacz v równe T od u i a. Jeśli v jest w słowniku, pomiń przejście i z wpisu v usuń wszystkie działania prowadzące do u. Jeśli v nie ma w słowniku, przejdź do v, dodaj jego wpis ze wszystkimi działaniami i zapisz go w słowniku. Po każdym z tych kroków ponownie sprawdź stos.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-algorytm-dfs-odwracalne-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/algorytm-dfs-odwracalne.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Rysunek&nbsp;7.5: Schemat blokowy DFS z usuwaniem działań przeciwnych. Przez K oznaczamy stos wpisów, a przez D słownik wskazujący wpisy stanów na aktualnej ścieżce."><img src="images/algorytm-dfs-odwracalne.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Utwórz stos i słownik, dodaj wpis początkowy. Jeśli stos jest pusty, zakończ bez rozwiązania. Odczytaj wpis u, R, nie zdejmując go. Jeśli u jest celem, zwróć ścieżkę. Jeśli R jest pusty, zdejmij wpis i usuń u ze słownika. W przeciwnym razie wybierz i usuń działanie a, wyznacz v równe T od u i a. Jeśli v jest w słowniku, pomiń przejście i z wpisu v usuń wszystkie działania prowadzące do u. Jeśli v nie ma w słowniku, przejdź do v, dodaj jego wpis ze wszystkimi działaniami i zapisz go w słowniku. Po każdym z tych kroków ponownie sprawdź stos."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-algorytm-dfs-odwracalne-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Rysunek&nbsp;7.5: Schemat blokowy DFS z usuwaniem działań przeciwnych. Przez <span class="math inline">\(K\)</span> oznaczamy stos wpisów, a przez <span class="math inline">\(D\)</span> słownik wskazujący wpisy stanów na aktualnej ścieżce.
+</figcaption>
+</figure>
+</div>
+<p>W animacji wybieramy dostępne kierunki w kolejności: <strong>prawo, dół, lewo, góra</strong>. Nie rysujemy osobno słownika: jego stany są dokładnie tymi, które widzimy na stosie.</p>
+<div class="column-page">
+<section class="graph-dfs maze-dfs" data-maze-dfs="" tabindex="0" aria-label="DFS z usuwaniem działań przeciwnych w labiryncie">
+  <div class="graph-dfs__header">
+    <p class="graph-dfs__eyebrow">DFS z usuwaniem działań przeciwnych</p>
+    <button type="button" data-mdfs-action="expand" aria-expanded="false">Powiększ</button>
+  </div>
+  <div class="graph-dfs__controls" aria-label="Sterowanie animacją labiryntu">
+    <button type="button" data-mdfs-action="previous" disabled="">← Wstecz</button>
+    <button type="button" data-mdfs-action="next">Następny krok →</button>
+    <button type="button" data-mdfs-action="play" aria-pressed="false">Odtwarzaj</button>
+    <button type="button" data-mdfs-action="reset">Od początku</button>
+    <button type="button" data-mdfs-action="finish">Do rozwiązania</button>
+  </div>
+  <label class="graph-dfs__timeline"><span data-mdfs-step="">Krok 0</span><input type="range" data-mdfs-slider="" min="0" max="0" value="0" aria-label="Krok DFS w labiryncie"></label>
+  <p class="graph-dfs__status" data-mdfs-status="" role="status" aria-live="polite">Wczytywanie animacji…</p>
+  <div class="graph-dfs__diagrams">
+    <section class="graph-dfs__panel" aria-label="Labirynt i pozycja krasnala">
+      <div class="graph-dfs__panel-heading"><h5 class="anchored">Labirynt</h5><span data-mdfs-endpoints=""></span></div>
+      <div class="maze-dfs__maze-scroll"><svg class="maze-dfs__maze" data-mdfs-maze="" role="img" aria-label="Labirynt z szesnastoma polami i dwoma cyklami"></svg></div>
+    </section>
+    <section class="graph-dfs__panel" aria-label="Drzewo przeszukiwania labiryntu">
+      <div class="graph-dfs__panel-heading"><h5 class="anchored">Drzewo przeszukiwania</h5><span data-mdfs-tree-count=""></span></div>
+      <div class="graph-dfs__diagram-scroll" data-mdfs-tree-scroll="" tabindex="0" aria-label="Przewijane drzewo przeszukiwania">
+        <svg class="maze-dfs__tree" data-mdfs-tree="" role="img" aria-label="Drzewo dróg odkrytych przez krasnala"></svg>
+      </div>
+    </section>
+    <section class="graph-dfs__panel" aria-label="Stos wpisów bieżącej ścieżki">
+      <div class="graph-dfs__panel-heading"><h5 class="anchored">Stos wpisów</h5><span data-mdfs-stack-count=""></span></div>
+      <p class="graph-dfs__note">↓ Wierzch stosu · stan i działania</p>
+      <ol class="graph-dfs__stack maze-dfs__stack" data-mdfs-stack="" aria-label="Wpisy od wierzchu do dna stosu"></ol>
+      <p class="graph-dfs__note" data-mdfs-stack-empty="">Stos jest pusty.</p>
+    </section>
+  </div>
+  <div class="graph-dfs__legend" aria-label="Oznaczenia animacji">
+    <span><i class="is-active"></i>na ścieżce</span><span><i class="is-current"></i>bieżący</span><span><i class="is-finished"></i>zakończony</span><span><i class="is-goal"></i>cel</span><span><i class="is-skip"></i>usunięte działanie</span>
+  </div>
+  <p class="graph-dfs__metrics" data-mdfs-metrics=""></p>
+  <p class="graph-dfs__hint">Strzałki ← i → zmieniają krok. Przekreślone działanie znika z wpisu przodka; krasnal pozostaje wtedy na swoim polu.</p>
+</section>
+</div>
+<noscript><p>Animacja wymaga JavaScript. Algorytm, jego złożoność i dowód poprawności są opisane w tekście.</p></noscript>
+<script src="widgets/labirynt-dfs.js"></script>
+<p>Przeanalizujmy złożoność tego algorytmu. Niech <span class="math inline">\(N\)</span> będzie liczbą stanów osiągalnych z <span class="math inline">\(s_0\)</span>, <span class="math inline">\(b\geq1\)</span> ograniczeniem liczby działań w stanie, a <span class="math inline">\(d\)</span> maksymalną liczbą wpisów na stosie. Jak pokażemy poniżej, każdy stan dodajemy na stos najwyżej raz, więc <span class="math inline">\(d\leq N\)</span>.</p>
+<p>Zakładamy, że wyznaczenie wyniku działania oraz operacje słownika kosztują średnio <span class="math inline">\(O(1)\)</span>. Działania w słowniku organizujemy tak, aby można było odnaleźć grupę prowadzącą do wskazanego stanu i usuwać każde działanie w czasie <span class="math inline">\(O(1)\)</span>. W labiryncie wystarczy znać przeciwny kierunek. Jeśli takich działań jest kilka, koszt ich usunięcia jest proporcjonalny do ich liczby.</p>
+<p>Każdy stan daje najwyżej jeden wpis z co najwyżej <span class="math inline">\(b\)</span> działaniami. Każde działanie rozpatrujemy albo usuwamy jako przeciwne, najwyżej raz. Łączny <strong>maksymalny czas działania algorytmu wynosi <span class="math inline">\(O(Nb)\)</span></strong>. Stos zajmuje <strong><span class="math inline">\(O(db)\)</span> pamięci</strong>, a słownik <span class="math inline">\(O(d)\)</span>, więc całkowita <strong>pamięć pomocnicza wynosi <span class="math inline">\(O(db)\)</span></strong>, gdzie <span class="math inline">\(d\leq N\)</span>. Nie wliczamy opisu środowiska ani historii zachowywanej na potrzeby animacji.</p>
+<div class="pb-2">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Czas</th>
+<th style="text-align: left;">Pamięć</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">DFS z usuwaniem działań przeciwnych</td>
+<td style="text-align: left;"><span class="math inline">\(O(Nb)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(O(db)\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Udowodnimy teraz podstawowe własności algorytmu. Stan nazywamy <strong>odkrytym</strong>, jeśli jego wpis został już choć raz dodany na stos. Słownik zapobiega jednoczesnej obecności dwóch wpisów tego samego stanu; nie zakładamy jeszcze, że stan nie może zostać dodany ponownie po zdjęciu jego wpisu.</p>
+<div id="lem-dfs-zdjecie-wpisu" class="lemma theorem">
+<p><span class="theorem-title"><strong>Lemat 7.1</strong></span> W środowisku z odwracalnymi działaniami, bezpośrednio przed zdjęciem wpisu stanu <span class="math inline">\(u\)</span> ze stosu:</p>
+<ol type="1">
+<li>Dla każdego <span class="math inline">\(a\in A_u\)</span> stan <span class="math inline">\(T(u,a)\)</span> jest już odkryty.</li>
+<li>Żaden wpis leżący na stosie poniżej wpisu <span class="math inline">\(u\)</span> nie zawiera niewykorzystanego działania prowadzącego do <span class="math inline">\(u\)</span>.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Dowód</em>. </span></p>
+<ol type="1">
+<li><p>Wpis <span class="math inline">\(u\)</span> początkowo zawiera wszystkie działania z <span class="math inline">\(A_u\)</span>, a zdejmujemy go dopiero po ich usunięciu. Jeśli działanie zostało wybrane, jego wynik był już na stosie albo został wówczas dodany. Jeśli usunięto je jako przeciwne podczas rozpatrywania działania z <span class="math inline">\(w\)</span> do <span class="math inline">\(u\)</span>, jego wynikiem jest stan <span class="math inline">\(w\)</span>, znajdujący się wtedy na stosie. W obu przypadkach wynik działania jest już odkryty.</p></li>
+<li><p>Niech wpis <span class="math inline">\(v\)</span> leży na stosie poniżej wpisu <span class="math inline">\(u\)</span> i istnieje działanie z <span class="math inline">\(v\)</span> do <span class="math inline">\(u\)</span>. Z odwracalności istnieje działanie <span class="math inline">\(a\in A_u\)</span> takie, że <span class="math inline">\(T(u,a)=v\)</span>. Wpis <span class="math inline">\(v\)</span> pozostawał pod wpisem <span class="math inline">\(u\)</span> przez cały czas obecności tego ostatniego na stosie. Działanie <span class="math inline">\(a\)</span> nie mogło więc zostać usunięte jako przeciwne: wymagałoby to rozpatrywania działania z <span class="math inline">\(v\)</span> do <span class="math inline">\(u\)</span>, gdy <span class="math inline">\(v\)</span> jest na wierzchu stosu, a wpis <span class="math inline">\(u\)</span> leży poniżej. Musiało zatem zostać wybrane przed zdjęciem wpisu <span class="math inline">\(u\)</span>. Ponieważ <span class="math inline">\(v\)</span> był wtedy na stosie, reguła algorytmu usunęła z jego wpisu wszystkie działania prowadzące do <span class="math inline">\(u\)</span>.</p></li>
+</ol>
+</div>
+<div id="prp-dfs-dzialania-odwrotne" class="fact theorem proposition">
+<p><span class="theorem-title"><strong>Fakt 7.1</strong></span> W skończonym grafie stanów z odwracalnymi działaniami algorytm DFS z usuwaniem działań przeciwnych:</p>
+<ol type="1">
+<li>Dodaje każdy wierzchołek na stos najwyżej raz.</li>
+<li>Wykonuje każde działanie z danego stanu najwyżej raz.</li>
+<li>Zawsze się kończy: znajduje cel, jeśli jest on osiągalny, a w przeciwnym razie przegląda wszystkie wierzchołki osiągalne z <span class="math inline">\(s_0\)</span> i stwierdza, że nie ma rozwiązania.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Dowód</em>. </span></p>
+<ol type="1">
+<li><p><strong>Jednokrotne dodawanie wierzchołków.</strong> W momencie, gdy zdejmujemy stan ze stosu, wszystkie działania prowadzące do niego zostały już rozpatrzone i usunięte z wpisów. Pamiętajmy jednak, że nie mamy pamięci globalnej i potencjalnie może się okazać, że jakiś wierzchołek prowadzący do <span class="math inline">\(u\)</span> został ponownie dodany do stosu wraz z działaniami i z niego moglibyśmy ponownie dojść do <span class="math inline">\(u\)</span>. Sugeruje to, że powinniśmy przeprowadzić dowód nie wprost i rozważyć moment, w którym po raz pierwszy jakiś wierzchołek zostaje powtórnie dodany do stosu.</p>
+<p>Przypuśćmy zatem, że podczas działania algorytmu następuje pierwsze powtórne dodanie pewnego stanu. Oznaczmy ten stan przez <span class="math inline">\(u\)</span> i przypuśćmy, że <span class="math inline">\(u\)</span> został dodany do stosu w wyniku działania ze stanu <span class="math inline">\(v\)</span>. Poprzedni wpis <span class="math inline">\(u\)</span> musiał zostać zdjęty, gdyż algorytm nie dodaje stanu obecnego na stosie. W chwili tamtego zdjęcia stan <span class="math inline">\(v\)</span> był już odkryty: z odwracalności istnieje działanie z <span class="math inline">\(u\)</span> do <span class="math inline">\(v\)</span>, więc wynika to z pierwszej części lematu <a href="#lem-dfs-zdjecie-wpisu" class="quarto-xref"><span>7.1</span></a>.</p>
+<p>Obecny wpis <span class="math inline">\(v\)</span> jest jego pierwszym wpisem, bo powtórzenie <span class="math inline">\(u\)</span> miało być pierwszym powtórzeniem w całym wykonaniu. Musiał więc pozostawać na stosie nieprzerwanie od chwili zdjęcia <span class="math inline">\(u\)</span> do rozważanego kroku. Z drugiej części lematu wynika, że przed tamtym zdjęciem usunięto z wpisu <span class="math inline">\(v\)</span> wszystkie działania prowadzące do <span class="math inline">\(u\)</span>. Nie mogło zatem pozostać działanie powodujące rozważane powtórzenie. Sprzeczność.</p></li>
+<li><p><strong>Jednokrotne wykonywanie działań.</strong> Wpis każdego stanu powstaje najwyżej raz, a wybrane działanie jest z niego trwale usuwane. Każdą parę <span class="math inline">\((u,a)\)</span> rozpatrujemy więc najwyżej raz, a tym samym najwyżej raz wykonujemy za jej pomocą przejście do nowego stanu.</p></li>
+<li><p><strong>Zakończenie i znalezienie rozwiązania.</strong> Z punktów 1 i 2 wynika, że tworzymy i zdejmujemy co najwyżej <span class="math inline">\(N\)</span> wpisów oraz rozpatrujemy co najwyżej <span class="math inline">\(Nb\)</span> działań. Każdy obieg pętli, który nie kończy algorytmu, rozpatruje działanie albo zdejmuje wpis, zatem algorytm się kończy. Jeśli rozpoznaje cel, stos wskazuje poprawną drogę do niego.</p>
+<p>Jeśli natomiast stos został opróżniony, każdy odkryty stan miał zdjęty wpis. Z pierwszej części lematu wynika, że odkryto również każdy jego następnik. Ponieważ odkryto <span class="math inline">\(s_0\)</span>, indukcja po długości drogi od <span class="math inline">\(s_0\)</span> pokazuje, że odkryto wszystkie stany osiągalne. Każdy był sprawdzany jako cel przed zdjęciem wpisu; gdyby którykolwiek był końcowy, algorytm zakończyłby się sukcesem. Opróżnienie stosu oznacza więc brak osiągalnego celu. Tym samym algorytm znajduje cel, jeśli jest on osiągalny, a w przeciwnym razie przegląda wszystkie stany osiągalne i stwierdza brak rozwiązania.</p></li>
+</ol>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+(() => {
+  const initializeSidebarToggle = () => {
+    const sidebar = document.getElementById("quarto-sidebar");
+    if (!sidebar || document.getElementById("book-sidebar-toggle")) return;
+
+    const desktop = window.matchMedia("(min-width: 992px)");
+    const body = document.body;
+    const panels = [
+      { element: sidebar, name: "sidebar", label: "menu", side: "left" },
+      { element: document.querySelector("#quarto-margin-sidebar:has(#TOC)"),
+        name: "toc", label: "spis treści", side: "right" }
+    ].filter((panel) => panel.element);
+
+    if (panels.length === 1) body.classList.add("book-toc-absent");
+
+    const positionButtons = () => {
+      if (!desktop.matches) return;
+      for (const panel of panels) {
+        const rect = panel.element.getBoundingClientRect();
+        const offset = panel.collapsed ? 2 : panel.side === "left"
+          ? Math.max(2, rect.right - 26)
+          : Math.max(2, document.documentElement.clientWidth - rect.right + 2);
+        panel.button.style[panel.side] = `${offset}px`;
+      }
+    };
+
+    for (const panel of panels) {
+      panel.preferenceKey = `book-${panel.name}-collapsed`;
+      panel.collapsed = false;
+      try {
+        panel.collapsed = localStorage.getItem(panel.preferenceKey) === "true";
+      } catch (_) {
+        // The arrows also work when browser storage is unavailable.
+      }
+      const button = document.createElement("button");
+      button.id = `book-${panel.name}-toggle`;
+      button.className = `book-panel-toggle book-panel-toggle--${panel.side}`;
+      button.type = "button";
+      button.setAttribute("aria-controls", panel.element.id);
+      button.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>';
+      body.append(button);
+      panel.button = button;
+      button.addEventListener("click", () => {
+        panel.collapsed = !panel.collapsed;
+        try {
+          localStorage.setItem(panel.preferenceKey, String(panel.collapsed));
+        } catch (_) {}
+        update();
+      });
+    }
+    body.classList.add("book-panel-toggles-ready");
+
+    const update = () => {
+      for (const panel of panels) {
+        const hidden = desktop.matches && panel.collapsed;
+        body.classList.toggle(`book-${panel.name}-collapsed`, hidden);
+        panel.element.inert = hidden;
+        if (hidden) panel.element.setAttribute("aria-hidden", "true");
+        else panel.element.removeAttribute("aria-hidden");
+        panel.button.setAttribute("aria-expanded", String(!hidden));
+        const label = `${hidden ? "Rozwiń" : "Zwiń"} ${panel.label}`;
+        panel.button.setAttribute("aria-label", label);
+        panel.button.title = label;
+      }
+      // Let Quarto recalculate the sidebar and table of contents positions.
+      window.dispatchEvent(new Event("resize"));
+      positionButtons();
+    };
+
+    desktop.addEventListener("change", update);
+    window.addEventListener("resize", positionButtons);
+    update();
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeSidebarToggle, { once: true });
+  } else {
+    initializeSidebarToggle();
+  }
+})();
+</script>
+<script>
+(() => {
+  let mathJaxReady;
+  const waitForMathJax = () => mathJaxReady ||= (async () => {
+    if (!globalThis.MathJax?.startup?.promise && !globalThis.MathJax?.typesetPromise) {
+      const script = document.querySelector('script[src*="mathjax" i]');
+      if (!script) return;
+      await new Promise((resolve) => {
+        const loaded = () => {
+          script.removeEventListener("load", loaded);
+          script.removeEventListener("error", loaded);
+          resolve();
+        };
+        script.addEventListener("load", loaded, { once: true });
+        script.addEventListener("error", loaded, { once: true });
+      });
+    }
+    await globalThis.MathJax?.startup?.promise;
+    return globalThis.MathJax;
+  })();
+
+  const initializeTheoremFullscreen = () => {
+    const blocks = document.querySelectorAll(
+      "#quarto-document-content .theorem:not(.exercise)"
+    );
+
+    if (blocks.length === 0 || document.getElementById("theorem-fullscreen-dialog")) {
+      return;
+    }
+
+    const dialog = document.createElement("dialog");
+    dialog.id = "theorem-fullscreen-dialog";
+    dialog.innerHTML = `
+      <div class="theorem-fullscreen-panel">
+        <button class="theorem-fullscreen-close" type="button" aria-label="Zamknij">×</button>
+        <div class="theorem-fullscreen-content"></div>
+      </div>
+    `;
+    document.body.append(dialog);
+
+    const content = dialog.querySelector(".theorem-fullscreen-content");
+    const closeButton = dialog.querySelector(".theorem-fullscreen-close");
+    let lastTrigger = null;
+
+    const typesetCopy = async (copy) => {
+      try {
+        const mathJax = await waitForMathJax();
+        if (!dialog.open || !copy.isConnected || !mathJax?.typesetPromise) return;
+        try {
+          await mathJax.typesetPromise([copy]);
+        } finally {
+          // The dialog may have been closed while MathJax was loading a font.
+          if (!dialog.open || !copy.isConnected) mathJax.typesetClear?.([copy]);
+        }
+      } catch (error) {
+        console.warn("Nie udało się złożyć wzorów w powiększeniu.", error);
+      }
+    };
+
+    const closeDialog = () => {
+      if (dialog.open) {
+        dialog.close();
+      }
+    };
+
+    const openDialog = (block, trigger) => {
+      const copy = block.cloneNode(true);
+      const title = block.querySelector(".theorem-title")?.textContent.trim() ||
+        "Definicja, przykład lub twierdzenie";
+      const includeSelector = block.dataset.fullscreenInclude;
+
+      copy.classList.add("theorem-fullscreen-copy");
+      copy.removeAttribute("data-fullscreen-include");
+
+      if (includeSelector) {
+        document.querySelectorAll(includeSelector).forEach((element) => {
+          const includedCopy = element.cloneNode(true);
+          includedCopy.classList.add("theorem-fullscreen-extra");
+          copy.append(includedCopy);
+        });
+      }
+
+      copy.removeAttribute("id");
+      copy.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
+      copy.querySelectorAll(".theorem-expand-button").forEach((button) => button.remove());
+      copy.querySelectorAll(".theorem-expand-trigger").forEach((element) => {
+        element.classList.remove("theorem-expand-trigger");
+        element.removeAttribute("role");
+        element.removeAttribute("tabindex");
+        element.removeAttribute("title");
+        element.removeAttribute("aria-haspopup");
+        element.removeAttribute("aria-controls");
+      });
+
+      globalThis.MathJax?.typesetClear?.([content]);
+      content.replaceChildren(copy);
+      dialog.setAttribute("aria-label", title);
+      lastTrigger = trigger;
+      dialog.showModal();
+      closeButton.focus();
+      void typesetCopy(copy);
+    };
+
+    closeButton.addEventListener("click", closeDialog);
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) {
+        closeDialog();
+      }
+    });
+    dialog.addEventListener("close", () => {
+      globalThis.MathJax?.typesetClear?.([content]);
+      content.replaceChildren();
+      lastTrigger?.focus();
+      lastTrigger = null;
+    });
+
+    blocks.forEach((block) => {
+      if (block.dataset.fullscreenReady === "true") {
+        return;
+      }
+      block.dataset.fullscreenReady = "true";
+
+      const title = block.querySelector(".theorem-title");
+      const label = title?.textContent.trim() || "definicję, przykład lub twierdzenie";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "theorem-expand-button";
+      button.title = `Powiększ: ${label}`;
+      button.setAttribute("aria-label", `Powiększ: ${label}`);
+      button.setAttribute("aria-haspopup", "dialog");
+      button.setAttribute("aria-controls", dialog.id);
+      button.innerHTML = `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 3H3v5 M16 3h5v5 M21 16v5h-5 M8 21H3v-5"></path>
+        </svg>
+      `;
+      button.addEventListener("click", () => openDialog(block, button));
+      block.append(button);
+
+      if (title) {
+        title.classList.add("theorem-expand-trigger");
+        title.setAttribute("role", "button");
+        title.setAttribute("tabindex", "0");
+        title.setAttribute("title", `Powiększ: ${label}`);
+        title.setAttribute("aria-haspopup", "dialog");
+        title.setAttribute("aria-controls", dialog.id);
+        title.addEventListener("click", () => openDialog(block, title));
+        title.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openDialog(block, title);
+          }
+        });
+      }
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeTheoremFullscreen, { once: true });
+  } else {
+    initializeTheoremFullscreen();
+  }
+})();
+</script>
+<script>
+(() => {
+  const scheduledMath = new WeakSet();
+  let mathJaxReady;
+  const waitForMathJax = () => mathJaxReady ||= (async () => {
+    if (!globalThis.MathJax?.startup?.promise && !globalThis.MathJax?.typesetPromise) {
+      const script = document.querySelector('script[src*="mathjax" i]');
+      if (!script) return;
+      await new Promise((resolve) => {
+        const loaded = () => {
+          script.removeEventListener("load", loaded);
+          script.removeEventListener("error", loaded);
+          resolve();
+        };
+        script.addEventListener("load", loaded, { once: true });
+        script.addEventListener("error", loaded, { once: true });
+      });
+    }
+    await globalThis.MathJax?.startup?.promise;
+    return globalThis.MathJax;
+  })();
+
+  const typesetPreviewMath = (root) => {
+    if (!globalThis.MathJax && !document.querySelector?.('script[src*="mathjax" i]')) return;
+    const formulas = [...root.querySelectorAll(".tippy-content .math")]
+      .filter((formula) => !scheduledMath.has(formula) && !formula.querySelector("mjx-container"));
+    if (!formulas.length) return;
+    // MathJax mutates this subtree too; schedule each source element only once.
+    formulas.forEach((formula) => scheduledMath.add(formula));
+    void waitForMathJax().then(async (mathJax) => {
+      const attached = formulas.filter((formula) => formula.isConnected && !formula.querySelector("mjx-container"));
+      if (!attached.length || !mathJax?.typesetPromise) return;
+      try {
+        await mathJax.typesetPromise(attached);
+      } finally {
+        const removed = attached.filter((formula) => !formula.isConnected);
+        if (removed.length) mathJax.typesetClear?.(removed);
+      }
+    }).catch((error) => console.warn("Nie udało się złożyć wzorów w podglądzie.", error));
+  };
+
+  const fixPreviewUrls = (root) => {
+    const reference = root._tippy?.reference;
+    if (!reference?.matches("a.quarto-xref")) return;
+
+    // Quarto copies HTML from the referenced page into the current page.
+    // Relative image and link URLs must still use the referenced page as base.
+    const base = new URL(reference.getAttribute("href"), document.baseURI);
+    root.querySelectorAll(".tippy-content img[src], .tippy-content a[href]")
+      .forEach((element) => {
+        const attribute = element.tagName === "IMG" ? "src" : "href";
+        const value = element.getAttribute(attribute);
+        if (value && !/^(?:[a-z][a-z\d+.-]*:|\/\/|\/)/i.test(value)) {
+          element.setAttribute(attribute, new URL(value, base).href);
+        }
+      });
+  };
+
+  const initializeXrefPreviews = () => {
+    // Quarto reads cross-page fragments with new URL(href), without a base.
+    document.querySelectorAll("a.quarto-xref[href]").forEach((reference) => {
+      const href = reference.getAttribute("href");
+      if (href && !href.startsWith("#")) {
+        reference.setAttribute("href", new URL(href, document.baseURI).href);
+      }
+    });
+    const observer = new MutationObserver((mutations) => {
+      const roots = new Set();
+      mutations.forEach((mutation) => {
+        const root = mutation.target.parentElement?.closest("[data-tippy-root]");
+        if (root) roots.add(root);
+        if (mutation.target instanceof Element && mutation.target.matches("[data-tippy-root]")) {
+          roots.add(mutation.target);
+        }
+        mutation.addedNodes.forEach((node) => {
+          if (!(node instanceof Element)) return;
+          if (node.matches("[data-tippy-root]")) roots.add(node);
+          node.querySelectorAll("[data-tippy-root]").forEach((root) => roots.add(root));
+        });
+      });
+      roots.forEach((root) => {
+        fixPreviewUrls(root);
+        typesetPreviewMath(root);
+      });
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeXrefPreviews, { once: true });
+  } else {
+    initializeXrefPreviews();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Skopiowano!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Skopiowano!");
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined;
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              }
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            }
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../wykłady/06-role.html" class="pagination-link" aria-label="Role">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Role</span></span>
+      </a>
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../zadania/lista-01-grafy.html" class="pagination-link" aria-label="[1]{.chapter-number}&nbsp; [Grafy]{.chapter-title}">
+        <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Grafy</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      }
+    });
+
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+
+  };
+
+})();
+          </script>
+
+
+
+
+</body></html>
