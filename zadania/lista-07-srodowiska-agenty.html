@@ -302,6 +302,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../notatniki/srodowiska-agenty-dfs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Środowiska, agenty i DFS</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -373,14 +379,26 @@ a\ne q_i\qquad\text{oraz}\qquad |a-q_i|\ne k+1-i
 <li>Liczba dróg prostych zaczynających się w <span class="math inline">\(s_n\)</span> była wykładnicza względem <span class="math inline">\(n\)</span>.</li>
 </ol>
 <p>Grafy mają być bez pętli i krawędzi wielokrotnych.</p>
-<p>Korzystając z wyniku zadania <a href="#exr-dfs-drzewo-wszystkich-drog-prostych" class="quarto-xref"><span>6</span></a>, wyjaśnij, co ten przykład mówi o rozmiarze drzewa przeszukiwania i czasie działania DFS z odcinaniem cykli, gdy <span class="math inline">\(F=\varnothing\)</span>.</p>
+<p>Korzystając z wyniku zadania <a href="#exr-dfs-drzewo-wszystkich-drog-prostych" class="quarto-xref"><span>10</span></a>, wyjaśnij, co ten przykład mówi o rozmiarze drzewa przeszukiwania i czasie działania DFS z odcinaniem cykli, gdy <span class="math inline">\(F=\varnothing\)</span>.</p>
 </div>
 <div id="exr-dfs-usprawnienia" class="theorem exercise">
 <p><span class="theorem-title"><strong>Zadanie 5</strong></span> Załóżmy, że działania w każdym zbiorze <span class="math inline">\(A_s\)</span> są uporządkowane i że, znając dane działanie, możemy w czasie <span class="math inline">\(O(1)\)</span> wyznaczyć następne działanie w <span class="math inline">\(A_s\)</span> (jak w przykładzie z hetmanami).</p>
 <p>Zaproponuj usprawnienie wersji algorytmu DFS opisanych w <a href="../wykłady/07-srodowiska-agenty.html#sec-dfs-dowolny-graf">rozdziale 7.6.2</a>, tak aby na stosie nie trzeba było przechowywać pełnych wpisów <span class="math inline">\((s,R)\)</span>. Czy podobne usprawnienie można zastosować do DFS z usuwaniem działań przeciwnych, opisanego w <a href="../wykłady/07-srodowiska-agenty.html#sec-dfs-dzialania-odwrotne">rozdziale 7.6.3</a>?</p>
 </div>
+<div id="exr-notatnik-hetmani" class="theorem exercise">
+<p><span class="theorem-title"><strong>Zadanie 6</strong></span> Rozwiąż zadanie 1 z <a href="../notatniki/srodowiska-agenty-dfs.html#problem-hetmanów">notatnika 4</a>.</p>
+</div>
+<div id="exr-notatnik-dfs-drzewo" class="theorem exercise">
+<p><span class="theorem-title"><strong>Zadanie 7</strong></span> Rozwiąż zadanie 2 z <a href="../notatniki/srodowiska-agenty-dfs.html#dfs-dla-drzewa-stanów">notatnika 4</a>.</p>
+</div>
+<div id="exr-notatnik-przyjaciele" class="theorem exercise">
+<p><span class="theorem-title"><strong>Zadanie 8</strong></span> Rozwiąż zadanie 3 z <a href="../notatniki/srodowiska-agenty-dfs.html#spotkanie-przyjaciół">notatnika 4</a>.</p>
+</div>
+<div id="exr-notatnik-dfs-graf" class="theorem exercise">
+<p><span class="theorem-title"><strong>Zadanie 9</strong></span> Rozwiąż zadanie 4 z <a href="../notatniki/srodowiska-agenty-dfs.html#dfs-z-pełną-pamięcią">notatnika 4</a>.</p>
+</div>
 <div id="exr-dfs-drzewo-wszystkich-drog-prostych" class="extra theorem exercise">
-<p><span class="theorem-title"><strong>Zadanie 6</strong></span> Niech <span class="math inline">\(G\)</span> będzie skończonym grafem skierowanym ze stanem początkowym <span class="math inline">\(s_0\)</span> i pustym zbiorem stanów docelowych <span class="math inline">\(F=\varnothing\)</span>. Dopuszczamy pętle i krawędzie wielokrotne. Uruchamiamy <strong>DFS z odcinaniem cykli</strong> i rozważamy całe <strong>drzewo przeszukiwania</strong> <span class="math inline">\(\mathcal T\)</span>.</p>
+<p><span class="theorem-title"><strong>Zadanie 10</strong></span> Niech <span class="math inline">\(G\)</span> będzie skończonym grafem skierowanym ze stanem początkowym <span class="math inline">\(s_0\)</span> i pustym zbiorem stanów docelowych <span class="math inline">\(F=\varnothing\)</span>. Dopuszczamy pętle i krawędzie wielokrotne. Uruchamiamy <strong>DFS z odcinaniem cykli</strong> i rozważamy całe <strong>drzewo przeszukiwania</strong> <span class="math inline">\(\mathcal T\)</span>.</p>
 <p>Niech <span class="math inline">\(\mathcal P(s_0)\)</span> będzie zbiorem wszystkich <strong>dróg prostych zaczynających się w <span class="math inline">\(s_0\)</span></strong>, czyli dróg, w których żaden stan się nie powtarza.</p>
 <p>Udowodnij, że wierzchołki drzewa <span class="math inline">\(T\)</span> są w bijekcji z <span class="math inline">\(\mathcal P(s_0)\)</span>. Wykaż więc, że każdy wierzchołek drzewa odpowiada drodze prostej, żadna taka droga nie pojawia się dwa razy i każda zostanie utworzona.</p>
 </div>

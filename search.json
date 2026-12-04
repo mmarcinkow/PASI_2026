@@ -696,10 +696,87 @@
     "href": "zadania/lista-07-srodowiska-agenty.html",
     "title": "7  Środowiska, agenty i DFS",
     "section": "",
-    "text": "Zadanie 1 Dwa dzbanki. Mamy dwa początkowo puste dzbanki o pojemnościach \\(5\\) i \\(3\\) litrów, kran z wodą oraz odpływ. Dzbanki nie mają podziałek. W jednym ruchu możemy:\n\nnapełnić wybrany dzbanek do pełna;\nopróżnić wybrany dzbanek;\nprzelać wodę z jednego dzbanka do drugiego, aż pierwszy będzie pusty albo drugi pełny.\n\nDopuszczamy tylko ruchy zmieniające zawartość dzbanków. Każdy ruch ma koszt \\(1\\). Celem jest uzyskanie dokładnie \\(4\\) litrów w większym dzbanku; zawartość mniejszego jest dowolna.\n\nZdefiniuj środowisko. Dla każdego rodzaju działania określ, w jakich stanach jest dostępne i jak zmienia stan.\nPodaj jedną sekwencję działań prowadzącą do celu i oblicz jej koszt.\n\n\n\nZadanie 2 Spotkanie przyjaciół. Dany jest graf skierowany \\(G=(V,E)\\). Wierzchołki oznaczają miejsca, a krawędzie możliwości przejścia z jednego miejsca do drugiego w jednej turze (dopuszczamy pętle). Po grafie porusza się \\(K\\) przyjaciół, których początkowe położenia są dane. Poruszają się synchronicznie: wszyscy wykonują ruchy w tych samych chwilach. W jednym wierzchołku może znajdować się dowolna liczba osób.\nCelem jest zorganizowanie spotkania, czyli znalezienie takiej sekwencji ruchów, po której wszyscy przyjaciele znajdą się w tym samym wierzchołku w tej samej chwili.\n\nZdefiniuj środowisko. Każda tura ma koszt \\(1\\).\nPodaj możliwie ogólne warunki na graf \\(G\\), aby spotkanie był możliwe.\n\n\n\nZadanie 3 W środowisku hetmanów z wykładu ciąg \\(s=(q_1,\\ldots,q_k)\\) opisuje ustawienie hetmana w polu \\((i,q_i)\\) dla każdego \\(i=1,\\ldots,k\\). Zakładamy, że \\(0\\leq k\\leq n\\) oraz \\(q_i\\in\\{1,\\ldots,n\\}\\).\n\nUdowodnij, że żadne dwa hetmany w takim ustawieniu się nie atakują wtedy i tylko wtedy, gdy dla wszystkich \\(1\\leq i&lt;j\\leq k\\) zachodzi \\[\nq_i\\ne q_j\\qquad\\text{oraz}\\qquad |q_i-q_j|\\ne j-i.\n\\] W szczególności wykaż, że pola \\((i,q_i)\\) i \\((j,q_j)\\) leżą na wspólnej przekątnej wtedy i tylko wtedy, gdy \\(|q_i-q_j|=j-i\\). Uwzględnij oba kierunki przekątnych i wyjaśnij, dlaczego nie potrzebujemy osobnego warunku dotyczącego wierszy.\nZałóżmy, że ustawienie \\(s\\) jest poprawne i \\(k&lt;n\\). Wyprowadź warunek dopuszczalności działania polegającego na postawieniu nowego hetmana w kolumnie \\(a\\) w wierszu \\(k+1\\): \\[\na\\ne q_i\\qquad\\text{oraz}\\qquad |a-q_i|\\ne k+1-i\n\\] dla każdego \\(i=1,\\ldots,k\\). Uzasadnij, że warunek ten jest zarówno konieczny, jak i wystarczający.\n\n\n\nZadanie 4 Znajdź rodzinę grafów \\(G_n\\) i wybierz w każdym z nich wierzchołek początkowy \\(s_n\\) tak, aby\n\n\\(G_n\\) miał \\(O(n)\\) wierzchołków i krawędzi.\nLiczba dróg prostych zaczynających się w \\(s_n\\) była wykładnicza względem \\(n\\).\n\nGrafy mają być bez pętli i krawędzi wielokrotnych.\nKorzystając z wyniku zadania 6, wyjaśnij, co ten przykład mówi o rozmiarze drzewa przeszukiwania i czasie działania DFS z odcinaniem cykli, gdy \\(F=\\varnothing\\).\n\n\nZadanie 5 Załóżmy, że działania w każdym zbiorze \\(A_s\\) są uporządkowane i że, znając dane działanie, możemy w czasie \\(O(1)\\) wyznaczyć następne działanie w \\(A_s\\) (jak w przykładzie z hetmanami).\nZaproponuj usprawnienie wersji algorytmu DFS opisanych w rozdziale 7.6.2, tak aby na stosie nie trzeba było przechowywać pełnych wpisów \\((s,R)\\). Czy podobne usprawnienie można zastosować do DFS z usuwaniem działań przeciwnych, opisanego w rozdziale 7.6.3?\n\n\nZadanie 6 Niech \\(G\\) będzie skończonym grafem skierowanym ze stanem początkowym \\(s_0\\) i pustym zbiorem stanów docelowych \\(F=\\varnothing\\). Dopuszczamy pętle i krawędzie wielokrotne. Uruchamiamy DFS z odcinaniem cykli i rozważamy całe drzewo przeszukiwania \\(\\mathcal T\\).\nNiech \\(\\mathcal P(s_0)\\) będzie zbiorem wszystkich dróg prostych zaczynających się w \\(s_0\\), czyli dróg, w których żaden stan się nie powtarza.\nUdowodnij, że wierzchołki drzewa \\(T\\) są w bijekcji z \\(\\mathcal P(s_0)\\). Wykaż więc, że każdy wierzchołek drzewa odpowiada drodze prostej, żadna taka droga nie pojawia się dwa razy i każda zostanie utworzona.",
+    "text": "Zadanie 1 Dwa dzbanki. Mamy dwa początkowo puste dzbanki o pojemnościach \\(5\\) i \\(3\\) litrów, kran z wodą oraz odpływ. Dzbanki nie mają podziałek. W jednym ruchu możemy:\n\nnapełnić wybrany dzbanek do pełna;\nopróżnić wybrany dzbanek;\nprzelać wodę z jednego dzbanka do drugiego, aż pierwszy będzie pusty albo drugi pełny.\n\nDopuszczamy tylko ruchy zmieniające zawartość dzbanków. Każdy ruch ma koszt \\(1\\). Celem jest uzyskanie dokładnie \\(4\\) litrów w większym dzbanku; zawartość mniejszego jest dowolna.\n\nZdefiniuj środowisko. Dla każdego rodzaju działania określ, w jakich stanach jest dostępne i jak zmienia stan.\nPodaj jedną sekwencję działań prowadzącą do celu i oblicz jej koszt.\n\n\n\nZadanie 2 Spotkanie przyjaciół. Dany jest graf skierowany \\(G=(V,E)\\). Wierzchołki oznaczają miejsca, a krawędzie możliwości przejścia z jednego miejsca do drugiego w jednej turze (dopuszczamy pętle). Po grafie porusza się \\(K\\) przyjaciół, których początkowe położenia są dane. Poruszają się synchronicznie: wszyscy wykonują ruchy w tych samych chwilach. W jednym wierzchołku może znajdować się dowolna liczba osób.\nCelem jest zorganizowanie spotkania, czyli znalezienie takiej sekwencji ruchów, po której wszyscy przyjaciele znajdą się w tym samym wierzchołku w tej samej chwili.\n\nZdefiniuj środowisko. Każda tura ma koszt \\(1\\).\nPodaj możliwie ogólne warunki na graf \\(G\\), aby spotkanie był możliwe.\n\n\n\nZadanie 3 W środowisku hetmanów z wykładu ciąg \\(s=(q_1,\\ldots,q_k)\\) opisuje ustawienie hetmana w polu \\((i,q_i)\\) dla każdego \\(i=1,\\ldots,k\\). Zakładamy, że \\(0\\leq k\\leq n\\) oraz \\(q_i\\in\\{1,\\ldots,n\\}\\).\n\nUdowodnij, że żadne dwa hetmany w takim ustawieniu się nie atakują wtedy i tylko wtedy, gdy dla wszystkich \\(1\\leq i&lt;j\\leq k\\) zachodzi \\[\nq_i\\ne q_j\\qquad\\text{oraz}\\qquad |q_i-q_j|\\ne j-i.\n\\] W szczególności wykaż, że pola \\((i,q_i)\\) i \\((j,q_j)\\) leżą na wspólnej przekątnej wtedy i tylko wtedy, gdy \\(|q_i-q_j|=j-i\\). Uwzględnij oba kierunki przekątnych i wyjaśnij, dlaczego nie potrzebujemy osobnego warunku dotyczącego wierszy.\nZałóżmy, że ustawienie \\(s\\) jest poprawne i \\(k&lt;n\\). Wyprowadź warunek dopuszczalności działania polegającego na postawieniu nowego hetmana w kolumnie \\(a\\) w wierszu \\(k+1\\): \\[\na\\ne q_i\\qquad\\text{oraz}\\qquad |a-q_i|\\ne k+1-i\n\\] dla każdego \\(i=1,\\ldots,k\\). Uzasadnij, że warunek ten jest zarówno konieczny, jak i wystarczający.\n\n\n\nZadanie 4 Znajdź rodzinę grafów \\(G_n\\) i wybierz w każdym z nich wierzchołek początkowy \\(s_n\\) tak, aby\n\n\\(G_n\\) miał \\(O(n)\\) wierzchołków i krawędzi.\nLiczba dróg prostych zaczynających się w \\(s_n\\) była wykładnicza względem \\(n\\).\n\nGrafy mają być bez pętli i krawędzi wielokrotnych.\nKorzystając z wyniku zadania 10, wyjaśnij, co ten przykład mówi o rozmiarze drzewa przeszukiwania i czasie działania DFS z odcinaniem cykli, gdy \\(F=\\varnothing\\).\n\n\nZadanie 5 Załóżmy, że działania w każdym zbiorze \\(A_s\\) są uporządkowane i że, znając dane działanie, możemy w czasie \\(O(1)\\) wyznaczyć następne działanie w \\(A_s\\) (jak w przykładzie z hetmanami).\nZaproponuj usprawnienie wersji algorytmu DFS opisanych w rozdziale 7.6.2, tak aby na stosie nie trzeba było przechowywać pełnych wpisów \\((s,R)\\). Czy podobne usprawnienie można zastosować do DFS z usuwaniem działań przeciwnych, opisanego w rozdziale 7.6.3?\n\n\nZadanie 6 Rozwiąż zadanie 1 z notatnika 4.\n\n\nZadanie 7 Rozwiąż zadanie 2 z notatnika 4.\n\n\nZadanie 8 Rozwiąż zadanie 3 z notatnika 4.\n\n\nZadanie 9 Rozwiąż zadanie 4 z notatnika 4.\n\n\nZadanie 10 Niech \\(G\\) będzie skończonym grafem skierowanym ze stanem początkowym \\(s_0\\) i pustym zbiorem stanów docelowych \\(F=\\varnothing\\). Dopuszczamy pętle i krawędzie wielokrotne. Uruchamiamy DFS z odcinaniem cykli i rozważamy całe drzewo przeszukiwania \\(\\mathcal T\\).\nNiech \\(\\mathcal P(s_0)\\) będzie zbiorem wszystkich dróg prostych zaczynających się w \\(s_0\\), czyli dróg, w których żaden stan się nie powtarza.\nUdowodnij, że wierzchołki drzewa \\(T\\) są w bijekcji z \\(\\mathcal P(s_0)\\). Wykaż więc, że każdy wierzchołek drzewa odpowiada drodze prostej, żadna taka droga nie pojawia się dwa razy i każda zostanie utworzona.",
     "crumbs": [
       "Listy zadań",
       "[7]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
+    ]
+  },
+  {
+    "objectID": "notatniki/srodowiska-agenty-dfs.html",
+    "href": "notatniki/srodowiska-agenty-dfs.html",
+    "title": "4  Środowiska, agenty i DFS",
+    "section": "",
+    "text": "Pobierz notatnik .ipynb Pobierz funkcje pomocnicze .py",
+    "crumbs": [
+      "Notatniki",
+      "[4]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
+    ]
+  },
+  {
+    "objectID": "notatniki/srodowiska-agenty-dfs.html#funkcje-pomocnicze",
+    "href": "notatniki/srodowiska-agenty-dfs.html#funkcje-pomocnicze",
+    "title": "4  Środowiska, agenty i DFS",
+    "section": "Funkcje pomocnicze",
+    "text": "Funkcje pomocnicze\nPlik srodowiska_pomocnicze.py powinien znajdować się obok notatnika. Zawiera klasę bazową Environment i Stack.\nKlasa Environment pozwoli używać wspólnego interfejsu do różnych środowisk.\n\n\n\n\n\n\n\nEnvironment\nZnaczenie\n\n\n\n\ninitial_state\nStan początkowy \\(s_0\\).\n\n\nis_state(state)\nCzy obiekt opisuje poprawny stan, czyli należy do \\(S\\)?\n\n\nactions(state)\nDziałania dostępne w danym stanie: \\(A_s\\).\n\n\ntransition(state, action)\nStan otrzymany po wykonaniu działania: \\(T(s,a)\\).\n\n\nis_goal(state)\nCzy stan jest docelowy, czyli należy do \\(F\\)?\n\n\ncost(state, action)\nKoszt pojedynczego działania: \\(c(s,a)\\).\n\n\n\nactions może zwracać kolekcję lub iterator działań. transition powinno zwracać stan wynikowy bez zmieniania stanu przekazanego jako argument. Wybierz hashowalną reprezentację stanów, np. krotki liczb lub etykiet wierzchołków, aby można było używać ich w zbiorach i jako kluczy słowników.\n\nStos\nPlik pomocniczy zawiera również klasę Stack.\n\n\n\nStack\nZnaczenie\n\n\n\n\nstack.push(entry)\nDodaj wpis na wierzch stosu.\n\n\nstack.peek()\nOdczytaj wpis z wierzchu bez zdejmowania.\n\n\nstack.pop()\nZdejmij i zwróć wpis z wierzchu.\n\n\nstack.is_empty()\nSprawdź, czy stos jest pusty.\n\n\nstack.size()\nOdczytaj liczbę wpisów na stosie.\n\n\n\n\nimport networkx as nx\n\nfrom srodowiska_pomocnicze import Environment, Stack",
+    "crumbs": [
+      "Notatniki",
+      "[4]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
+    ]
+  },
+  {
+    "objectID": "notatniki/srodowiska-agenty-dfs.html#problem-hetmanów",
+    "href": "notatniki/srodowiska-agenty-dfs.html#problem-hetmanów",
+    "title": "4  Środowiska, agenty i DFS",
+    "section": "Problem hetmanów",
+    "text": "Problem hetmanów\nZadanie 1. Zaimplementuj w klasie Queens środowisko opisane w rozdziale 7.4.2 wykładu.\nParametr n określa rozmiar szachownicy. Korzystaj z reprezentacji stanów i działań z wykładu: stan początkowy to pusta krotka, a w kolejnych krokach ustawiamy hetmana w następnym wierszu. Zaimplementuj metody is_state, actions, transition, is_goal i cost.\n\nclass Queens(Environment):\n    def __init__(self, n):\n        self.n = n\n        super().__init__(())\n\n    # Zaimplementuj is_state, actions, transition, is_goal i cost.",
+    "crumbs": [
+      "Notatniki",
+      "[4]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
+    ]
+  },
+  {
+    "objectID": "notatniki/srodowiska-agenty-dfs.html#dfs-dla-drzewa-stanów",
+    "href": "notatniki/srodowiska-agenty-dfs.html#dfs-dla-drzewa-stanów",
+    "title": "4  Środowiska, agenty i DFS",
+    "section": "DFS dla drzewa stanów",
+    "text": "DFS dla drzewa stanów\nZadanie 2. Napisz funkcję dfs_tree_count_solutions(environment), która przyjmuje obiekt opisujący środowisko i zwraca liczbę wszystkich jego rozwiązań. Załóż, że graf stanów osiągalnych ze stanu początkowego jest skończonym drzewem.\nUżyj klasy Stack z pliku pomocniczego. Wzoruj się na podstawowym algorytmie DFS opisanym w rozdziale 7.6.1 wykładu. Zamiast kończyć po znalezieniu pierwszego celu, przeszukaj całe drzewo i policz każdy osiągalny stan docelowy dokładnie raz. Jeśli rozwiązanie nie istnieje, funkcja powinna zwrócić 0.\nFunkcja powinna korzystać wyłącznie z interfejsu środowiska: initial_state, actions, transition i is_goal. Jej kod powinien działać dla dowolnego środowiska spełniającego powyższe założenie o grafie stanów.\nUżyj napisanej funkcji do policzenia wszystkich rozwiązań problemu hetmanów dla różnych wartości n. Ustawienia otrzymane przez obrót lub odbicie traktuj jako różne rozwiązania.\nPrzykład wywołania dla wybranego n:\nenvironment = Queens(n)\nsolution_count = dfs_tree_count_solutions(environment)\n\ndef dfs_tree_count_solutions(environment):\n    \"\"\"Zwróć liczbę rozwiązań w skończonym drzewie stanów.\"\"\"\n    # Uzupełnij implementację DFS.\n    pass",
+    "crumbs": [
+      "Notatniki",
+      "[4]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
+    ]
+  },
+  {
+    "objectID": "notatniki/srodowiska-agenty-dfs.html#spotkanie-przyjaciół",
+    "href": "notatniki/srodowiska-agenty-dfs.html#spotkanie-przyjaciół",
+    "title": "4  Środowiska, agenty i DFS",
+    "section": "Spotkanie przyjaciół",
+    "text": "Spotkanie przyjaciół\nZadanie 3. Zaimplementuj w klasie FriendsMeeting środowisko opisane w zadaniu 2 z listy 7.\nKonstruktor przyjmuje graf NetworkX typu nx.DiGraph oraz stan początkowy opisujący położenia uczestników. W poniższym szkielecie zapamiętuje graf jako self.graph i przekazuje stan początkowy do konstruktora klasy Environment przez super().__init__.\nOkreśl reprezentację stanów i działań oraz zaimplementuj metody is_state, actions, transition, is_goal i cost. Jedno działanie środowiska odpowiada wspólnej turze wszystkich uczestników.\n\nclass FriendsMeeting(Environment):\n    def __init__(self, graph, initial_state):\n        self.graph = graph\n        super().__init__(initial_state)\n\n    # Zaimplementuj is_state, actions, transition, is_goal i cost.",
+    "crumbs": [
+      "Notatniki",
+      "[4]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
+    ]
+  },
+  {
+    "objectID": "notatniki/srodowiska-agenty-dfs.html#dfs-z-pełną-pamięcią",
+    "href": "notatniki/srodowiska-agenty-dfs.html#dfs-z-pełną-pamięcią",
+    "title": "4  Środowiska, agenty i DFS",
+    "section": "DFS z pełną pamięcią",
+    "text": "DFS z pełną pamięcią\nZadanie 4. Napisz funkcję dfs_graph(environment), która przeszukuje środowisko za pomocą DFS z pełną pamięcią odkrytych stanów.\nSkorzystaj z wersji DFS bez powtarzania stanów, opisanej w rozdziale 7.6.2 wykładu. Użyj klasy Stack z pliku pomocniczego.\nFunkcja powinna zwracać znalezioną drogę do celu jako listę stanów, od initial_state do stanu docelowego, albo None, jeśli rozwiązanie nie istnieje. Korzystaj wyłącznie z interfejsu środowiska. Szukamy dowolnej drogi do celu; nie musi ona być najkrótsza.\nUżyj funkcji dla środowiska FriendsMeeting z zadania 3 i znajdź sekwencję ruchów prowadzącą do spotkania. Sprawdź działanie na kilku małych grafach, również w przypadku, gdy spotkanie jest niemożliwe albo wszyscy uczestnicy są już w tym samym miejscu.\n\ndef dfs_graph(environment):\n    \"\"\"Zwróć drogę do celu jako listę stanów albo None.\"\"\"\n    # Uzupełnij implementację DFS z pełną pamięcią.\n    pass",
+    "crumbs": [
+      "Notatniki",
+      "[4]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
+    ]
+  },
+  {
+    "objectID": "notatniki/srodowiska-agenty-dfs.html#usprawnienie-przeszukiwania",
+    "href": "notatniki/srodowiska-agenty-dfs.html#usprawnienie-przeszukiwania",
+    "title": "4  Środowiska, agenty i DFS",
+    "section": "Usprawnienie przeszukiwania",
+    "text": "Usprawnienie przeszukiwania\nZadanie 5*. W zadaniu o przyjaciołach graf miejsc może być mały, a graf stanów środowiska bardzo duży. Dla \\(N\\) wierzchołków i \\(K\\) przyjaciół reprezentacja stanu jako krotki położeń daje nawet \\(N^K\\) konfiguracji.\nZaproponuj sposób przyspieszenia poszukiwania spotkania.",
+    "crumbs": [
+      "Notatniki",
+      "[4]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
     ]
   }
 ]
