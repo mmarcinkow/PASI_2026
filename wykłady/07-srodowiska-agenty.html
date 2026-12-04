@@ -270,6 +270,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Role</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../zadania/lista-07-srodowiska-agenty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Środowiska, agenty i DFS</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -360,7 +366,7 @@ window.Quarto = {
 </header>
 
 
-<p>W tym rozdziale wprowadzamy pojęcia <strong>środowiska</strong> i <strong>agenta</strong>. Przeanalizujemy również kilka wersji algorytmu przeszukiwania wgłąb.</p>
+<p>W tym rozdziale wprowadzamy pojęcia <strong>środowiska</strong> i <strong>agenta</strong>. Przeanalizujemy również kilka wersji algorytmu przeszukiwania w głąb.</p>
 <section id="trzy-problemy" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="trzy-problemy"><span class="header-section-number">7.1</span> Trzy problemy</h2>
 <section id="podróżnik" class="level3" data-number="7.1.1">
@@ -424,16 +430,16 @@ Rysunek&nbsp;7.2: Przykład dla czterech hetmanów. Po lewej częściowe ustawie
 <li><strong>Stanu początkowego <span class="math inline">\(s_0\in S\)</span></strong>.</li>
 <li><strong>Działań (ruchów).</strong> Dla każdego stanu <span class="math inline">\(s\in S\)</span> określamy zbiór <span class="math inline">\(A_s\)</span> działań, które można w nim wykonać.</li>
 <li><strong>Funkcji przejścia <span class="math inline">\(T\)</span>.</strong> Wartość <span class="math inline">\(T(s,a)\)</span> oznacza stan, który otrzymamy po wykonaniu działania <span class="math inline">\(a\in A_s\)</span> w stanie <span class="math inline">\(s\)</span>.</li>
-<li><strong>Zbiór stanów docelowych <span class="math inline">\(F\subseteq S\)</span></strong>. Po osiągnięciu jednego z tych stanów zadanie uznajemy za wykonane.</li>
+<li><strong>Zbioru stanów docelowych <span class="math inline">\(F\subseteq S\)</span></strong>. Po osiągnięciu jednego z tych stanów zadanie uznajemy za wykonane.</li>
 <li><strong>Kosztu działania w danym stanie</strong>. Wartość <span class="math inline">\(c(s,a)\)</span> oznacza koszt wykonania działania <span class="math inline">\(a\in A_s\)</span> w stanie <span class="math inline">\(s\)</span>.</li>
 </ol>
 </div>
 <p>To, co zapamiętujemy w stanie, zależy od problemu. Dla naszego podróżnika wystarczy aktualne miasto. W problemie hetmanów potrzebne są pozycje dotychczas ustawionych figur, a w grze Knutha aktualna liczba. Opis stanu powinien zawierać informacje potrzebne do wyznaczenia dostępnych działań, ich skutków i kosztów.</p>
 <section id="sekwencja-działań-i-jej-koszt" class="level3" data-number="7.2.1">
 <h3 data-number="7.2.1" class="anchored" data-anchor-id="sekwencja-działań-i-jej-koszt"><span class="header-section-number">7.2.1</span> Sekwencja działań i jej koszt</h3>
-<p>Założmy, że zaczęliśmy w stanie początkowym <span class="math inline">\(s_0\)</span> i wykonaliśmy działanie <span class="math inline">\(a_0\in A_{s_0}\)</span>, znaleźliśmy się w stanie <span class="math inline">\(s_1 = T(s_0,a_0)\)</span>, wykonaliśmy działanie <span class="math inline">\(a_1\in A_{s_1}\)</span>, znaleźliśmy się w stanie <span class="math inline">\(s_2 = T(s_1,a_1)\)</span>, i tak dalej. Otrzymaliśmy w ten sposób sekwencję:</p>
+<p>Załóżmy, że zaczęliśmy w stanie początkowym <span class="math inline">\(s_0\)</span> i wykonaliśmy działanie <span class="math inline">\(a_0\in A_{s_0}\)</span>, znaleźliśmy się w stanie <span class="math inline">\(s_1 = T(s_0,a_0)\)</span>, wykonaliśmy działanie <span class="math inline">\(a_1\in A_{s_1}\)</span>, znaleźliśmy się w stanie <span class="math inline">\(s_2 = T(s_1,a_1)\)</span>, i tak dalej. Otrzymaliśmy w ten sposób sekwencję:</p>
 <p><span class="math display">\[
-S=s_0\xrightarrow{a_0}s_1\xrightarrow{a_1}\cdots\xrightarrow{a_{k-1}}s_k.
+P=s_0\xrightarrow{a_0}s_1\xrightarrow{a_1}\cdots\xrightarrow{a_{k-1}}s_k.
 \]</span></p>
 <p>Gdzie</p>
 <p><span class="math display">\[
@@ -442,9 +448,9 @@ a_i\in A_{s_i},\qquad s_{i+1}=T(s_i,a_i)
 \]</span></p>
 <p>Całkowity koszt tej sekwencji wynosi</p>
 <p><span class="math display">\[
-C(S)=\sum_{i=0}^{k-1}c(s_i,a_i).
+C(P)=\sum_{i=0}^{k-1}c(s_i,a_i).
 \]</span></p>
-<p><strong>Rozwiązaniem</strong> nawywamy sekwencję działań prowadząca ze stanu początkowego do stanu docelowego, czyli taką, dla której <span class="math inline">\(s_k\in F\)</span>. <strong>Rozwiązanie optymalne</strong> to rozwiązanie, które ma najmniejszy koszt wśród wszystkich rozwiązań.</p>
+<p><strong>Rozwiązaniem</strong> nazywamy sekwencję działań prowadzącą ze stanu początkowego do stanu docelowego, czyli taką, dla której <span class="math inline">\(s_k\in F\)</span>. <strong>Rozwiązanie optymalne</strong> to rozwiązanie, które ma najmniejszy koszt wśród wszystkich rozwiązań.</p>
 </section>
 </section>
 <section id="agent" class="level2" data-number="7.3">
@@ -559,12 +565,12 @@ Rysunek&nbsp;7.3: Fragment grafu stanów gry Knutha. Niebiesko wyróżniono kró
 <section id="sec-przeszukiwanie-w-glab" class="level2 page-columns page-full" data-number="7.6">
 <h2 data-number="7.6" class="anchored" data-anchor-id="sec-przeszukiwanie-w-glab"><span class="header-section-number">7.6</span> Przeszukiwanie w głąb</h2>
 <p>W tym rozdziale opiszemy kilka wersji algorytmu <strong>przeszukiwania w głąb</strong> (ang. <em>depth-first search</em>, <strong>DFS</strong>). W tym algorytmie nasz agent jest bardzo niecierpliwy: wybiera jedno działanie i od razu przechodzi do następnego stanu. Wraca do poprzedniego stanu dopiero wtedy, gdy wyczerpie działania w bieżącym stanie.</p>
-<p>Przeszukiwanie w głąb nie wymaga żadnej dodatkowej informacji o środowisku poza tym, co jest potrzebne do wyznaczenia dostępnych działań i ich skutków. Jest to tzw. <strong>przeszukiwanie bez dodatkowej wiedzy</strong> (uninformed search). W szczególności środowisko jest stopniowo poznawane przez agenta w trakcie działania algorytmu. W kolejnych rozdziałach wprowadzimy algorytmy, które korzystają z dodatkowych informacji o środowisku i rozważanym problemie, niż tylko sam opis środowiska.</p>
+<p>Przeszukiwanie w głąb nie wymaga żadnej dodatkowej informacji o środowisku poza tym, co jest potrzebne do wyznaczenia dostępnych działań i ich skutków. Jest to tzw. <strong>przeszukiwanie bez dodatkowej wiedzy</strong> (uninformed search). W szczególności środowisko jest stopniowo poznawane przez agenta w trakcie działania algorytmu. W kolejnych rozdziałach wprowadzimy algorytmy, które korzystają z informacji wykraczających poza sam opis środowiska.</p>
 <section id="dfs-dla-drzew" class="level3" data-number="7.6.1">
 <h3 data-number="7.6.1" class="anchored" data-anchor-id="dfs-dla-drzew"><span class="header-section-number">7.6.1</span> DFS dla drzew</h3>
 <p>Najpierw rozważymy problem hetmanów, którego graf stanów jest drzewem. Skorzystamy z <strong>kolejki LIFO, czyli stosu</strong>. Skrót LIFO pochodzi od <em>last in, first out</em>: jako pierwszy zdejmujemy element, który dodaliśmy jako ostatni. Dodawanie i zdejmowanie odbywa się na tym samym końcu kolejki, nazywanym <strong>wierzchem stosu</strong>.</p>
 <p>Na stosie przechowujemy <strong>wpisy</strong> postaci <span class="math inline">\((s,R)\)</span>: stan <span class="math inline">\(s\)</span> oraz zbiór <span class="math inline">\(R\)</span> niewykorzystanych działań w tym stanie. Nowy wpis zawiera <strong>wszystkie</strong> działania ze zbioru <span class="math inline">\(A_s\)</span>, czyli początkowo <span class="math inline">\(R=A_s\)</span>.</p>
-<p>W jednym kroki algorytmu oglądamy wpis, powiedzmy <span class="math inline">\((s,R)\)</span> na wierzchu stosu, nie zdejmując go. Jeśli jego stan jest docelowy, kończymy i zwracamy ścieżkę zapisaną na stosie. W przeciwnym razie wybieramy jedno działanie <span class="math inline">\(a\in R\)</span>, usuwamy je z tego wpisu i przechodzimy do stanu <span class="math inline">\(u=T(s,a)\)</span>. Stan <span class="math inline">\(u\)</span> nazwywamy <strong>następnikiem</strong> <span class="math inline">\(s\)</span>, a <span class="math inline">\(s\)</span> <strong>rodzicem</strong> <span class="math inline">\(u\)</span>. Dokładamy wpis <span class="math inline">\((u,A_u)\)</span> do stosu i od razu kontynuujemy z nowego stanu. Wpis <span class="math inline">\((s,R - \{a\})\)</span> pozostaje na stosie i pamięta niewykorzystane działania.</p>
+<p>W jednym kroku algorytmu oglądamy wpis, powiedzmy <span class="math inline">\((s,R)\)</span>, na wierzchu stosu, nie zdejmując go. Jeśli jego stan jest docelowy, kończymy i zwracamy ścieżkę zapisaną na stosie. Jeśli stan nie jest docelowy i <span class="math inline">\(R\neq\varnothing\)</span>, wybieramy jedno działanie <span class="math inline">\(a\in R\)</span>, usuwamy je z tego wpisu i przechodzimy do stanu <span class="math inline">\(u=T(s,a)\)</span>. Stan <span class="math inline">\(u\)</span> nazywamy <strong>następnikiem</strong> <span class="math inline">\(s\)</span>, a <span class="math inline">\(s\)</span> <strong>rodzicem</strong> <span class="math inline">\(u\)</span>. Dokładamy wpis <span class="math inline">\((u,A_u)\)</span> do stosu i od razu kontynuujemy z nowego stanu. Wpis <span class="math inline">\((s,R - \{a\})\)</span> pozostaje na stosie i pamięta niewykorzystane działania.</p>
 <p><strong>Wpis zdejmujemy dopiero wtedy, gdy nie jest docelowy i nie ma już niewykorzystanych działań.</strong> Wracamy wtedy do poprzedniego wpisu. Takie cofnięcie nazywamy <strong>nawrotem</strong>. Pusty stos oznacza, że nie znaleźliśmy rozwiązania.</p>
 <div id="fig-algorytm-dfs-lifo" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Diagram blokowy: utwórz stos K i włóż wpis z s zero i wszystkimi jego działaniami. Jeśli stos jest pusty, zakończ bez rozwiązania. Odczytaj wpis s, R z wierzchu stosu, nie zdejmując go. Jeśli s jest docelowy, zwróć ścieżkę ze stosu. Jeśli R jest pusty, zdejmij wpis i wróć do sprawdzenia stosu. W przeciwnym razie wybierz działanie a z R, usuń je z tego wpisu, wykonaj je i włóż wpis dla nowego stanu z wszystkimi jego działaniami. Wróć do sprawdzenia stosu.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -577,7 +583,7 @@ Rysunek&nbsp;7.4: Diagram blokowy DFS ze stosem wpisów dla drzewa stanów. Prze
 </figure>
 </div>
 <p>W problemie hetmanów działaniami są dopuszczalne numery kolumn. Wybieramy zawsze <strong>najmniejszą niewykorzystaną kolumnę</strong>.</p>
-<p>W poniższej animacji, po lewej pojawia się odkrywana część drzewa, a po prawej stos wpisów. Każdy wpis pokazuje małą szachownicę oraz wszystkie niewykorzystane działania w tym stanie. Wierzch stosu jest u góry. W czasie przejścia do następnika widać, jak wybrane działanie znika z wpisu rodzica; podczas nawrotu zdejmujemy wpis z pustym zbiorem działań.</p>
+<p>W poniższej animacji po lewej pojawia się odkrywana część drzewa, a po prawej stos wpisów. Każdy wpis pokazuje małą szachownicę oraz wszystkie niewykorzystane działania w tym stanie. Wierzch stosu jest u góry. W czasie przejścia do następnika widać, jak wybrane działanie znika z wpisu rodzica; podczas nawrotu zdejmujemy wpis z pustym zbiorem działań.</p>
 <section class="queens-dfs" data-queens-dfs="" tabindex="0" aria-label="Przeszukiwanie w głąb dla czterech hetmanów">
   <div class="queens-dfs__header">
     <p class="queens-dfs__eyebrow">DFS z nawrotami</p>
@@ -614,9 +620,9 @@ Rysunek&nbsp;7.4: Diagram blokowy DFS ze stosem wpisów dla drzewa stanów. Prze
 </section>
 <noscript><p>Animacja DFS wymaga JavaScript. Opis algorytmu i rozwiązanie dla czterech hetmanów znajdują się powyżej.</p></noscript>
 <script src="widgets/hetmani-dfs.js"></script>
-<p>Na stosie są wyłącznie wpisy stanów na aktualnej ścieżce od korzenia. Dla <span class="math inline">\(n\)</span> hetmanów jest ich najwyżej <span class="math inline">\(n+1\)</span>, razem z pustą planszą. Zauważmy, że nie musimy zapamiętywać wszystkich stanów które odwiedziliśmy - wystarczy trzymać w pamięci sam stos.</p>
-<p>Dla hetmanów drzewo jest skończone i ma głębokość <span class="math inline">\(n\)</span>, więc DFS znajdzie rozwiązanie, jeżeli ono istnieje. Każde rozwiązanie ma koszt <span class="math inline">\(n\)</span>. W ogólności pierwsze rozwiązanie znalezione przez DFS nie musi mieć najmniejszego kosztu.</p>
-<p><strong>Uwaga:</strong> Działania w problemie hetmanów są naturalnie uporządkowane numerami kolumn. Nie trzeba więc zapisywać we wpisie całego zbioru niewykorzystanych działań: wystarczy pamiętać ostatnie wykonane działanie, a na początku zaznaczyć, że nie wykonano jeszcze żadnego. Po powrocie do wpisu szukamy kolejnej większej dopuszczalnej kolumny. W naszym opisie i w animacji dla lepszego zobrazowania algorytmu przechowujemy wszystkie niewykorzystane działania</p>
+<p>Na stosie są wyłącznie wpisy stanów na aktualnej ścieżce od korzenia. Dla <span class="math inline">\(n\)</span> hetmanów jest ich najwyżej <span class="math inline">\(n+1\)</span>, razem z pustą planszą. Zauważmy, że nie musimy zapamiętywać wszystkich stanów, które odwiedziliśmy - wystarczy trzymać w pamięci sam stos.</p>
+<p>Dla hetmanów drzewo jest skończone, więc DFS znajdzie rozwiązanie, jeżeli ono istnieje. Każde rozwiązanie ma koszt <span class="math inline">\(n\)</span>. W ogólności pierwsze rozwiązanie znalezione przez DFS nie musi mieć najmniejszego kosztu.</p>
+<p><strong>Uwaga:</strong> Działania w problemie hetmanów są naturalnie uporządkowane numerami kolumn. Nie trzeba więc zapisywać we wpisie całego zbioru niewykorzystanych działań: wystarczy pamiętać ostatnie wykonane działanie, a na początku zaznaczyć, że nie wykonano jeszcze żadnego. Po powrocie do wpisu szukamy kolejnej większej dopuszczalnej kolumny. W naszym opisie i w animacji dla lepszego zobrazowania algorytmu przechowujemy wszystkie niewykorzystane działania.</p>
 </section>
 <section id="sec-dfs-dowolny-graf" class="level3 page-columns page-full" data-number="7.6.2">
 <h3 data-number="7.6.2" class="anchored" data-anchor-id="sec-dfs-dowolny-graf"><span class="header-section-number">7.6.2</span> DFS dla dowolnego grafu stanów</h3>
@@ -624,7 +630,7 @@ Rysunek&nbsp;7.4: Diagram blokowy DFS ze stosem wpisów dla drzewa stanów. Prze
 <p>We wszystkich trzech wersjach korzystamy ze <strong>stosu wpisów <span class="math inline">\((s,R)\)</span></strong>, gdzie <span class="math inline">\(R\)</span> zawiera wszystkie niewykorzystane działania w stanie <span class="math inline">\(s\)</span>.</p>
 <ol type="1">
 <li><strong>DFS.</strong> Stosujemy algorytm opisany dla drzew.</li>
-<li><strong>DFS z odcinaniem cykli</strong> (ang. <em>cycle pruning</em>). Pomijamy działanie, jeżeli jego wynik jest stanem znajdującym się już na aktualnej ścieżce, czyli na stosie. Do sprawdzania czy stan jest na danej ścieżce używamy pomocniczego <strong>zbioru stanów na aktualnej ścieżce</strong>: dodajemy do niego stan przy dokładaniu wpisu, a usuwamy przy zdejmowaniu. Pomocniczy zbiór pozwala przyspieszyć sprawdzanie obecności stanu na aktualnej ścieżce. Przeglądanie stosu wymaga w najgorszym przypadku czasu <span class="math inline">\(O(d)\)</span>, gdzie <span class="math inline">\(d\)</span> jest liczbą wpisów na stosie. Jeśli zbiór zaimplementujemy za pomocą np. pythonowskiego <code>set</code>, sprawdzanie przynależności zajmuje średnio <span class="math inline">\(O(1)\)</span>. W tym algorytmie stany na stosie i w zbiorze są takie same.</li>
+<li><strong>DFS z odcinaniem cykli</strong> (ang. <em>cycle pruning</em>). Pomijamy działanie, jeżeli jego wynik jest stanem znajdującym się już na aktualnej ścieżce, czyli na stosie. Do sprawdzania, czy stan jest na danej ścieżce, używamy pomocniczego <strong>zbioru stanów na aktualnej ścieżce</strong>: dodajemy do niego stan przy dokładaniu wpisu, a usuwamy przy zdejmowaniu. Pomocniczy zbiór pozwala przyspieszyć sprawdzanie obecności stanu na aktualnej ścieżce. Przeglądanie stosu wymaga w najgorszym przypadku czasu <span class="math inline">\(O(d)\)</span>, gdzie <span class="math inline">\(d\)</span> jest liczbą wpisów na stosie. Jeśli zbiór zaimplementujemy za pomocą np. pythonowskiego <code>set</code>, sprawdzanie przynależności zajmuje średnio <span class="math inline">\(O(1)\)</span>. W tym algorytmie stany na stosie i w zbiorze są takie same.</li>
 <li><strong>DFS bez powtarzania stanów.</strong> Pomijamy działanie, jeżeli jego wynik należy do <strong>zbioru wszystkich odkrytych stanów</strong>. Stan oznaczamy jako odkryty od razu przy dodawaniu jego wpisu na stos. Dodanego stanu nie usuwamy już z tego zbioru. Każdy stan trafia na stos najwyżej raz.</li>
 </ol>
 <div class="column-page">
@@ -685,8 +691,8 @@ Rysunek&nbsp;7.4: Diagram blokowy DFS ze stosem wpisów dla drzewa stanów. Prze
 </div>
 <noscript><p>Animacja wymaga JavaScript. Graf ma krawędzie s₀ → u, s₀ → v, s₀ → d, u → a, v → a, a → b, b → c, c → a oraz d → cel.</p></noscript>
 <script src="widgets/graf-dfs.js"></script>
-<p>Podczas wykonywania algorytmu dodatkowo tworzymy <strong>drzewo przeszukiwania</strong>. Jest ono pomocniczą strukturą. Algorytm nie zapisuje nigdzie tego drzewa: przechowuje tylko stos aktualnej ścieżki i, zależnie od wersji, odpowiedni zbiór stanów. Na animacji pokazujemy całe drzewo, aby pokazać historię działania. Zauważmy, że <strong>wierzchołek drzewa przeszukiwania odpowiada drodze od stanu początkowego</strong>, a jego etykieta wskazuje ostatni stan tej drogi.</p>
-<p>W DFS z odcinaniem cykli, <strong>drzewo zawiera wszystkie ścieżki, które pojawiły się dotąd na stosie</strong>. Każda z nich jest dodatkowo prosta, czyli nie powtarza stanów. Różne ścieżki mogą kończyć się w tym samym stanie. Gdybyśmy przeszukali cały skończony graf bez zatrzymywania przy pierwszym celu, otrzymalibyśmy wszystkie ścieżki proste od <span class="math inline">\(s_0\)</span>. W wersji bez powtarzania stanów wynikowe drzewo będzie znacznie mniejsze, ponieważ każdy stan ma najwyżej jedno wystąpienie w drzewie.</p>
+<p>Przebieg algorytmu przedstawiamy za pomocą <strong>drzewa przeszukiwania</strong>. Algorytm nie zapisuje nigdzie tego drzewa: przechowuje tylko stos aktualnej ścieżki i, zależnie od wersji, odpowiedni zbiór stanów. Na animacji pokazujemy całe drzewo, aby pokazać historię działania. Zauważmy, że <strong>wierzchołek drzewa przeszukiwania odpowiada drodze od stanu początkowego</strong>, a jego etykieta wskazuje ostatni stan tej drogi.</p>
+<p>W DFS z odcinaniem cykli <strong>drzewo zawiera wszystkie ścieżki, które pojawiły się dotąd na stosie</strong>. Każda z nich jest dodatkowo prosta, czyli nie powtarza stanów. Różne ścieżki mogą kończyć się w tym samym stanie. Gdybyśmy przeszukali cały skończony graf bez zatrzymywania przy pierwszym celu, otrzymalibyśmy wszystkie ścieżki proste od <span class="math inline">\(s_0\)</span>. W wersji bez powtarzania stanów wynikowe drzewo będzie znacznie mniejsze, ponieważ każdy stan ma najwyżej jedno wystąpienie w drzewie.</p>
 <p>Na naszym przykładzie odcinanie cykli daje drzewo z <span class="math inline">\(11\)</span> wierzchołkami, a globalna pamięć stanów - z <span class="math inline">\(8\)</span>. Obie wersje znajdują drogę <span class="math inline">\(s_0\to d\to\mathrm{cel}\)</span>.</p>
 <p><strong>Podstawowe własności i złożoność.</strong> Rozważmy skończony graf skierowany. Oznaczmy przez <span class="math inline">\(N\)</span> liczbę jego stanów, przez <span class="math inline">\(b\)</span> maksymalną liczbę działań w stanie, a przez <span class="math inline">\(d\)</span> długość najdłuższej prostej ścieżki.</p>
 <p>Zakładamy, że pojedyncze działanie kosztuje <span class="math inline">\(O(1)\)</span>. Dodawanie, usuwanie i sprawdzanie przynależności do zbioru kosztuje średnio <span class="math inline">\(O(1)\)</span>. Złożoność pamięciowa poniżej obejmuje wpisy z <strong>całymi listami niewykorzystanych działań</strong> i pomocnicze zbiory. Przez złożoność rozumiemy złożoność pesymistyczną.</p>
@@ -706,7 +712,7 @@ Rysunek&nbsp;7.4: Diagram blokowy DFS ze stosem wpisów dla drzewa stanów. Prze
 </tr>
 <tr class="even">
 <td style="text-align: left;">DFS z odcinaniem cykli</td>
-<td style="text-align: left;">Może być wykładnicza względem <span class="math inline">\(N\)</span></td>
+<td style="text-align: left;">Może być wykładniczy względem <span class="math inline">\(N\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(O(bd)\)</span></td>
 </tr>
 <tr class="odd">
@@ -717,7 +723,7 @@ Rysunek&nbsp;7.4: Diagram blokowy DFS ze stosem wpisów dla drzewa stanów. Prze
 </tbody>
 </table>
 <p>W dwóch ostatnich wersjach na stosie nie ma powtórzeń stanów, więc <span class="math inline">\(d\leq N\)</span>. Obie zakończą się dla skończonego grafu: znajdą rozwiązanie, jeśli jest osiągalne, albo stwierdzą jego brak. <strong>Odcinanie cykli nie daje czasu <span class="math inline">\(O(Nb)\)</span></strong>, ponieważ ten sam stan i jego działania możemy badać dla wielu różnych ścieżek. Globalna pamięć usuwa te powtórzenia: każdy stan dodajemy najwyżej raz, a każde jego działanie sprawdzamy najwyżej raz. Pamiętajmy, że <span class="math inline">\(N\)</span> może być bardzo duże, rzędu <span class="math inline">\(b^d\)</span>.</p>
-<p>Stos ma <span class="math inline">\(O(d)\)</span> wpisów, ale każdy może przechowywać do <span class="math inline">\(b\)</span> niewykorzystanych działań - stąd składnik <span class="math inline">\(O(bd)\)</span>. Jeśli w każdym stanie działania mają naturalny porządek (jak np. dodawanie hetmanów kolejno w kolumnach <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>,… ,<span class="math inline">\(n\)</span>), zamiast całej listy możemy pamiętąć tylko ostatnie wykonanie działanie. Pamięć stosu maleje wtedy do <span class="math inline">\(O(d)\)</span>: dla odcinania cykli otrzymujemy wtedy <span class="math inline">\(O(d)\)</span> pamięci, a dla globalnego zbioru <span class="math inline">\(O(N)\)</span>.</p>
+<p>Stos ma <span class="math inline">\(O(d)\)</span> wpisów, ale każdy może przechowywać do <span class="math inline">\(b\)</span> niewykorzystanych działań - stąd składnik <span class="math inline">\(O(bd)\)</span>. Jeśli w każdym stanie działania mają naturalny porządek (jak np. dodawanie hetmanów kolejno w kolumnach <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>,… ,<span class="math inline">\(n\)</span>), zamiast całej listy możemy pamiętać tylko ostatnie wykonane działanie. Pamięć stosu maleje wtedy do <span class="math inline">\(O(d)\)</span>: dla odcinania cykli otrzymujemy wtedy <span class="math inline">\(O(d)\)</span> pamięci, a dla globalnego zbioru <span class="math inline">\(O(N)\)</span>.</p>
 <p>Żadna z tych wersji w ogólnym przypadku nie gwarantuje najkrótszego rozwiązania.</p>
 </section>
 <section id="sec-dfs-dzialania-odwrotne" class="level3 page-columns page-full" data-number="7.6.3">
