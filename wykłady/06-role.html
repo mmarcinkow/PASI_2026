@@ -372,7 +372,7 @@ window.Quarto = {
 <p><strong>Rolą</strong> będziemy nazywać typ położenia wierzchołka w grafie, rozpoznawany na podstawie jego otoczenia. Wierzchołek może być łącznikiem między grupami, uczestnikiem gęstej grupy albo elementem długiej ścieżki. Wierzchołki o podobnej roli mogą leżeć daleko od siebie, nawet w różnych składowych grafu.</p>
 <p>Przykładowo, dwie osoby mogą należeć do różnych środowisk, ale obie pełnić tę samą funkcję w swojej grupie. Dwa komputery mogą nie komunikować się ze sobą, a mimo to pełnić podobną rolę w sieci - np. być serwerami.</p>
 <p>Na poniższym rysunku role przypisaliśmy ręcznie, kierując się widoczną strukturą. Niebieskie kółka należą do gęstych grup, czerwone romby łączą różne fragmenty sieci, zielone trójkąty leżą na ścieżkach, a szare kwadraty tworzą pozostałe otoczenie łączników.</p>
-<div id="fig-role-siec" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Sieć z kilkoma składowymi. Niebieskie kółka tworzą małe kliki, czerwone romby łączą fragmenty dużej składowej, szare kwadraty leżą wokół łączników, a zielone trójkąty tworzą ścieżki.">
+<div id="fig-role-siec" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="Sieć z kilkoma składowymi. Niebieskie kółka tworzą małe kliki, czerwone romby łączą fragmenty dużej składowej, szare kwadraty leżą wokół łączników, a zielone trójkąty tworzą ścieżki." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-role-siec-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="generated/role-siec.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Rysunek&nbsp;6.1: Przykładowe role w sieci. Kolory i kształty oznaczają ręcznie wskazane typy otoczeń."><img src="generated/role-siec.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Sieć z kilkoma składowymi. Niebieskie kółka tworzą małe kliki, czerwone romby łączą fragmenty dużej składowej, szare kwadraty leżą wokół łączników, a zielone trójkąty tworzą ścieżki."></a>
@@ -394,7 +394,7 @@ Rysunek&nbsp;6.1: Przykładowe role w sieci. Kolory i kształty oznaczają ręcz
 <li><span class="math inline">\(e(v)\)</span> - liczbę krawędzi w ego-necie <span class="math inline">\(E_v\)</span>;</li>
 <li><span class="math inline">\(b(v)\)</span> - liczbę krawędzi z dokładnie jednym końcem w <span class="math inline">\(N[v]\)</span>, czyli wychodzących z ego-netu.</li>
 </ul>
-<div id="fig-role-ego" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Ego-net D ma wierzchołki C, D, E, F i krawędzie CD, CE, DE, DF. Na zewnątrz wychodzą CA, CB, EG i FG. Krawędź AB łączy dwa wierzchołki poza ego-netem.">
+<div id="fig-role-ego" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="Ego-net D ma wierzchołki C, D, E, F i krawędzie CD, CE, DE, DF. Na zewnątrz wychodzą CA, CB, EG i FG. Krawędź AB łączy dwa wierzchołki poza ego-netem." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-role-ego-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="generated/role-ego.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Rysunek&nbsp;6.2: Graf do ręcznego wyznaczania cech oraz ego-net wierzchołka D. Niebieskie krawędzie leżą wewnątrz ego-netu, czerwone przerywane wychodzą poza niego."><img src="generated/role-ego.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Ego-net D ma wierzchołki C, D, E, F i krawędzie CD, CE, DE, DF. Na zewnątrz wychodzą CA, CB, EG i FG. Krawędź AB łączy dwa wierzchołki poza ego-netem."></a>
@@ -459,7 +459,7 @@ A^2X_i,\quad M^2X_i,\quad AMX_i,\quad MAX_i.
 <section id="agregacja-uwzględnia-większe-otoczenie" class="level3" data-number="6.3.1">
 <h3 data-number="6.3.1" class="anchored" data-anchor-id="agregacja-uwzględnia-większe-otoczenie"><span class="header-section-number">6.3.1</span> Agregacja uwzględnia większe otoczenie</h3>
 <p>Zagregowana cecha uwzględnia większe otoczenie danego wierzchołka. Wytłumaczymy to na przykładzie liczby sąsiadów <span class="math inline">\(d(v)\)</span>. Wartość <span class="math inline">\((Md)(v)\)</span> uwzględnia stopnie sąsiadów <span class="math inline">\(v\)</span>, więc zależy od połączeń sięgających do odległości dwóch. Kolejna agregacja pozwala sięgnąć o jeszcze jedną krawędź dalej.</p>
-<div id="fig-role-agregacja" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Trzy kopie grafu ABCDEFG. W pierwszej zaznaczono F oraz jego sąsiadów D i G. Druga obejmuje także C i E, a trzecia cały graf, włącznie z A i B.">
+<div id="fig-role-agregacja" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="Trzy kopie grafu ABCDEFG. W pierwszej zaznaczono F oraz jego sąsiadów D i G. Druga obejmuje także C i E, a trzecia cały graf, włącznie z A i B." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-role-agregacja-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="generated/role-agregacja.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Rysunek&nbsp;6.3: Otoczenia wierzchołka F do odległości 1, 2 i 3. Agregując stopnie sąsiadów, uwzględniamy stopniowo informacje z kolejnych takich otoczeń."><img src="generated/role-agregacja.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Trzy kopie grafu ABCDEFG. W pierwszej zaznaczono F oraz jego sąsiadów D i G. Druga obejmuje także C i E, a trzecia cały graf, włącznie z A i B."></a>
@@ -556,7 +556,7 @@ X_r=U_r\Sigma_rV_r^\top.
 <p>W trybie NMF widget oblicza <span class="math inline">\(H\)</span> i <span class="math inline">\(W\)</span>, stosując opisane wyżej aktualizacje. Widget wykonuje cztery próby z różnymi wartościami początkowymi. Każda próba trwa najwyżej 800 iteracji i kończy się wcześniej, gdy błąd jest bliski zeru lub prawie przestaje się zmieniać. Widget wybiera parę <span class="math inline">\(H\)</span> i <span class="math inline">\(W\)</span>, dla której błąd <span class="math inline">\(\|X-WH\|_F^2\)</span> jest najmniejszy spośród czterech wyników.</p>
 <div class="column-page">
 <section class="roles-widget" data-roles-widget="" aria-label="Wyznaczanie cech i ról w grafie">
-  <div class="roles-widget__heading"><button type="button" data-roles-expand="" aria-expanded="false">⛶ Powiększ</button></div>
+  <div class="roles-widget__heading"><button type="button" class="ms-auto" data-roles-expand="" aria-expanded="false">⛶ Powiększ</button></div>
   <form data-roles-form="" class="roles-widget__controls" onsubmit="return false">
     <fieldset><legend>Cechy początkowe</legend>
       <label><input type="checkbox" name="role-feature" value="degree" checked=""> Stopień d</label>
