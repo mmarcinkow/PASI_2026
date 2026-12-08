@@ -1583,9 +1583,7 @@
   margin: 1.5rem 0;
   font-size: .95rem;
 }
-.roles-widget__heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.roles-widget__heading h3 { margin: .1rem 0 .8rem; font-size: 1.6rem; }
-.roles-widget__eyebrow { margin: 0; color: #557087; font-size: .85rem; }
+.roles-widget__heading { display: flex; align-items: center; justify-content: flex-end; margin-bottom: .8rem; }
 .roles-widget button, .roles-widget select {
   font: inherit; color: inherit; background: #fff; border: 1px solid #a9baca;
   border-radius: .3rem; padding: .3rem .5rem;
