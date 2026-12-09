@@ -538,28 +538,6 @@
     ]
   },
   {
-    "objectID": "zadania/lista-03-centralnosc.html",
-    "href": "zadania/lista-03-centralnosc.html",
-    "title": "3  Centralność",
-    "section": "",
-    "text": "Zadanie 1 Udowodnij fakt 3.2: graf skierowany jest silnie spójny wtedy i tylko wtedy, gdy jego macierz sąsiedztwa jest nieredukowalna.\n\n\nZadanie 2 Oblicz wszystkie wartości własne macierzy sąsiedztwa skierowanego cyklu o długości \\(n\\).\n\n\nZadanie 3 Niech \\(K_{m,n}\\), gdzie \\(m,n\\geq 1\\), będzie pełnym grafem dwudzielnym nieskierowanym. Jego wierzchołki dzielą się na dwie części o licznościach \\(m\\) i \\(n\\). Każdy wierzchołek jednej części jest połączony dokładnie jedną krawędzią z każdym wierzchołkiem drugiej części i nie ma innych krawędzi.\nWyznacz centralność każdego wierzchołka grafu \\(K_{m,n}\\), oraz wartość własną Perrona–Frobeniusa macierzy \\(A\\).\n\n\nZadanie 4 Niech \\(G\\) będzie skończonym silnie spójnym grafem skierowanym o \\(N\\) wierzchołkach, w którym każdy wierzchołek ma taki sam stopień wejściowy \\(\\deg_G^-(v)=d\\geq 1\\). Niech \\(A\\) będzie jego macierzą sąsiedztwa.\nWyznacz centralność każdego wierzchołka, oraz wartość własną Perrona–Frobeniusa macierzy \\(A\\).\n\n\nZadanie 5 Niech \\(G\\) będzie skończonym silnie spójnym grafem skierowanym, a \\(A\\) jego macierzą sąsiedztwa.\nUdowodnij fakt 3.1: graf \\(G\\) jest aperiodyczny wtedy i tylko wtedy, gdy jego macierz sąsiedztwa \\(A\\) jest prymitywna.\n\n\nZadanie 6 Zrób zadanie 2 z notatnika 2–4 – znajdź dwie rodziny florenckie, których połączenie sprawi, że trzecia rodzina stanie się najbardziej centralna.",
-    "crumbs": [
-      "Listy zadań",
-      "[3]{.chapter-number}  [Centralność]{.chapter-title}"
-    ]
-  },
-  {
-    "objectID": "zadania/lista-04-pagerank.html",
-    "href": "zadania/lista-04-pagerank.html",
-    "title": "4  PageRank",
-    "section": "",
-    "text": "Zadanie 1 Rozważ „graf przykładowy” z eksperymentu ze spacerowiczem. W chwili \\(0\\) spacerowicz znajduje się w wierzchołku \\(v_9\\) i wykonuje spacer losowy bez teleportacji.\nWyznacz rozkład prawdopodobieństwa po jednym, dwóch i trzech krokach. Zapisz wyniki jako wektory w kolejności \\(v_0,\\ldots,v_9\\), a następnie sprawdź je w animacji.\n\n\nZadanie 2 Pokaż na odpowiednio skomplikowanym przykładzie, że \\(\\alpha M\\) odpowiada jednemu krokowi spaceru losowego.\n\n\nZadanie 3 Niech \\(G\\) będzie grafem nieskierowanym, w którym każdy wierzchołek ma dodatni stopień, a \\(M\\) jego macierzą spaceru losowego.\nMacierz sąsiedztwa grafu \\(G\\) jest symetryczna, ale macierz \\(M\\) nie musi być symetryczna.\n\nPodaj przykład ilustrujący tę różnicę.\nKiedy macierz \\(M\\) jest symetryczna? Sformułuj warunek konieczny i wystarczający w terminach stopni wierzchołków grafu.\n\n\n\nZadanie 4 Rozważ graf skierowany o wierzchołkach \\(a,b,c\\) i krawędziach\n\\[\na\\to b,\\qquad a\\to c,\\qquad b\\to c,\\qquad c\\to a.\n\\]\nCzy wektor \\((2/5,1/5,2/5)\\) jest jego PageRankiem? A wektor \\((1/3,1/3,1/3)\\)? Współrzędne zapisujemy w kolejności \\(a,b,c\\). Uzasadnij odpowiedzi, sprawdzając odpowiednie równanie.\n\n\nZadanie 5 Niech \\(G\\) będzie grafem nieskierowanym. Wyznacz PageRank wierzchołków grafu \\(G\\).\n\n\nZadanie 6 Niech \\(G\\) będzie grafem skierowanym, w którym każdy wierzchołek ma co najmniej jedną krawędź wychodzącą, a \\(M\\) jego macierzą spaceru losowego. Niech \\(v\\) będzie dowolnym wektorem kolumnowym przypisującym wartości rzeczywiste wierzchołkom grafu \\(G\\).\nZinterpretuj wektor \\(Mv\\) w terminach grafu. Zapisz wzór na jego współrzędne.\n\n\nZadanie 7 Niech \\(G\\) będzie niepustym grafem skierowanym, który może mieć wierzchołki bez krawędzi wychodzących, a \\(A\\) jego macierzą sąsiedztwa. Macierz \\(M_0\\) otrzymujemy z \\(A\\), dzieląc każdy niezerowy wiersz przez sumę jego wyrazów, a wiersze zerowe pozostawiając bez zmian.\nNiech \\(\\alpha\\) będzie wierszowym wektorem nieujemnym o sumie współrzędnych równej \\(1\\). Wyznacz sumę współrzędnych wektora \\(\\alpha M_0\\). Kiedy ta suma jest równa \\(1\\)? Zinterpretuj wynik w terminach spaceru losowego.\n\n\nZadanie 8 Pokaż, że macierz \\(M\\) dowolnego grafu nieskierowanego jest sprzężona do macierzy symetrycznej. Wywnioskuj, że wszystkie wartości własne macierzy \\(M\\) są rzeczywiste.\n\n\nZadanie 9 Zaproponuj uogólnienie pojęcia centralności, które będzie dobrze określone dla każdego grafu skierowanego z co najmniej jednym wierzchołkiem. Konstrukcja może być oparta na teleportacji.\nWyjaśnij szczegóły swojej konstrukcji, w tym rolę ewentualnych parametrów i sposób normalizacji. Uzasadnij, że po ich ustaleniu zaproponowana centralność istnieje i jest wyznaczona jednoznacznie. Czy można ją obliczać metodą potęgową? Jeśli tak, opisz odpowiednią iterację i uzasadnij jej zbieżność.\n\n\nZadanie 10 Zrób zadanie 3 z notatnika 2–4 – oblicz PageRank bez teleportacji i wektor centralności dla gwiazdy ze ścieżką dołączoną do jej środka, a następnie porównaj wyniki.",
-    "crumbs": [
-      "Listy zadań",
-      "[4]{.chapter-number}  [PageRank]{.chapter-title}"
-    ]
-  },
-  {
     "objectID": "zadania/lista-05-rdzenie-spolecznosci.html",
     "href": "zadania/lista-05-rdzenie-spolecznosci.html",
     "title": "5  Rdzenie i społeczności",
@@ -810,6 +788,28 @@
     "crumbs": [
       "Notatniki",
       "[7]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
+    ]
+  },
+  {
+    "objectID": "zadania/lista-03-centralnosc.html",
+    "href": "zadania/lista-03-centralnosc.html",
+    "title": "3  Centralność",
+    "section": "",
+    "text": "Zadanie 1 Udowodnij fakt 3.2: graf skierowany jest silnie spójny wtedy i tylko wtedy, gdy jego macierz sąsiedztwa jest nieredukowalna.\n\n\nZadanie 2 Oblicz wszystkie wartości własne macierzy sąsiedztwa skierowanego cyklu o długości \\(n\\).\n\n\nZadanie 3 Niech \\(K_{m,n}\\), gdzie \\(m,n\\geq 1\\), będzie pełnym grafem dwudzielnym nieskierowanym. Jego wierzchołki dzielą się na dwie części o licznościach \\(m\\) i \\(n\\). Każdy wierzchołek jednej części jest połączony dokładnie jedną krawędzią z każdym wierzchołkiem drugiej części i nie ma innych krawędzi.\nWyznacz centralność każdego wierzchołka grafu \\(K_{m,n}\\), oraz wartość własną Perrona–Frobeniusa macierzy \\(A\\).\n\n\nZadanie 4 Niech \\(G\\) będzie skończonym silnie spójnym grafem skierowanym o \\(N\\) wierzchołkach, w którym każdy wierzchołek ma taki sam stopień wejściowy \\(\\deg_G^-(v)=d\\geq 1\\). Niech \\(A\\) będzie jego macierzą sąsiedztwa.\nWyznacz centralność każdego wierzchołka, oraz wartość własną Perrona–Frobeniusa macierzy \\(A\\).\n\n\nZadanie 5 Zrób zadanie 2 z notatnika 2–4 – znajdź dwie rodziny florenckie, których połączenie sprawi, że trzecia rodzina stanie się najbardziej centralna.\n\n\nZadanie 6 Niech \\(G\\) będzie skończonym silnie spójnym grafem skierowanym, a \\(A\\) jego macierzą sąsiedztwa.\nUdowodnij fakt 3.1: graf \\(G\\) jest aperiodyczny wtedy i tylko wtedy, gdy jego macierz sąsiedztwa \\(A\\) jest prymitywna.",
+    "crumbs": [
+      "Listy zadań",
+      "[3]{.chapter-number}  [Centralność]{.chapter-title}"
+    ]
+  },
+  {
+    "objectID": "zadania/lista-04-pagerank.html",
+    "href": "zadania/lista-04-pagerank.html",
+    "title": "4  PageRank",
+    "section": "",
+    "text": "Zadanie 1 Rozważ „graf przykładowy” z eksperymentu ze spacerowiczem. W chwili \\(0\\) spacerowicz znajduje się w wierzchołku \\(v_9\\) i wykonuje spacer losowy bez teleportacji.\nWyznacz rozkład prawdopodobieństwa po jednym, dwóch i trzech krokach. Zapisz wyniki jako wektory w kolejności \\(v_0,\\ldots,v_9\\), a następnie sprawdź je w animacji.\n\n\nZadanie 2 Pokaż na odpowiednio skomplikowanym przykładzie, że \\(\\alpha M\\) odpowiada jednemu krokowi spaceru losowego.\n\n\nZadanie 3 Niech \\(G\\) będzie grafem nieskierowanym, w którym każdy wierzchołek ma dodatni stopień, a \\(M\\) jego macierzą spaceru losowego.\nMacierz sąsiedztwa grafu \\(G\\) jest symetryczna, ale macierz \\(M\\) nie musi być symetryczna.\n\nPodaj przykład ilustrujący tę różnicę.\nKiedy macierz \\(M\\) jest symetryczna? Sformułuj warunek konieczny i wystarczający w terminach stopni wierzchołków grafu.\n\n\n\nZadanie 4 Rozważ graf skierowany o wierzchołkach \\(a,b,c\\) i krawędziach\n\\[\na\\to b,\\qquad a\\to c,\\qquad b\\to c,\\qquad c\\to a.\n\\]\nCzy wektor \\((2/5,1/5,2/5)\\) jest jego PageRankiem? A wektor \\((1/3,1/3,1/3)\\)? Współrzędne zapisujemy w kolejności \\(a,b,c\\). Uzasadnij odpowiedzi, sprawdzając odpowiednie równanie.\n\n\nZadanie 5 Niech \\(G\\) będzie grafem nieskierowanym. Wyznacz PageRank wierzchołków grafu \\(G\\).\n\n\nZadanie 6 Niech \\(G\\) będzie grafem skierowanym, w którym każdy wierzchołek ma co najmniej jedną krawędź wychodzącą, a \\(M\\) jego macierzą spaceru losowego. Niech \\(v\\) będzie dowolnym wektorem kolumnowym przypisującym wartości rzeczywiste wierzchołkom grafu \\(G\\).\nZinterpretuj wektor \\(Mv\\) w terminach grafu. Zapisz wzór na jego współrzędne.\n\n\nZadanie 7 Niech \\(G\\) będzie niepustym grafem skierowanym, który może mieć wierzchołki bez krawędzi wychodzących, a \\(A\\) jego macierzą sąsiedztwa. Macierz \\(M_0\\) otrzymujemy z \\(A\\), dzieląc każdy niezerowy wiersz przez sumę jego wyrazów, a wiersze zerowe pozostawiając bez zmian.\nNiech \\(\\alpha\\) będzie wierszowym wektorem nieujemnym o sumie współrzędnych równej \\(1\\). Wyznacz sumę współrzędnych wektora \\(\\alpha M_0\\). Kiedy ta suma jest równa \\(1\\)? Zinterpretuj wynik w terminach spaceru losowego.\n\n\nZadanie 8 Zrób zadanie 3 z notatnika 2–4 – oblicz PageRank bez teleportacji i wektor centralności dla gwiazdy ze ścieżką dołączoną do jej środka, a następnie porównaj wyniki.\n\n\nZadanie 9 Pokaż, że macierz \\(M\\) dowolnego grafu nieskierowanego jest sprzężona do macierzy symetrycznej. Wywnioskuj, że wszystkie wartości własne macierzy \\(M\\) są rzeczywiste.\n\n\nZadanie 10 Zaproponuj uogólnienie pojęcia centralności, które będzie dobrze określone dla każdego grafu skierowanego z co najmniej jednym wierzchołkiem. Konstrukcja może być oparta na teleportacji.\nWyjaśnij szczegóły swojej konstrukcji, w tym rolę ewentualnych parametrów i sposób normalizacji. Uzasadnij, że po ich ustaleniu zaproponowana centralność istnieje i jest wyznaczona jednoznacznie. Czy można ją obliczać metodą potęgową? Jeśli tak, opisz odpowiednią iterację i uzasadnij jej zbieżność.",
+    "crumbs": [
+      "Listy zadań",
+      "[4]{.chapter-number}  [PageRank]{.chapter-title}"
     ]
   }
 ]
