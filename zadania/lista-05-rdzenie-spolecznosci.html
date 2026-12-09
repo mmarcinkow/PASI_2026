@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../notatniki/networkx.html" rel="next">
+<link href="../zadania/lista-06-role.html" rel="next">
 <link href="../zadania/lista-04-pagerank.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -125,10 +125,10 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../styles.css?v=874765fc4a72">
+<link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="floating quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -223,6 +223,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Środowiska, agenty, DFS.</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../wykłady/08-dijkstra-a-star.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Algorytm Dijkstry i A*</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -296,19 +302,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container">
   <a href="../notatniki/siec-www-centralnosc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sieć WWW, centralność i PageRank</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2–4</span>&nbsp; <span class="chapter-title">Sieć WWW, centralność i PageRank</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container">
   <a href="../notatniki/rdzenie-spolecznosci.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container">
   <a href="../notatniki/srodowiska-agenty-dfs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Środowiska, agenty i DFS</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Środowiska, agenty i DFS</span></span></a>
   </div>
 </li>
       </ul>
@@ -381,13 +387,13 @@ Rysunek&nbsp;1: Dwa trójkąty przed dodaniem krawędzi i po jej dodaniu. Kolory
 <p><span class="theorem-title"><strong>Zadanie 6</strong></span> Przeczytaj, na czym polega model grafu losowego Erdősa–Rényiego <span class="math inline">\(G(n,p)\)</span>, gdzie <span class="math inline">\(n\)</span> to liczba wierzchołków, a <span class="math inline">\(p\)</span> to prawdopodobieństwo pojawienia się krawędzi między daną parą wierzchołków. Jakie jest prawdopodobieństwo, że wylosowany graf ma dokładnie <span class="math inline">\(k\)</span> krawędzi, gdzie <span class="math inline">\(0 \le k \le n\)</span>?</p>
 </div>
 <div id="exr-rdzenie-retweetow" class="theorem exercise">
-<p><span class="theorem-title"><strong>Zadanie 7</strong></span> Zrób zadanie 1 w <a href="../notatniki/rdzenie-spolecznosci.html#rdzenie-politycznych-retweetów">notatniku 3</a> – wyznacz kolejne <span class="math inline">\(k\)</span>-rdzenie grafu retweetów i porównaj ich rozmiary.</p>
+<p><span class="theorem-title"><strong>Zadanie 7</strong></span> Zrób zadanie 1 w <a href="../notatniki/rdzenie-spolecznosci.html#rdzenie-politycznych-retweetów">notatniku 5</a> – wyznacz kolejne <span class="math inline">\(k\)</span>-rdzenie grafu retweetów i porównaj ich rozmiary.</p>
 </div>
 <div id="exr-projekcja-autorow" class="theorem exercise">
-<p><span class="theorem-title"><strong>Zadanie 8</strong></span> Zrób zadanie 2 w <a href="../notatniki/rdzenie-spolecznosci.html#autorzy-i-artykuły">notatniku 3</a> – zbuduj graf współautorstwa i znajdź w nim społeczności algorytmem Louvain.</p>
+<p><span class="theorem-title"><strong>Zadanie 8</strong></span> Zrób zadanie 2 w <a href="../notatniki/rdzenie-spolecznosci.html#autorzy-i-artykuły">notatniku 5</a> – zbuduj graf współautorstwa i znajdź w nim społeczności algorytmem Louvain.</p>
 </div>
 <div id="exr-louvain-klasy" class="theorem exercise">
-<p><span class="theorem-title"><strong>Zadanie 9</strong></span> Zrób zadanie 3 w <a href="../notatniki/rdzenie-spolecznosci.html#kontakty-w-szkole-czy-louvain-odtworzy-klasy">notatniku 3</a> – porównaj podział uczniów na klasy z podziałem Louvain i oblicz modularność obu podziałów.</p>
+<p><span class="theorem-title"><strong>Zadanie 9</strong></span> Zrób zadanie 3 w <a href="../notatniki/rdzenie-spolecznosci.html#kontakty-w-szkole-czy-louvain-odtworzy-klasy">notatniku 5</a> – porównaj podział uczniów na klasy z podziałem Louvain i oblicz modularność obu podziałów.</p>
 </div>
 <div id="exr-louvain-grafy-skierowane" class="extra theorem exercise">
 <p><span class="theorem-title"><strong>Zadanie 10</strong></span> Opisz model grafu losowego i algorytm Louvain dla grafów skierowanych. Podaj wzór na modularność oraz wyjaśnij, jak oceniać ruchy wierzchołków między społecznościami i jak agregować graf. Wersja trudniejsza: uogólnij model i algorytm na grafy skierowane z nieujemnymi wagami łuków.</p>

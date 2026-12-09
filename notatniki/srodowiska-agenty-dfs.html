@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>4&nbsp; Środowiska, agenty i DFS – Podstawowe Algorytmy Sztucznej Inteligencji</title>
+<title>7&nbsp; Środowiska, agenty i DFS – Podstawowe Algorytmy Sztucznej Inteligencji</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -168,7 +168,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Przełącz pasek boczny" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notatniki/networkx.html">Notatniki</a></li><li class="breadcrumb-item"><a href="../notatniki/srodowiska-agenty-dfs.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Środowiska, agenty i DFS</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notatniki/networkx.html">Notatniki</a></li><li class="breadcrumb-item"><a href="../notatniki/srodowiska-agenty-dfs.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Środowiska, agenty i DFS</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Przełącz pasek boczny" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Szukaj" onclick="window.quartoOpenSearch();">
@@ -254,6 +254,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Środowiska, agenty, DFS.</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../wykłady/08-dijkstra-a-star.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Algorytm Dijkstry i A*</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -327,19 +333,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container">
   <a href="../notatniki/siec-www-centralnosc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sieć WWW, centralność i PageRank</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2–4</span>&nbsp; <span class="chapter-title">Sieć WWW, centralność i PageRank</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container">
   <a href="../notatniki/rdzenie-spolecznosci.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container">
   <a href="../notatniki/srodowiska-agenty-dfs.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Środowiska, agenty i DFS</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Środowiska, agenty i DFS</span></span></a>
   </div>
 </li>
       </ul>
@@ -355,9 +361,9 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notatniki/networkx.html">Notatniki</a></li><li class="breadcrumb-item"><a href="../notatniki/srodowiska-agenty-dfs.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Środowiska, agenty i DFS</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notatniki/networkx.html">Notatniki</a></li><li class="breadcrumb-item"><a href="../notatniki/srodowiska-agenty-dfs.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Środowiska, agenty i DFS</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Środowiska, agenty i DFS</span></h1>
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Środowiska, agenty i DFS</span></h1>
 </div>
 
 
@@ -375,7 +381,7 @@ window.Quarto = {
 
 
 <p><a href="src/srodowiska-agenty-dfs.ipynb" class="btn btn-primary" download="srodowiska-agenty-dfs.ipynb">Pobierz notatnik <code>.ipynb</code></a> <a href="src/srodowiska_pomocnicze.py" class="btn btn-secondary" download="srodowiska_pomocnicze.py">Pobierz funkcje pomocnicze <code>.py</code></a></p>
-<div class="quarto-embed-nb-cell" data-notebook="src/srodowiska-agenty-dfs.ipynb" data-notebook-title="[4]{.chapter-number}&nbsp; [Środowiska, agenty i DFS]{.chapter-title}" data-notebook-cellid="quarto-metadata">
+<div class="quarto-embed-nb-cell" data-notebook="/tmp/pasi2026-numeracja-render-0wqhk6yt/notatniki/src/srodowiska-agenty-dfs.ipynb" data-notebook-title="[7]{.chapter-number}&nbsp; [Środowiska, agenty i DFS]{.chapter-title}" data-notebook-cellid="quarto-metadata">
 <section id="funkcje-pomocnicze" class="level2">
 <h2 class="anchored" data-anchor-id="funkcje-pomocnicze">Funkcje pomocnicze</h2>
 <p>Plik <code>srodowiska_pomocnicze.py</code> powinien znajdować się obok notatnika. Zawiera klasę bazową <code>Environment</code> i <code>Stack</code>.</p>
@@ -1268,8 +1274,8 @@ window.Quarto = {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../notatniki/rdzenie-spolecznosci.html" class="pagination-link" aria-label="[3]{.chapter-number}&nbsp; [Rdzenie i społeczności]{.chapter-title}">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></span>
+      <a href="../notatniki/rdzenie-spolecznosci.html" class="pagination-link" aria-label="[5]{.chapter-number}&nbsp; [Rdzenie i społeczności]{.chapter-title}">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></span>
       </a>
   </div>
   <div class="nav-page nav-page-next">

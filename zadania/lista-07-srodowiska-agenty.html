@@ -220,6 +220,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Środowiska, agenty, DFS.</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../wykłady/08-dijkstra-a-star.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Algorytm Dijkstry i A*</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -293,19 +299,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container">
   <a href="../notatniki/siec-www-centralnosc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sieć WWW, centralność i PageRank</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2–4</span>&nbsp; <span class="chapter-title">Sieć WWW, centralność i PageRank</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container">
   <a href="../notatniki/rdzenie-spolecznosci.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container">
   <a href="../notatniki/srodowiska-agenty-dfs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Środowiska, agenty i DFS</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Środowiska, agenty i DFS</span></span></a>
   </div>
 </li>
       </ul>
@@ -386,16 +392,16 @@ a\ne q_i\qquad\text{oraz}\qquad |a-q_i|\ne k+1-i
 <p>Zaproponuj usprawnienie wersji algorytmu DFS opisanych w <a href="../wykłady/07-srodowiska-agenty.html#sec-dfs-dowolny-graf">rozdziale 7.6.2</a>, tak aby na stosie nie trzeba było przechowywać pełnych wpisów <span class="math inline">\((s,R)\)</span>. Czy podobne usprawnienie można zastosować do DFS z usuwaniem działań przeciwnych, opisanego w <a href="../wykłady/07-srodowiska-agenty.html#sec-dfs-dzialania-odwrotne">rozdziale 7.6.3</a>?</p>
 </div>
 <div id="exr-notatnik-hetmani" class="theorem exercise">
-<p><span class="theorem-title"><strong>Zadanie 6</strong></span> Rozwiąż zadanie 1 z <a href="../notatniki/srodowiska-agenty-dfs.html#problem-hetmanów">notatnika 4</a>.</p>
+<p><span class="theorem-title"><strong>Zadanie 6</strong></span> Rozwiąż zadanie 1 z <a href="../notatniki/srodowiska-agenty-dfs.html#problem-hetmanów">notatnika 7</a> – zaimplementuj środowisko, w którym ustawiamy hetmanów na szachownicy <span class="math inline">\(n\times n\)</span>, tak aby żaden nie atakował innego.</p>
 </div>
 <div id="exr-notatnik-dfs-drzewo" class="theorem exercise">
-<p><span class="theorem-title"><strong>Zadanie 7</strong></span> Rozwiąż zadanie 2 z <a href="../notatniki/srodowiska-agenty-dfs.html#dfs-dla-drzewa-stanów">notatnika 4</a>.</p>
+<p><span class="theorem-title"><strong>Zadanie 7</strong></span> Rozwiąż zadanie 2 z <a href="../notatniki/srodowiska-agenty-dfs.html#dfs-dla-drzewa-stanów">notatnika 7</a> – napisz DFS zliczający wszystkie osiągalne stany docelowe w drzewie stanów i użyj go do policzenia rozwiązań problemu hetmanów.</p>
 </div>
 <div id="exr-notatnik-przyjaciele" class="theorem exercise">
-<p><span class="theorem-title"><strong>Zadanie 8</strong></span> Rozwiąż zadanie 3 z <a href="../notatniki/srodowiska-agenty-dfs.html#spotkanie-przyjaciół">notatnika 4</a>.</p>
+<p><span class="theorem-title"><strong>Zadanie 8</strong></span> Rozwiąż zadanie 3 z <a href="../notatniki/srodowiska-agenty-dfs.html#spotkanie-przyjaciół">notatnika 7</a> – zaimplementuj środowisko, w którym przyjaciele poruszają się jednocześnie po grafie skierowanym i chcą spotkać się w jednym wierzchołku.</p>
 </div>
 <div id="exr-notatnik-dfs-graf" class="theorem exercise">
-<p><span class="theorem-title"><strong>Zadanie 9</strong></span> Rozwiąż zadanie 4 z <a href="../notatniki/srodowiska-agenty-dfs.html#dfs-z-pełną-pamięcią">notatnika 4</a>.</p>
+<p><span class="theorem-title"><strong>Zadanie 9</strong></span> Rozwiąż zadanie 4 z <a href="../notatniki/srodowiska-agenty-dfs.html#dfs-z-pełną-pamięcią">notatnika 7</a> – napisz DFS, który pamięta wszystkie odkryte stany i zwraca drogę do celu, a następnie użyj go do znalezienia sekwencji ruchów prowadzącej do spotkania przyjaciół.</p>
 </div>
 <div id="exr-dfs-drzewo-wszystkich-drog-prostych" class="extra theorem exercise">
 <p><span class="theorem-title"><strong>Zadanie 10</strong></span> Niech <span class="math inline">\(G\)</span> będzie skończonym grafem skierowanym ze stanem początkowym <span class="math inline">\(s_0\)</span> i pustym zbiorem stanów docelowych <span class="math inline">\(F=\varnothing\)</span>. Dopuszczamy pętle i krawędzie wielokrotne. Uruchamiamy <strong>DFS z odcinaniem cykli</strong> i rozważamy całe <strong>drzewo przeszukiwania</strong> <span class="math inline">\(\mathcal T\)</span>.</p>

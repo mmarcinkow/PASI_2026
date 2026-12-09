@@ -1889,3 +1889,77 @@ body:has(.graph-dfs.is-expanded) { overflow: hidden; }
   .maze-dfs__maze-scroll { height: auto; overflow: visible; }
   .maze-dfs__tree { min-width: 0; }
 }
+
+/* Dijkstra: wspólna estetyka DFS, kolejka i aktualne odległości. */
+.dijkstra .graph-dfs__header { justify-content: flex-end; }
+.dijkstra .graph-dfs__diagrams { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.05fr) minmax(10rem, .7fr); }
+.dijkstra [data-dijkstra-action="next"] { background: #e8f5f5; border-color: #87b9b7; }
+.dijkstra__status { min-height: 4.2em; }
+.dijkstra .graph-dfs__diagram-scroll { height: 18rem; }
+.dijkstra__graph-scroll { display: flex; align-items: center; }
+.dijkstra__graph { display: block; width: 100%; height: auto; margin: auto; }
+.dijkstra__tree { display: block; max-width: none; height: auto; margin: 0 auto; }
+.dijkstra__edge, .dijkstra__tree-edge { fill: none; stroke: #87939b; stroke-width: 1.8; }
+.dijkstra__edge.is-path, .dijkstra__tree-edge.is-path { stroke: var(--gdfs-goal); stroke-width: 3; }
+.dijkstra__edge.is-current { stroke: var(--gdfs-current); stroke-width: 3; }
+.dijkstra__arrow--normal { fill: #87939b; }
+.dijkstra__arrow--path { fill: var(--gdfs-goal); }
+.dijkstra__arrow--current { fill: var(--gdfs-current); }
+.dijkstra__weight { fill: #23425a; font: 17px "Latin Modern Roman", serif; paint-order: stroke; stroke: #fff; stroke-width: 5; stroke-linejoin: round; }
+.dijkstra__weight.is-current { fill: #98621b; font-weight: bold; }
+.dijkstra__state.is-undiscovered circle { fill: #fff; stroke: #a6b4bf; }
+.dijkstra__state.is-path circle, .dijkstra__tree-node.is-path circle { fill: #d6f0eb; stroke: var(--gdfs-goal); stroke-width: 2.6; }
+.dijkstra__state.is-current circle, .dijkstra__tree-node.is-current circle { fill: #fff0d5; stroke: var(--gdfs-current); stroke-width: 2.8; }
+.dijkstra .dijkstra__state text { font-size: 16px; }
+.dijkstra .dijkstra__tree-node text { font-size: 14px; }
+.dijkstra__tree-node.is-old circle { fill: #f5f6f7; stroke: #a6afb6; stroke-dasharray: 4 3; }
+.dijkstra__tree-node.is-old text { fill: #7a8791; }
+.dijkstra__queue { max-height: 18rem; overflow: auto; padding: 0 .4rem .2rem; margin: 0; list-style: none; }
+.dijkstra__entry { display: flex; align-items: baseline; justify-content: space-between; gap: .35rem; padding: .18rem .35rem; margin: 0; border-bottom: 1px solid #dfe8e7; }
+.dijkstra__entry.is-next { border-left: 3px solid var(--gdfs-current); background: #fff7e9; }
+.dijkstra__entry.is-old { border-bottom-style: dashed; border-bottom-color: #b2bdc6; background: #f5f6f7; color: #6b7c89; }
+.dijkstra__pair { white-space: nowrap; font-size: .86rem; }
+.dijkstra__entry-note { color: #657987; font-size: .65rem; }
+.dijkstra__memory { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: .7rem; margin-top: .8rem; }
+.dijkstra__table-scroll { overflow: auto; }
+.dijkstra__table { width: 100%; margin: 0; border-collapse: collapse; font-size: .78rem; font-variant-numeric: tabular-nums; }
+.dijkstra__table th, .dijkstra__table td { padding: .3rem .6rem; border-bottom: 1px solid #e4eaee; text-align: left; white-space: nowrap; }
+.dijkstra__table thead th { color: #557087; font-weight: normal; background: #fafcfd; }
+.dijkstra__table tbody th { font-weight: normal; }
+.dijkstra__table tbody tr:last-child > * { border-bottom: 0; }
+.dijkstra__table tr.is-current { background: #fff7e9; }
+.dijkstra__table tr.is-improved { background: #e6f5f2; }
+.dijkstra__distance-cell { min-width: 6rem; }
+.dijkstra__distance-cell strong { font-weight: normal; }
+.dijkstra__table .is-improved strong { color: #126c64; font-weight: bold; }
+.dijkstra__old-distance { color: #6b7c89; font-size: .7rem; }
+.dijkstra__state-status { color: #657987; font-size: .7rem; }
+.dijkstra__state-status.is-odwiedzony { color: #23425a; }
+.dijkstra__route-panel { padding: .7rem; }
+.dijkstra__route-panel label { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.dijkstra__route-panel select { min-width: 5rem; }
+.dijkstra__route { min-height: 3em; margin: .9rem 0 .4rem; color: #1b6e66; font-size: 1rem; line-height: 1.65; }
+.dijkstra__route-cost { color: #557087; font-size: .77rem; }
+.dijkstra__frontier { margin: 1rem 0 0; line-height: 1.7; font-size: .8rem; }
+.dijkstra__frontier strong { font-weight: normal; }
+.dijkstra__legend .dijkstra__old-swatch { border-color: #a6afb6; border-style: dashed; background: #f5f6f7; }
+.dijkstra.is-expanded .dijkstra__memory { max-width: 80rem; margin-inline: auto; }
+.dijkstra.is-expanded .graph-dfs__diagram-scroll { height: 32rem; }
+@media (min-width: 651px) and (max-width: 1000px) {
+  .dijkstra .graph-dfs__diagrams { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .dijkstra .graph-dfs__diagrams > :last-child { grid-column: 1 / -1; }
+  .dijkstra__queue { max-height: 10rem; }
+}
+@media (max-width: 650px) {
+  .dijkstra .graph-dfs__diagrams, .dijkstra__memory { grid-template-columns: 1fr; }
+  .dijkstra__status { min-height: 7em; }
+  .dijkstra .dijkstra__graph-scroll { height: auto; min-height: 14rem; }
+  .dijkstra__queue { max-height: 15rem; }
+  .dijkstra__table th, .dijkstra__table td { padding: .3rem .4rem; }
+  .dijkstra__distance-cell { min-width: 5rem; }
+}
+@media print {
+  .dijkstra .graph-dfs__diagram-scroll, .dijkstra__queue { height: auto; max-height: none; overflow: visible; }
+  .dijkstra__tree { width: 100% !important; }
+  .dijkstra__route-panel select { border: 0; }
+}

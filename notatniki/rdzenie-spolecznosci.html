@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>3&nbsp; Rdzenie i społeczności – Podstawowe Algorytmy Sztucznej Inteligencji</title>
+<title>5&nbsp; Rdzenie i społeczności – Podstawowe Algorytmy Sztucznej Inteligencji</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -157,7 +157,7 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../styles.css?v=874765fc4a72">
+<link rel="stylesheet" href="../styles.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light">
@@ -169,7 +169,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Przełącz pasek boczny" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notatniki/networkx.html">Notatniki</a></li><li class="breadcrumb-item"><a href="../notatniki/rdzenie-spolecznosci.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notatniki/networkx.html">Notatniki</a></li><li class="breadcrumb-item"><a href="../notatniki/rdzenie-spolecznosci.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Przełącz pasek boczny" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Szukaj" onclick="window.quartoOpenSearch();">
@@ -255,6 +255,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Środowiska, agenty, DFS.</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../wykłady/08-dijkstra-a-star.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Algorytm Dijkstry i A*</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -328,19 +334,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container">
   <a href="../notatniki/siec-www-centralnosc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sieć WWW, centralność i PageRank</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2–4</span>&nbsp; <span class="chapter-title">Sieć WWW, centralność i PageRank</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container">
   <a href="../notatniki/rdzenie-spolecznosci.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container">
   <a href="../notatniki/srodowiska-agenty-dfs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Środowiska, agenty i DFS</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Środowiska, agenty i DFS</span></span></a>
   </div>
 </li>
       </ul>
@@ -356,9 +362,9 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notatniki/networkx.html">Notatniki</a></li><li class="breadcrumb-item"><a href="../notatniki/rdzenie-spolecznosci.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notatniki/networkx.html">Notatniki</a></li><li class="breadcrumb-item"><a href="../notatniki/rdzenie-spolecznosci.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></h1>
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></h1>
 </div>
 
 
@@ -377,7 +383,7 @@ window.Quarto = {
 
 <p>Aby wykonać zadania, pobierz <strong>oba pliki do tego samego folderu</strong> i otwórz notatnik w Jupyterze. Potrzebne są biblioteki NetworkX, NumPy, SciPy i Matplotlib, tak jak w poprzednim notatniku.</p>
 <p><a href="src/rdzenie-spolecznosci.ipynb" class="btn btn-primary" download="rdzenie-spolecznosci.ipynb">Pobierz notatnik <code>.ipynb</code></a> <a href="src/spolecznosci_pomocnicze.py" class="btn btn-secondary" download="spolecznosci_pomocnicze.py">Pobierz funkcje pomocnicze <code>.py</code></a></p>
-<div class="quarto-embed-nb-cell" data-notebook="/tmp/pasi-2026-build.THJOk1/notatniki/src/rdzenie-spolecznosci.ipynb" data-notebook-title="[3]{.chapter-number}&nbsp; [Rdzenie i społeczności]{.chapter-title}" data-notebook-cellid="quarto-metadata">
+<div class="quarto-embed-nb-cell" data-notebook="/tmp/pasi2026-numeracja-render-0wqhk6yt/notatniki/src/rdzenie-spolecznosci.ipynb" data-notebook-title="[5]{.chapter-number}&nbsp; [Rdzenie i społeczności]{.chapter-title}" data-notebook-cellid="quarto-metadata">
 <p>Kod do tworzenia rysunków i pobierania danych jest w pliku <code>spolecznosci_pomocnicze.py</code>, który powinien leżeć obok notatnika.</p>
 <div id="importy" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-01T11:45:05.630068Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-01T11:45:05.629964Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-01T11:45:07.665356Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-01T11:45:07.664595Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -1259,11 +1265,15 @@ Uczniowie izolowani: 6</code></pre>
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../notatniki/siec-www-centralnosc.html" class="pagination-link" aria-label="[2]{.chapter-number}&nbsp; [Sieć WWW, centralność i PageRank]{.chapter-title}">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sieć WWW, centralność i PageRank</span></span>
+      <a href="../notatniki/siec-www-centralnosc.html" class="pagination-link" aria-label="[2–4]{.chapter-number}&nbsp; [Sieć WWW, centralność i PageRank]{.chapter-title}">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2–4</span>&nbsp; <span class="chapter-title">Sieć WWW, centralność i PageRank</span></span>
       </a>
   </div>
-  <div class="nav-page nav-page-next"><a href="../notatniki/srodowiska-agenty-dfs.html" class="pagination-link" aria-label="4 Środowiska, agenty i DFS"><span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Środowiska, agenty i DFS</span></span> <i class="bi bi-arrow-right-short"></i></a></div>
+  <div class="nav-page nav-page-next">
+      <a href="../notatniki/srodowiska-agenty-dfs.html" class="pagination-link" aria-label="[7]{.chapter-number}&nbsp; [Środowiska, agenty i DFS]{.chapter-title}">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Środowiska, agenty i DFS</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
 </nav>
 </div> <!-- /content -->
 

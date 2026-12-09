@@ -23,7 +23,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
   vertical-align: middle;
 }
 </style>
@@ -75,9 +75,6 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Szukaj"
   }
 }</script>
-
-
-<link rel="stylesheet" href="../styles.css?v=874765fc4a72">
 <script>
 window.MathJax = {
   output: {
@@ -94,7 +91,10 @@ window.MathJax = {
   }
 };
 </script>
-<script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml-nofont.js" type="text/javascript"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml-nofont.js" type="text/javascript"></script>
+
 <script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
@@ -121,9 +121,11 @@ window.Quarto = {
   typesetMath
 };
 </script>
+
+<link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="floating quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -133,7 +135,7 @@ window.Quarto = {
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../zadania/lista-01-grafy.html">Listy zadań</a></li><li class="breadcrumb-item"><a href="../zadania/lista-02-siec-www.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sieć WWW i macierz sąsiedztwa</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Przełącz pasek boczny" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Przełącz pasek boczny" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Szukaj" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -159,43 +161,43 @@ window.Quarto = {
         <div id="quarto-search" class="" title="Szukaj"></div>
         </div>
         </div>
-    <div class="sidebar-menu-container"> 
+    <div class="sidebar-menu-container">
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
+  <div class="sidebar-item-container">
   <a href="../index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Wprowadzenie</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
+      <div class="sidebar-item-container">
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
  <span class="menu-text">Wykłady</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Przełącz sekcję">
             <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+          </a>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">
           <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
+  <div class="sidebar-item-container">
   <a href="../wykłady/grafy.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Grafy</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
+  <div class="sidebar-item-container">
   <a href="../wykłady/siec_www.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sieć WWW i macierz sąsiedztwa</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
+  <div class="sidebar-item-container">
   <a href="../wykłady/centralnosc.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Centralność</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
+  <div class="sidebar-item-container">
   <a href="../wykłady/pagerank.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">PageRank</span></span></a>
   </div>
@@ -218,25 +220,31 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Środowiska, agenty, DFS.</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../wykłady/08-dijkstra-a-star.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Algorytm Dijkstry i A*</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
+      <div class="sidebar-item-container">
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
  <span class="menu-text">Listy zadań</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Przełącz sekcję">
             <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+          </a>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
           <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
+  <div class="sidebar-item-container">
   <a href="../zadania/lista-01-grafy.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Grafy</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
+  <div class="sidebar-item-container">
   <a href="../zadania/lista-02-siec-www.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sieć WWW i macierz sąsiedztwa</span></span></a>
   </div>
@@ -274,36 +282,36 @@ window.Quarto = {
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
+      <div class="sidebar-item-container">
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
  <span class="menu-text">Notatniki</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Przełącz sekcję">
             <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+          </a>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
           <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
+  <div class="sidebar-item-container">
   <a href="../notatniki/networkx.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">NetworkX</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
+  <div class="sidebar-item-container">
   <a href="../notatniki/siec-www-centralnosc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sieć WWW, centralność i PageRank</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2–4</span>&nbsp; <span class="chapter-title">Sieć WWW, centralność i PageRank</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container">
   <a href="../notatniki/rdzenie-spolecznosci.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Rdzenie i społeczności</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container">
   <a href="../notatniki/srodowiska-agenty-dfs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Środowiska, agenty i DFS</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Środowiska, agenty i DFS</span></span></a>
   </div>
 </li>
       </ul>
@@ -314,7 +322,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -328,11 +336,11 @@ window.Quarto = {
 
 <div class="quarto-title-meta">
 
-    
-  
-    
+
+
+
   </div>
-  
+
 
 
 </header>
@@ -415,12 +423,94 @@ C^T &amp; 0
 <p>Jak zdefiniować jego macierz sąsiedztwa <span class="math inline">\(A\)</span>, uwzględniając wagi krawędzi? Jaka jest interpretacja wyrazów macierzy <span class="math inline">\(A^n\)</span> dla <span class="math inline">\(n\geq 1\)</span>?</p>
 </div>
 <div id="exr-notatnik-siec-www-centralnosc-zad1" class="theorem exercise">
-<p><span class="theorem-title"><strong>Zadanie 10</strong></span> Zrób zadanie 1 z <a href="../notatniki/siec-www-centralnosc.html">Notatnik 2</a></p>
+<p><span class="theorem-title"><strong>Zadanie 10</strong></span> Zrób zadanie 1 z <a href="../notatniki/siec-www-centralnosc.html">notatnika 2–4</a> – zbadaj, jak w małym grafie WWW układają się silnie spójne składowe, zbiory IN i OUT, wąsy oraz tuby, i sprawdź, czy graf jest spójny.</p>
 </div>
 
 
 
 </main> <!-- /main -->
+<script>
+(() => {
+  const initializeSidebarToggle = () => {
+    const sidebar = document.getElementById("quarto-sidebar");
+    if (!sidebar || document.getElementById("book-sidebar-toggle")) return;
+
+    const desktop = window.matchMedia("(min-width: 992px)");
+    const body = document.body;
+    const panels = [
+      { element: sidebar, name: "sidebar", label: "menu", side: "left" },
+      { element: document.querySelector("#quarto-margin-sidebar:has(#TOC)"),
+        name: "toc", label: "spis treści", side: "right" }
+    ].filter((panel) => panel.element);
+
+    if (panels.length === 1) body.classList.add("book-toc-absent");
+
+    const positionButtons = () => {
+      if (!desktop.matches) return;
+      for (const panel of panels) {
+        const rect = panel.element.getBoundingClientRect();
+        const offset = panel.collapsed ? 2 : panel.side === "left"
+          ? Math.max(2, rect.right - 26)
+          : Math.max(2, document.documentElement.clientWidth - rect.right + 2);
+        panel.button.style[panel.side] = `${offset}px`;
+      }
+    };
+
+    for (const panel of panels) {
+      panel.preferenceKey = `book-${panel.name}-collapsed`;
+      panel.collapsed = false;
+      try {
+        panel.collapsed = localStorage.getItem(panel.preferenceKey) === "true";
+      } catch (_) {
+        // The arrows also work when browser storage is unavailable.
+      }
+      const button = document.createElement("button");
+      button.id = `book-${panel.name}-toggle`;
+      button.className = `book-panel-toggle book-panel-toggle--${panel.side}`;
+      button.type = "button";
+      button.setAttribute("aria-controls", panel.element.id);
+      button.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>';
+      body.append(button);
+      panel.button = button;
+      button.addEventListener("click", () => {
+        panel.collapsed = !panel.collapsed;
+        try {
+          localStorage.setItem(panel.preferenceKey, String(panel.collapsed));
+        } catch (_) {}
+        update();
+      });
+    }
+    body.classList.add("book-panel-toggles-ready");
+
+    const update = () => {
+      for (const panel of panels) {
+        const hidden = desktop.matches && panel.collapsed;
+        body.classList.toggle(`book-${panel.name}-collapsed`, hidden);
+        panel.element.inert = hidden;
+        if (hidden) panel.element.setAttribute("aria-hidden", "true");
+        else panel.element.removeAttribute("aria-hidden");
+        panel.button.setAttribute("aria-expanded", String(!hidden));
+        const label = `${hidden ? "Rozwiń" : "Zwiń"} ${panel.label}`;
+        panel.button.setAttribute("aria-label", label);
+        panel.button.title = label;
+      }
+      // Let Quarto recalculate the sidebar and table of contents positions.
+      window.dispatchEvent(new Event("resize"));
+      positionButtons();
+    };
+
+    desktop.addEventListener("change", update);
+    window.addEventListener("resize", positionButtons);
+    update();
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeSidebarToggle, { once: true });
+  } else {
+    initializeSidebarToggle();
+  }
+})();
+</script>
 <script>
 (() => {
   let mathJaxReady;
@@ -691,7 +781,7 @@ C^T &amp; 0
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
+        if (clz.startsWith('code-annotation-')) {
           return true;
         }
       }
@@ -711,11 +801,11 @@ C^T &amp; 0
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Skopiowano!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();    
+        tooltip.show();
       }
       setTimeout(function() {
         if (tooltip) {
@@ -792,7 +882,7 @@ C^T &amp; 0
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config); 
+      window.tippy(el, config);
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -867,7 +957,7 @@ C^T &amp; 0
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined; 
+        let hash = undefined;
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -895,7 +985,7 @@ C^T &amp; 0
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              } 
+              }
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -919,7 +1009,7 @@ C^T &amp; 0
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            } 
+            }
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -959,7 +1049,7 @@ C^T &amp; 0
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
+              // cook up a div (if necessary) and position it
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
@@ -1081,94 +1171,20 @@ C^T &amp; 0
   });
   </script>
 <nav class="page-navigation">
-<div class="nav-page nav-page-previous"><a href="../zadania/lista-01-grafy.html" class="pagination-link" aria-label="1 Grafy"><i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Grafy</span></span></a></div>
-<div class="nav-page nav-page-next"><a href="../zadania/lista-03-centralnosc.html" class="pagination-link" aria-label="3 Centralność"><span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Centralność</span></span> <i class="bi bi-arrow-right-short"></i></a></div>
+  <div class="nav-page nav-page-previous">
+      <a href="../zadania/lista-01-grafy.html" class="pagination-link" aria-label="[1]{.chapter-number}&nbsp; [Grafy]{.chapter-title}">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Grafy</span></span>
+      </a>
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../zadania/lista-03-centralnosc.html" class="pagination-link" aria-label="[3]{.chapter-number}&nbsp; [Centralność]{.chapter-title}">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Centralność</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
 </nav>
 </div> <!-- /content -->
 
 
 
 
-<script>
-(() => {
-  const initializeSidebarToggle = () => {
-    const sidebar = document.getElementById("quarto-sidebar");
-    if (!sidebar || document.getElementById("book-sidebar-toggle")) return;
-
-    const desktop = window.matchMedia("(min-width: 992px)");
-    const body = document.body;
-    const panels = [
-      { element: sidebar, name: "sidebar", label: "menu", side: "left" },
-      { element: document.querySelector("#quarto-margin-sidebar:has(#TOC)"),
-        name: "toc", label: "spis treści", side: "right" }
-    ].filter((panel) => panel.element);
-
-    if (panels.length === 1) body.classList.add("book-toc-absent");
-
-    const positionButtons = () => {
-      if (!desktop.matches) return;
-      for (const panel of panels) {
-        const rect = panel.element.getBoundingClientRect();
-        const offset = panel.collapsed ? 2 : panel.side === "left"
-          ? Math.max(2, rect.right - 26)
-          : Math.max(2, document.documentElement.clientWidth - rect.right + 2);
-        panel.button.style[panel.side] = `${offset}px`;
-      }
-    };
-
-    for (const panel of panels) {
-      panel.preferenceKey = `book-${panel.name}-collapsed`;
-      panel.collapsed = false;
-      try {
-        panel.collapsed = localStorage.getItem(panel.preferenceKey) === "true";
-      } catch (_) {
-        // The arrows also work when browser storage is unavailable.
-      }
-      const button = document.createElement("button");
-      button.id = `book-${panel.name}-toggle`;
-      button.className = `book-panel-toggle book-panel-toggle--${panel.side}`;
-      button.type = "button";
-      button.setAttribute("aria-controls", panel.element.id);
-      button.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>';
-      body.append(button);
-      panel.button = button;
-      button.addEventListener("click", () => {
-        panel.collapsed = !panel.collapsed;
-        try {
-          localStorage.setItem(panel.preferenceKey, String(panel.collapsed));
-        } catch (_) {}
-        update();
-      });
-    }
-    body.classList.add("book-panel-toggles-ready");
-
-    const update = () => {
-      for (const panel of panels) {
-        const hidden = desktop.matches && panel.collapsed;
-        body.classList.toggle(`book-${panel.name}-collapsed`, hidden);
-        panel.element.inert = hidden;
-        if (hidden) panel.element.setAttribute("aria-hidden", "true");
-        else panel.element.removeAttribute("aria-hidden");
-        panel.button.setAttribute("aria-expanded", String(!hidden));
-        const label = `${hidden ? "Rozwiń" : "Zwiń"} ${panel.label}`;
-        panel.button.setAttribute("aria-label", label);
-        panel.button.title = label;
-      }
-      // Let Quarto recalculate the sidebar and table of contents positions.
-      window.dispatchEvent(new Event("resize"));
-      positionButtons();
-    };
-
-    desktop.addEventListener("change", update);
-    window.addEventListener("resize", positionButtons);
-    update();
-  };
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initializeSidebarToggle, { once: true });
-  } else {
-    initializeSidebarToggle();
-  }
-})();
-</script>
 </body></html>
