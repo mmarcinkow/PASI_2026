@@ -1,3 +1,7 @@
+from heapq import heappop, heappush
+from itertools import count
+
+
 class Environment:
     """Środowisko opisane stanami, działaniami, przejściami i kosztami."""
 
@@ -60,3 +64,24 @@ class Stack:
     def size(self):
         """Zwróć liczbę elementów na stosie."""
         return len(self.items)
+
+
+class PriorityQueue:
+    """Kolejka, która jako pierwszy pobiera wpis o najmniejszym priorytecie."""
+
+    def __init__(self):
+        self._items = []
+        self._order = count()
+
+    def push(self, item, priority):
+        """Dodaj wpis z podanym priorytetem."""
+        heappush(self._items, (priority, next(self._order), item))
+
+    def pop(self):
+        """Usuń i zwróć parę (element, priorytet); pusta kolejka daje IndexError."""
+        priority, _, item = heappop(self._items)
+        return item, priority
+
+    def is_empty(self):
+        """Sprawdź, czy kolejka jest pusta."""
+        return not self._items

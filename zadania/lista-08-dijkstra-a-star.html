@@ -320,6 +320,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Środowiska, agenty i DFS</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../notatniki/dijkstra-a-star.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Algorytm Dijkstry i A*</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -355,8 +361,70 @@ window.Quarto = {
 <div id="exr-dijkstra-jednostkowe-koszty" class="theorem exercise">
 <p><span class="theorem-title"><strong>Zadanie 1</strong></span> Załóżmy, że każde działanie ma koszt <span class="math inline">\(1\)</span>. Jaki znany algorytm przeszukiwania można w tym przypadku otrzymać z algorytmu Dijkstry? Uzasadnij odpowiedź.</p>
 </div>
+<div id="exr-dijkstra-wszystkie-drogi" class="theorem exercise">
+<p><span class="theorem-title"><strong>Zadanie 2</strong></span> Wyjaśnij jak zmodyfikować algorytm Dijkstry z wykładu tak, aby znajdował najkrótsze drogi do wszystkich wierzchołków (a nie tylko do wyznaczonego celu).</p>
+</div>
+<div id="exr-dijkstra-ujemna-krawedz" class="theorem exercise">
+<p><span class="theorem-title"><strong>Zadanie 3</strong></span> Podaj skierowany graf stanów o trzech wierzchołkach, bez cykli, w którym dokładnie jedna krawędź ma ujemny koszt. Wybierz stan początkowy i stan docelowy tak, aby algorytm Dijkstry zwrócił drogę droższą od najtańszej.</p>
+</div>
+<div id="exr-prefiksy-najtanszej-drogi" class="theorem exercise">
+<p><span class="theorem-title"><strong>Zadanie 4</strong></span> Rozważmy, jak w dowodzie twierdzenia <a href="../wykłady/08-dijkstra-a-star.html#thm-dijkstra-najkrotsze-drogi" class="quarto-xref"><span>8.1</span></a>, drogę <span class="math inline">\(P\)</span> o najmniejszym koszcie ze stanu początkowego <span class="math inline">\(s_0\)</span> do stanu <span class="math inline">\(u\)</span>. Zapiszmy ją jako</p>
+<p><span class="math display">\[
+P=s_0\xrightarrow{a_0}s_1\xrightarrow{a_1}\cdots
+\xrightarrow{a_{k-1}}s_k,\qquad s_k=u.
+\]</span></p>
+<p>Dla <span class="math inline">\(i=1,\ldots,k\)</span> przez</p>
+<p><span class="math display">\[
+P_i=s_0\xrightarrow{a_0}s_1\xrightarrow{a_1}\cdots
+\xrightarrow{a_{i-1}}s_i
+\]</span></p>
+<p>oznaczmy początkowy fragment drogi <span class="math inline">\(P\)</span> obejmujący pierwszych <span class="math inline">\(i\)</span> działań. Udowodnij, że każdy taki fragment <span class="math inline">\(P_i\)</span> jest drogą o najmniejszym koszcie z <span class="math inline">\(s_0\)</span> do <span class="math inline">\(s_i\)</span>.</p>
+</div>
 <div id="exr-spojnosc-dopuszczalnosc" class="theorem exercise">
-<p><span class="theorem-title"><strong>Zadanie 2</strong></span> Udowodnij Fakt <a href="../wykłady/08-dijkstra-a-star.html#prp-spojnosc-dopuszczalnosc" class="quarto-xref"><span>8.1</span></a>, zgodnie z którym każda spójna heurystyka jest dopuszczalna.</p>
+<p><span class="theorem-title"><strong>Zadanie 5</strong></span> Udowodnij Fakt <a href="../wykłady/08-dijkstra-a-star.html#prp-spojnosc-dopuszczalnosc" class="quarto-xref"><span>8.1</span></a>, zgodnie z którym każda spójna heurystyka jest dopuszczalna.</p>
+</div>
+<div id="exr-heurystyka-mapa-drogowa" class="theorem exercise">
+<p><span class="theorem-title"><strong>Zadanie 6</strong></span> Rozważmy mapę drogową miast i dróg pomiędzy nimi. Przyjmijmy, że mamy dane współrzędne każdego miasta.</p>
+<p>Podróżny wyrusza z miasta <span class="math inline">\(s_0\)</span> i chce dotrzeć do miasta <span class="math inline">\(t\)</span>. Zaproponuj heurystykę i udowodnij, że jest spójna.</p>
+</div>
+<div id="exr-laczenie-heurystyk" class="theorem exercise">
+<p><span class="theorem-title"><strong>Zadanie 7</strong></span> Niech <span class="math inline">\(h_1\)</span> i <span class="math inline">\(h_2\)</span> będą spójnymi heurystykami dla tego samego środowiska i stanu docelowego. Ustal, czy każda z poniższych funkcji musi być spójna.</p>
+<ol type="1">
+<li><span class="math inline">\(v\mapsto\max\{h_1(v),h_2(v)\}\)</span></li>
+<li><span class="math inline">\(v\mapsto\min\{h_1(v),h_2(v)\}\)</span></li>
+<li><span class="math inline">\(v\mapsto h_1(v)+h_2(v)\)</span></li>
+</ol>
+<p>W każdym przypadku podaj dowód albo kontrprzykład.</p>
+</div>
+<div id="exr-notatnik-pietnastka" class="theorem exercise">
+<p><span class="theorem-title"><strong>Zadanie 8</strong></span> Rozwiąż zadanie 1 z <a href="../notatniki/dijkstra-a-star.html#środowisko-piętnastki">notatnika 8</a> – zaimplementuj środowisko piętnastki.</p>
+</div>
+<div id="exr-notatnik-dijkstra" class="theorem exercise">
+<p><span class="theorem-title"><strong>Zadanie 9</strong></span> Rozwiąż zadanie 2 z <a href="../notatniki/dijkstra-a-star.html#algorytm-dijkstry">notatnika 8</a> – zaimplementuj algorytm Dijkstry.</p>
+</div>
+<div id="exr-notatnik-a-star" class="theorem exercise">
+<p><span class="theorem-title"><strong>Zadanie 10</strong></span> Rozwiąż zadanie 3 z <a href="../notatniki/dijkstra-a-star.html#algorytm-a">notatnika 8</a> – zaimplementuj algorytm A*.</p>
+</div>
+<div id="exr-notatnik-porownanie-pobran" class="extra theorem exercise">
+<p><span class="theorem-title"><strong>Zadanie 11</strong></span> Rozwiąż zadanie 4 z <a href="../notatniki/dijkstra-a-star.html#porównanie-liczby-pobrań">notatnika 8</a> – porównaj liczbę pobrań z kolejki w algorytmach Dijkstry i A* dla kilku rozwiązywalnych plansz piętnastki.</p>
+</div>
+<div id="exr-heurystyka-robot-bateria" class="extra theorem exercise">
+<p><span class="theorem-title"><strong>Zadanie 12</strong></span> Robot ma dotrzeć z miejsca <span class="math inline">\(s_0\)</span> do miejsca <span class="math inline">\(t\)</span> w możliwie krótkim czasie. Porusza się po skończonym grafie skierowanym. Dla każdego przejazdu znamy jego czas i ilość zużywanej energii.</p>
+<p>Robot zaczyna z pełną baterią wynoszącą pewną liczbę jednostek energii. Może wykonać przejazd, jeśli ma na niego dość energii. W wybranych wierzchołkach jest ładowarka. Zakładamy, że jeżeli robot znajdzie się w takim miejscu, ładuje baterię do pełna. Czas ładowania wynosi tyle, ile jednostek energii brakuje do pełnej baterii.</p>
+<ol type="1">
+<li>Opisz środowisko dla tego problemu.</li>
+<li>Zaproponuj heurystykę dla A* opartą na czasie dojazdu do celu po pominięciu ograniczeń baterii. Udowodnij, że jest spójna.</li>
+<li>Wyjaśnij, jak wyznaczyć wartości heurystyki dla wszystkich miejsc w sieci jednym uruchomieniem algorytmu Dijkstry.</li>
+</ol>
+</div>
+<div id="exr-heurystyka-roboty-marsjanskie" class="extra theorem exercise">
+<p><span class="theorem-title"><strong>Zadanie 13</strong></span> Dwa roboty mają przygotować bazę marsjańską. Dostają listę czynności <span class="math inline">\(X\)</span> oraz listę par (zależności) <span class="math inline">\(C \subset X\times X\)</span>. Jeżeli para <span class="math inline">\((a,b)\)</span> należy do <span class="math inline">\(C\)</span>, oznacza to, że czynność <span class="math inline">\(a\)</span> musi się zakończyć przed rozpoczęciem <span class="math inline">\(b\)</span>. Możemy założyć, że zależności nie tworzą cykli. Każda czynność trwa jedną rundę i może ją wykonać dowolny z robotów.</p>
+<ul>
+<li><strong>Stan</strong> to zbiór wykonanych czynności. Na początku jest pusty, a w stanie docelowym zawiera wszystkie czynności.</li>
+<li><strong>Działanie</strong> polega na wybraniu jednej lub dwóch niewykonanych czynności. Każdy robot może wykonać najwyżej jedną z nich. Wszystkie czynności wymagane do rozpoczęcia wybranych prac muszą być zakończone już na początku rundy.</li>
+<li><strong>Model przejścia</strong> dopisuje wybrane czynności do zbioru wykonanych. Koszt działania wynosi <span class="math inline">\(1\)</span>.</li>
+</ul>
+<p>Zaproponuj heurystykę, która wykorzystuje zależności między czynnościami do oszacowania liczby rund pozostałych do osiągnięcia stanu docelowego. Udowodnij, że jest spójna.</p>
 </div>
 
 
