@@ -681,83 +681,6 @@
     ]
   },
   {
-    "objectID": "notatniki/srodowiska-agenty-dfs.html",
-    "href": "notatniki/srodowiska-agenty-dfs.html",
-    "title": "7  Środowiska, agenty i DFS",
-    "section": "",
-    "text": "Pobierz notatnik .ipynb Pobierz funkcje pomocnicze .py",
-    "crumbs": [
-      "Notatniki",
-      "[7]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
-    ]
-  },
-  {
-    "objectID": "notatniki/srodowiska-agenty-dfs.html#funkcje-pomocnicze",
-    "href": "notatniki/srodowiska-agenty-dfs.html#funkcje-pomocnicze",
-    "title": "7  Środowiska, agenty i DFS",
-    "section": "Funkcje pomocnicze",
-    "text": "Funkcje pomocnicze\nPlik srodowiska_pomocnicze.py powinien znajdować się obok notatnika. Zawiera klasę bazową Environment i Stack.\nKlasa Environment pozwoli używać wspólnego interfejsu do różnych środowisk.\n\n\n\n\n\n\n\nEnvironment\nZnaczenie\n\n\n\n\ninitial_state\nStan początkowy \\(s_0\\).\n\n\nis_state(state)\nCzy obiekt opisuje poprawny stan, czyli należy do \\(S\\)?\n\n\nactions(state)\nDziałania dostępne w danym stanie: \\(A_s\\).\n\n\ntransition(state, action)\nStan otrzymany po wykonaniu działania: \\(T(s,a)\\).\n\n\nis_goal(state)\nCzy stan jest docelowy, czyli należy do \\(F\\)?\n\n\ncost(state, action)\nKoszt pojedynczego działania: \\(c(s,a)\\).\n\n\n\nactions może zwracać kolekcję lub iterator działań. transition powinno zwracać stan wynikowy bez zmieniania stanu przekazanego jako argument. Wybierz hashowalną reprezentację stanów, np. krotki liczb lub etykiet wierzchołków, aby można było używać ich w zbiorach i jako kluczy słowników.\n\nStos\nPlik pomocniczy zawiera również klasę Stack.\n\n\n\nStack\nZnaczenie\n\n\n\n\nstack.push(entry)\nDodaj wpis na wierzch stosu.\n\n\nstack.peek()\nOdczytaj wpis z wierzchu bez zdejmowania.\n\n\nstack.pop()\nZdejmij i zwróć wpis z wierzchu.\n\n\nstack.is_empty()\nSprawdź, czy stos jest pusty.\n\n\nstack.size()\nOdczytaj liczbę wpisów na stosie.\n\n\n\n\nimport networkx as nx\n\nfrom srodowiska_pomocnicze import Environment, Stack",
-    "crumbs": [
-      "Notatniki",
-      "[7]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
-    ]
-  },
-  {
-    "objectID": "notatniki/srodowiska-agenty-dfs.html#problem-hetmanów",
-    "href": "notatniki/srodowiska-agenty-dfs.html#problem-hetmanów",
-    "title": "7  Środowiska, agenty i DFS",
-    "section": "Problem hetmanów",
-    "text": "Problem hetmanów\nZadanie 1. Zaimplementuj w klasie Queens środowisko opisane w rozdziale 7.4.2 wykładu.\nParametr n określa rozmiar szachownicy. Korzystaj z reprezentacji stanów i działań z wykładu: stan początkowy to pusta krotka, a w kolejnych krokach ustawiamy hetmana w następnym wierszu. Zaimplementuj metody is_state, actions, transition, is_goal i cost.\n\nclass Queens(Environment):\n    def __init__(self, n):\n        self.n = n\n        super().__init__(())\n\n    # Zaimplementuj is_state, actions, transition, is_goal i cost.",
-    "crumbs": [
-      "Notatniki",
-      "[7]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
-    ]
-  },
-  {
-    "objectID": "notatniki/srodowiska-agenty-dfs.html#dfs-dla-drzewa-stanów",
-    "href": "notatniki/srodowiska-agenty-dfs.html#dfs-dla-drzewa-stanów",
-    "title": "7  Środowiska, agenty i DFS",
-    "section": "DFS dla drzewa stanów",
-    "text": "DFS dla drzewa stanów\nZadanie 2. Napisz funkcję dfs_tree_count_solutions(environment), która przyjmuje obiekt opisujący środowisko i zwraca liczbę wszystkich jego rozwiązań. Załóż, że graf stanów osiągalnych ze stanu początkowego jest skończonym drzewem.\nUżyj klasy Stack z pliku pomocniczego. Wzoruj się na podstawowym algorytmie DFS opisanym w rozdziale 7.6.1 wykładu. Zamiast kończyć po znalezieniu pierwszego celu, przeszukaj całe drzewo i policz każdy osiągalny stan docelowy dokładnie raz. Jeśli rozwiązanie nie istnieje, funkcja powinna zwrócić 0.\nFunkcja powinna korzystać wyłącznie z interfejsu środowiska: initial_state, actions, transition i is_goal. Jej kod powinien działać dla dowolnego środowiska spełniającego powyższe założenie o grafie stanów.\nUżyj napisanej funkcji do policzenia wszystkich rozwiązań problemu hetmanów dla różnych wartości n. Ustawienia otrzymane przez obrót lub odbicie traktuj jako różne rozwiązania.\nPrzykład wywołania dla wybranego n:\nenvironment = Queens(n)\nsolution_count = dfs_tree_count_solutions(environment)\n\ndef dfs_tree_count_solutions(environment):\n    \"\"\"Zwróć liczbę rozwiązań w skończonym drzewie stanów.\"\"\"\n    # Uzupełnij implementację DFS.\n    pass",
-    "crumbs": [
-      "Notatniki",
-      "[7]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
-    ]
-  },
-  {
-    "objectID": "notatniki/srodowiska-agenty-dfs.html#spotkanie-przyjaciół",
-    "href": "notatniki/srodowiska-agenty-dfs.html#spotkanie-przyjaciół",
-    "title": "7  Środowiska, agenty i DFS",
-    "section": "Spotkanie przyjaciół",
-    "text": "Spotkanie przyjaciół\nZadanie 3. Zaimplementuj w klasie FriendsMeeting środowisko opisane w zadaniu 2 z listy 7.\nKonstruktor przyjmuje graf NetworkX typu nx.DiGraph oraz stan początkowy opisujący położenia uczestników. W poniższym szkielecie zapamiętuje graf jako self.graph i przekazuje stan początkowy do konstruktora klasy Environment przez super().__init__.\nOkreśl reprezentację stanów i działań oraz zaimplementuj metody is_state, actions, transition, is_goal i cost. Jedno działanie środowiska odpowiada wspólnej turze wszystkich uczestników.\n\nclass FriendsMeeting(Environment):\n    def __init__(self, graph, initial_state):\n        self.graph = graph\n        super().__init__(initial_state)\n\n    # Zaimplementuj is_state, actions, transition, is_goal i cost.",
-    "crumbs": [
-      "Notatniki",
-      "[7]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
-    ]
-  },
-  {
-    "objectID": "notatniki/srodowiska-agenty-dfs.html#dfs-z-pełną-pamięcią",
-    "href": "notatniki/srodowiska-agenty-dfs.html#dfs-z-pełną-pamięcią",
-    "title": "7  Środowiska, agenty i DFS",
-    "section": "DFS z pełną pamięcią",
-    "text": "DFS z pełną pamięcią\nZadanie 4. Napisz funkcję dfs_graph(environment), która przeszukuje środowisko za pomocą DFS z pełną pamięcią odkrytych stanów.\nSkorzystaj z wersji DFS bez powtarzania stanów, opisanej w rozdziale 7.6.2 wykładu. Użyj klasy Stack z pliku pomocniczego.\nFunkcja powinna zwracać znalezioną drogę do celu jako listę stanów, od initial_state do stanu docelowego, albo None, jeśli rozwiązanie nie istnieje. Korzystaj wyłącznie z interfejsu środowiska. Szukamy dowolnej drogi do celu; nie musi ona być najkrótsza.\nUżyj funkcji dla środowiska FriendsMeeting z zadania 3 i znajdź sekwencję ruchów prowadzącą do spotkania. Sprawdź działanie na kilku małych grafach, również w przypadku, gdy spotkanie jest niemożliwe albo wszyscy uczestnicy są już w tym samym miejscu.\n\ndef dfs_graph(environment):\n    \"\"\"Zwróć drogę do celu jako listę stanów albo None.\"\"\"\n    # Uzupełnij implementację DFS z pełną pamięcią.\n    pass",
-    "crumbs": [
-      "Notatniki",
-      "[7]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
-    ]
-  },
-  {
-    "objectID": "notatniki/srodowiska-agenty-dfs.html#usprawnienie-przeszukiwania",
-    "href": "notatniki/srodowiska-agenty-dfs.html#usprawnienie-przeszukiwania",
-    "title": "7  Środowiska, agenty i DFS",
-    "section": "Usprawnienie przeszukiwania",
-    "text": "Usprawnienie przeszukiwania\nZadanie 5*. W zadaniu o przyjaciołach graf miejsc może być mały, a graf stanów środowiska bardzo duży. Dla \\(N\\) wierzchołków i \\(K\\) przyjaciół reprezentacja stanu jako krotki położeń daje nawet \\(N^K\\) konfiguracji.\nZaproponuj sposób przyspieszenia poszukiwania spotkania.",
-    "crumbs": [
-      "Notatniki",
-      "[7]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
-    ]
-  },
-  {
     "objectID": "zadania/lista-03-centralnosc.html",
     "href": "zadania/lista-03-centralnosc.html",
     "title": "3  Centralność",
@@ -824,6 +747,83 @@
     ]
   },
   {
+    "objectID": "notatniki/srodowiska-agenty-dfs.html",
+    "href": "notatniki/srodowiska-agenty-dfs.html",
+    "title": "7  Środowiska, agenty i DFS",
+    "section": "",
+    "text": "Pobierz notatnik .ipynb Pobierz funkcje pomocnicze .py",
+    "crumbs": [
+      "Notatniki",
+      "[7]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
+    ]
+  },
+  {
+    "objectID": "notatniki/srodowiska-agenty-dfs.html#funkcje-pomocnicze",
+    "href": "notatniki/srodowiska-agenty-dfs.html#funkcje-pomocnicze",
+    "title": "7  Środowiska, agenty i DFS",
+    "section": "Funkcje pomocnicze",
+    "text": "Funkcje pomocnicze\nPlik srodowiska_pomocnicze.py powinien znajdować się obok notatnika. Zawiera klasę bazową Environment i Stack.\nKlasa Environment pozwoli używać wspólnego interfejsu do różnych środowisk.\n\n\n\n\n\n\n\nEnvironment\nZnaczenie\n\n\n\n\ninitial_state\nStan początkowy \\(s_0\\).\n\n\nis_state(state)\nCzy obiekt opisuje poprawny stan, czyli należy do \\(S\\)?\n\n\nactions(state)\nDziałania dostępne w danym stanie: \\(A_s\\).\n\n\ntransition(state, action)\nStan otrzymany po wykonaniu działania: \\(T(s,a)\\).\n\n\nis_goal(state)\nCzy stan należy do zbioru stanów docelowych \\(F\\)?\n\n\ncost(state, action)\nKoszt pojedynczego działania: \\(c(s,a)\\).\n\n\n\nactions może zwracać kolekcję lub iterator działań. transition powinno zwracać stan wynikowy bez zmieniania stanu przekazanego jako argument. Wybierz hashowalną reprezentację stanów, np. krotki liczb lub etykiet wierzchołków, aby można było używać ich w zbiorach i jako kluczy słowników.\n\nStos\nPlik pomocniczy zawiera również klasę Stack.\n\n\n\nStack\nZnaczenie\n\n\n\n\nstack.push(entry)\nDodaj wpis na wierzch stosu.\n\n\nstack.peek()\nOdczytaj wpis z wierzchu bez zdejmowania.\n\n\nstack.pop()\nZdejmij i zwróć wpis z wierzchu.\n\n\nstack.is_empty()\nSprawdź, czy stos jest pusty.\n\n\nstack.size()\nOdczytaj liczbę wpisów na stosie.\n\n\n\n\nimport networkx as nx\n\nfrom srodowiska_pomocnicze import Environment, Stack",
+    "crumbs": [
+      "Notatniki",
+      "[7]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
+    ]
+  },
+  {
+    "objectID": "notatniki/srodowiska-agenty-dfs.html#problem-hetmanów",
+    "href": "notatniki/srodowiska-agenty-dfs.html#problem-hetmanów",
+    "title": "7  Środowiska, agenty i DFS",
+    "section": "Problem hetmanów",
+    "text": "Problem hetmanów\nZadanie 1. Zaimplementuj w klasie Queens środowisko opisane w rozdziale 7.4.2 wykładu.\nParametr n określa rozmiar szachownicy. Korzystaj z reprezentacji stanów i działań z wykładu: stan początkowy to pusta krotka, a w kolejnych krokach ustawiamy hetmana w następnym wierszu. Zaimplementuj metody is_state, actions, transition, is_goal i cost.\n\nclass Queens(Environment):\n    def __init__(self, n):\n        self.n = n\n        super().__init__(())\n\n    # Zaimplementuj is_state, actions, transition, is_goal i cost.",
+    "crumbs": [
+      "Notatniki",
+      "[7]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
+    ]
+  },
+  {
+    "objectID": "notatniki/srodowiska-agenty-dfs.html#dfs-dla-drzewa-stanów",
+    "href": "notatniki/srodowiska-agenty-dfs.html#dfs-dla-drzewa-stanów",
+    "title": "7  Środowiska, agenty i DFS",
+    "section": "DFS dla drzewa stanów",
+    "text": "DFS dla drzewa stanów\nZadanie 2. Napisz funkcję dfs_tree_count_solutions(environment), która przyjmuje obiekt opisujący środowisko i zwraca liczbę wszystkich jego rozwiązań. Załóż, że graf stanów osiągalnych ze stanu początkowego jest skończonym drzewem.\nUżyj klasy Stack z pliku pomocniczego. Wzoruj się na podstawowym algorytmie DFS opisanym w rozdziale 7.6.1 wykładu. Zamiast kończyć po znalezieniu pierwszego celu, przeszukaj całe drzewo i policz każdy osiągalny stan docelowy dokładnie raz. Jeśli rozwiązanie nie istnieje, funkcja powinna zwrócić 0.\nFunkcja powinna korzystać wyłącznie z interfejsu środowiska: initial_state, actions, transition i is_goal. Jej kod powinien działać dla dowolnego środowiska spełniającego powyższe założenie o grafie stanów.\nUżyj napisanej funkcji do policzenia wszystkich rozwiązań problemu hetmanów dla różnych wartości n. Ustawienia otrzymane przez obrót lub odbicie traktuj jako różne rozwiązania.\nPrzykład wywołania dla wybranego n:\nenvironment = Queens(n)\nsolution_count = dfs_tree_count_solutions(environment)\n\ndef dfs_tree_count_solutions(environment):\n    \"\"\"Zwróć liczbę rozwiązań w skończonym drzewie stanów.\"\"\"\n    # Uzupełnij implementację DFS.\n    pass",
+    "crumbs": [
+      "Notatniki",
+      "[7]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
+    ]
+  },
+  {
+    "objectID": "notatniki/srodowiska-agenty-dfs.html#spotkanie-przyjaciół",
+    "href": "notatniki/srodowiska-agenty-dfs.html#spotkanie-przyjaciół",
+    "title": "7  Środowiska, agenty i DFS",
+    "section": "Spotkanie przyjaciół",
+    "text": "Spotkanie przyjaciół\nZadanie 3. Zaimplementuj w klasie FriendsMeeting środowisko opisane w zadaniu 2 z listy 7.\nKonstruktor przyjmuje graf NetworkX typu nx.DiGraph oraz stan początkowy opisujący położenia uczestników. W poniższym szkielecie zapamiętuje graf jako self.graph i przekazuje stan początkowy do konstruktora klasy Environment przez super().__init__.\nOkreśl reprezentację stanów i działań oraz zaimplementuj metody is_state, actions, transition, is_goal i cost. Jedno działanie środowiska odpowiada wspólnej turze wszystkich uczestników.\n\nclass FriendsMeeting(Environment):\n    def __init__(self, graph, initial_state):\n        self.graph = graph\n        super().__init__(initial_state)\n\n    # Zaimplementuj is_state, actions, transition, is_goal i cost.",
+    "crumbs": [
+      "Notatniki",
+      "[7]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
+    ]
+  },
+  {
+    "objectID": "notatniki/srodowiska-agenty-dfs.html#dfs-z-pełną-pamięcią",
+    "href": "notatniki/srodowiska-agenty-dfs.html#dfs-z-pełną-pamięcią",
+    "title": "7  Środowiska, agenty i DFS",
+    "section": "DFS z pełną pamięcią",
+    "text": "DFS z pełną pamięcią\nZadanie 4. Napisz funkcję dfs_graph(environment), która przeszukuje środowisko za pomocą DFS z pełną pamięcią odkrytych stanów.\nSkorzystaj z wersji DFS bez powtarzania stanów, opisanej w rozdziale 7.6.2 wykładu. Użyj klasy Stack z pliku pomocniczego.\nFunkcja powinna zwracać znalezioną drogę do celu jako listę stanów, od initial_state do stanu docelowego, albo None, jeśli rozwiązanie nie istnieje. Korzystaj wyłącznie z interfejsu środowiska. Szukamy dowolnej drogi do celu; nie musi ona być najkrótsza.\nUżyj funkcji dla środowiska FriendsMeeting z zadania 3 i znajdź sekwencję ruchów prowadzącą do spotkania. Sprawdź działanie na kilku małych grafach, również w przypadku, gdy spotkanie jest niemożliwe albo wszyscy uczestnicy są już w tym samym miejscu.\n\ndef dfs_graph(environment):\n    \"\"\"Zwróć drogę do celu jako listę stanów albo None.\"\"\"\n    # Uzupełnij implementację DFS z pełną pamięcią.\n    pass",
+    "crumbs": [
+      "Notatniki",
+      "[7]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
+    ]
+  },
+  {
+    "objectID": "notatniki/srodowiska-agenty-dfs.html#usprawnienie-przeszukiwania",
+    "href": "notatniki/srodowiska-agenty-dfs.html#usprawnienie-przeszukiwania",
+    "title": "7  Środowiska, agenty i DFS",
+    "section": "Usprawnienie przeszukiwania",
+    "text": "Usprawnienie przeszukiwania\nZadanie 5*. W zadaniu o przyjaciołach graf miejsc może być mały, a graf stanów środowiska bardzo duży. Dla \\(N\\) wierzchołków i \\(K\\) przyjaciół reprezentacja stanu jako krotki położeń daje nawet \\(N^K\\) konfiguracji.\nZaproponuj sposób przyspieszenia poszukiwania spotkania.",
+    "crumbs": [
+      "Notatniki",
+      "[7]{.chapter-number}  [Środowiska, agenty i DFS]{.chapter-title}"
+    ]
+  },
+  {
     "objectID": "notatniki/dijkstra-a-star.html",
     "href": "notatniki/dijkstra-a-star.html",
     "title": "8  Algorytm Dijkstry i A*",
@@ -839,7 +839,18 @@
     "href": "notatniki/dijkstra-a-star.html#funkcje-pomocnicze",
     "title": "8  Algorytm Dijkstry i A*",
     "section": "Funkcje pomocnicze",
-    "text": "Funkcje pomocnicze\nUmieść plik srodowiska_pomocnicze.py obok notatnika. Skorzystamy z klas Environment i PriorityQueue.\n\n\n\n\n\n\n\nEnvironment\nZnaczenie\n\n\n\n\ninitial_state\nStan początkowy \\(s_0\\).\n\n\nis_state(state)\nCzy obiekt opisuje poprawny stan, czyli należy do \\(S\\)?\n\n\nactions(state)\nDziałania dostępne w danym stanie, czyli \\(A_s\\).\n\n\ntransition(state, action)\nStan otrzymany po wykonaniu działania, czyli \\(T(s,a)\\).\n\n\nis_goal(state)\nCzy stan należy do zbioru stanów docelowych \\(F\\)?\n\n\ncost(state, action)\nKoszt pojedynczego działania, czyli \\(c(s,a)\\).\n\n\n\n\nKolejka priorytetowa\n\n\n\n\n\n\n\nPriorityQueue\nZnaczenie\n\n\n\n\nqueue.push(item, priority)\nDodaj element z podanym priorytetem.\n\n\nqueue.pop()\nPobierz i usuń wpis o najmniejszym priorytecie. Wynikiem jest para (item, priority).\n\n\nqueue.is_empty()\nSprawdź, czy kolejka jest pusta.\n\n\n\nTen sam stan może występować w kolejce w kilku wpisach. Wpisy o równych priorytetach pobieramy w kolejności ich dodania.\n\nfrom srodowiska_pomocnicze import Environment, PriorityQueue",
+    "text": "Funkcje pomocnicze\nUmieść plik srodowiska_pomocnicze.py obok notatnika. Skorzystamy z klas Environment i PriorityQueue.\n\n\n\n\n\n\n\nEnvironment\nZnaczenie\n\n\n\n\ninitial_state\nStan początkowy \\(s_0\\).\n\n\nis_state(state)\nCzy obiekt opisuje poprawny stan, czyli należy do \\(S\\)?\n\n\nactions(state)\nDziałania dostępne w danym stanie: \\(A_s\\).\n\n\ntransition(state, action)\nStan otrzymany po wykonaniu działania: \\(T(s,a)\\).\n\n\nis_goal(state)\nCzy stan należy do zbioru stanów docelowych \\(F\\)?\n\n\ncost(state, action)\nKoszt pojedynczego działania: \\(c(s,a)\\).\n\n\n\n\nKolejka priorytetowa\n\n\n\n\n\n\n\nPriorityQueue\nZnaczenie\n\n\n\n\nqueue.push(item, priority)\nDodaj element z podanym priorytetem.\n\n\nqueue.pop()\nPobierz i usuń wpis o najmniejszym priorytecie. Wynikiem jest para (item, priority).\n\n\nqueue.is_empty()\nSprawdź, czy kolejka jest pusta.\n\n\n\nTen sam stan może występować w kolejce w kilku wpisach. Wpisy o równych priorytetach pobieramy w kolejności ich dodania.\n\nfrom srodowiska_pomocnicze import Environment, PriorityQueue",
+    "crumbs": [
+      "Notatniki",
+      "[8]{.chapter-number}  [Algorytm Dijkstry i A*]{.chapter-title}"
+    ]
+  },
+  {
+    "objectID": "notatniki/dijkstra-a-star.html#środowisko-gry-w-piętnastkę",
+    "href": "notatniki/dijkstra-a-star.html#środowisko-gry-w-piętnastkę",
+    "title": "8  Algorytm Dijkstry i A*",
+    "section": "Środowisko gry w piętnastkę",
+    "text": "Środowisko gry w piętnastkę\nZadanie 1. Zaimplementuj w klasie FifteenPuzzle środowisko gry w piętnastkę z wykładu.\n\nclass FifteenPuzzle(Environment):\n    def __init__(self, initial_state):\n        super().__init__(initial_state)\n\n    # Zaimplementuj is_state, actions, transition, is_goal i cost.",
     "crumbs": [
       "Notatniki",
       "[8]{.chapter-number}  [Algorytm Dijkstry i A*]{.chapter-title}"
@@ -873,17 +884,6 @@
     "title": "8  Algorytm Dijkstry i A*",
     "section": "Porównanie liczby rozwinięć",
     "text": "Porównanie liczby rozwinięć\nZadanie 4*. Zmodyfikuj funkcje dijkstra i a_star, tak aby zwracały parę (result, expanded_count) z dotychczasowym wynikiem i liczbą rozwiniętych stanów.\nUruchom oba algorytmy na każdej z plansz podanych poniżej. Otrzymano je po wykonaniu odpowiednio 10 i 14 legalnych ruchów od planszy docelowej. Porównaj wyniki.\n\ninitial_boards = [\n    (\n        2, 3, 4, 8,\n        1, 6, 7, 0,\n        5, 9, 10, 11,\n        13, 14, 15, 12,\n    ),\n    (\n        2, 3, 4, 8,\n        1, 6, 7, 11,\n        5, 9, 10, 12,\n        13, 0, 14, 15,\n    ),\n]\n\n# Dla każdej planszy porównaj koszty rozwiązań i liczby rozwinięć.",
-    "crumbs": [
-      "Notatniki",
-      "[8]{.chapter-number}  [Algorytm Dijkstry i A*]{.chapter-title}"
-    ]
-  },
-  {
-    "objectID": "notatniki/dijkstra-a-star.html#środowisko-gry-w-piętnastkę",
-    "href": "notatniki/dijkstra-a-star.html#środowisko-gry-w-piętnastkę",
-    "title": "8  Algorytm Dijkstry i A*",
-    "section": "Środowisko gry w piętnastkę",
-    "text": "Środowisko gry w piętnastkę\nZadanie 1. Zaimplementuj w klasie FifteenPuzzle środowisko gry w piętnastkę z wykładu.\n\nclass FifteenPuzzle(Environment):\n    def __init__(self, initial_state):\n        super().__init__(initial_state)\n\n    # Zaimplementuj is_state, actions, transition, is_goal i cost.",
     "crumbs": [
       "Notatniki",
       "[8]{.chapter-number}  [Algorytm Dijkstry i A*]{.chapter-title}"

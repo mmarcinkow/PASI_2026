@@ -1,4 +1,3 @@
-from heapq import heappop, heappush
 from itertools import count
 
 
@@ -66,22 +65,64 @@ class Stack:
         return len(self.items)
 
 
+class MinHeap:
+    """Kopiec binarny, z którego pobieramy najmniejszy klucz."""
+
+    def __init__(self):
+        self._keys = []
+
+    def is_empty(self):
+        return not self._keys
+
+    def insert_key(self, key):
+        index = len(self._keys)
+        self._keys.append(key)
+        while index > 0:
+            parent = (index - 1) // 2
+            if not key < self._keys[parent]:
+                break
+            self._keys[index] = self._keys[parent]
+            index = parent
+        self._keys[index] = key
+
+    def extract_min(self):
+        minimum = self._keys[0]
+        last = self._keys.pop()
+        if not self._keys:
+            return minimum
+
+        index = 0
+        child = 1
+        size = len(self._keys)
+        while child < size:
+            right = child + 1
+            if right < size and self._keys[right] < self._keys[child]:
+                child = right
+            if not self._keys[child] < last:
+                break
+            self._keys[index] = self._keys[child]
+            index = child
+            child = 2 * index + 1
+        self._keys[index] = last
+        return minimum
+
+
 class PriorityQueue:
     """Kolejka, która jako pierwszy pobiera wpis o najmniejszym priorytecie."""
 
     def __init__(self):
-        self._items = []
+        self._heap = MinHeap()
         self._order = count()
 
     def push(self, item, priority):
         """Dodaj wpis z podanym priorytetem."""
-        heappush(self._items, (priority, next(self._order), item))
+        self._heap.insert_key((priority, next(self._order), item))
 
     def pop(self):
-        """Usuń i zwróć parę (element, priorytet); pusta kolejka daje IndexError."""
-        priority, _, item = heappop(self._items)
+        """Usuń i zwróć parę (element, priorytet). Pusta kolejka daje IndexError."""
+        priority, _, item = self._heap.extract_min()
         return item, priority
 
     def is_empty(self):
         """Sprawdź, czy kolejka jest pusta."""
-        return not self._items
+        return self._heap.is_empty()
